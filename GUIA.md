@@ -206,6 +206,8 @@ A mesma publicação inclui o Radar Seed: todo dia às 6h20 ele lê os e-mails d
 
 O Painel tem uma aba por área: **Resumo**, **Execução**, **Metas**, **Comercial** e **Captação** (as duas últimas só aparecem para quem tem acesso às bases). O Resumo abre com o que precisa de atenção e um cartão por área; clicar num cartão leva à aba dela. Passe o mouse sobre qualquer barra para ver o número exato. Tudo é calculado na hora a partir das bases.
 
+Nos gráficos do Painel e nos blocos de gráfico das páginas, o título diz a conclusão (por exemplo, "TI concentra 9 das 21 tarefas atrasadas") e é calculado dos mesmos dados; o nome do gráfico fica como rótulo pequeno acima. As barras são cinza e só o que conta a história tem cor: vermelho para atraso, bloqueio e risco; verde para concluído, fase avançada ou o maior grupo. Não há legenda separada: o nome e o valor ficam na própria linha.
+
 ## Páginas com bases, gráficos e colunas
 
 Digite `/` numa página para inserir:

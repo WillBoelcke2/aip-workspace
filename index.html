@@ -596,8 +596,8 @@ td:hover .reladd,.pval .reladd,.reladd:focus-visible{opacity:1}
 .gcov{display:grid;place-items:center;height:118px;background:var(--c,var(--hover));color:var(--ct);overflow:hidden}.gcov img{width:100%;height:100%;object-fit:cover}.gcov em{font:600 34px var(--display);font-style:normal;opacity:.7}
 .gnew{place-items:center;align-content:center;justify-items:center;color:var(--muted);border-style:dashed;min-height:150px;padding:12px}
 .cht{display:grid;gap:10px;max-width:760px;padding:6px 0}.cht-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
-.cht-r{display:grid;grid-template-columns:minmax(90px,190px) 1fr auto;gap:12px;align-items:center}.cht-l{overflow:hidden}.cht-t{height:22px;background:var(--hover);border-radius:6px;overflow:hidden}
-.cht-t i{display:block;height:100%;background:var(--ct);opacity:.75;border-radius:6px;min-width:2px}.cht-r b{font-variant-numeric:tabular-nums;font-size:13.5px}
+.cht-r{display:grid;grid-template-columns:minmax(90px,190px) 1fr auto;gap:12px;align-items:center}.cht-l{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cht-t{height:14px;display:flex}
+.cht-t i{display:block;height:100%;background:var(--line-2);border-radius:0 4px 4px 0;min-width:3px}.cht-t i.acc{background:var(--ok)}.cht-r b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}.cht-r b small{font-weight:400;color:var(--muted);font-size:12px}
 @media (max-width:820px){.tl-left{flex-basis:130px}.cht-r{grid-template-columns:100px 1fr auto}}
 
 .ata{min-width:300px;max-width:360px;display:grid;gap:10px}.atxt{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
@@ -635,17 +635,24 @@ button.h2link{font:inherit;font-size:13px}
 .kpi b{font:700 clamp(22px,2vw,30px)/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi.warn b{color:#C22848}.kpi span{color:var(--muted);font-size:13px}.kpi small{color:var(--faint);font-size:12px}
 .hb{display:grid;gap:2px}.hbr{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:5px 6px;border-radius:var(--r-s);text-decoration:none;color:inherit}.hb.wide .hbr{grid-template-columns:minmax(110px,190px) minmax(0,1fr) auto}
 .hbr:hover{background:var(--hover)}.hbl{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hbt{display:flex;gap:2px;height:14px;align-items:stretch}.hbt i{display:block;background:var(--ok);border-radius:0 4px 4px 0;min-width:3px}.hbt i:not(:last-child){border-radius:0}.hbt i.bad,.sgb i.bad,.sgl i.bad,.clb i.bad{background:#C22848}.hbt i.neutral,.sgb i.neutral,.sgl i.neutral{background:var(--line-2)}
-.hbr b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:38px;text-align:right}.hbr b small{font-weight:400;color:var(--faint);font-size:12px}
+.hbt{display:flex;gap:2px;height:14px;align-items:stretch}.hbt i{display:block;background:var(--line-2);border-radius:0 4px 4px 0;min-width:3px}.hbt i.acc{background:var(--ok)}.hbt i:not(:last-child){border-radius:0}.hbt i.bad,.sgb i.bad,.sgl i.bad,.clb i.bad{background:#C22848}.hbt i.neutral,.sgb i.neutral,.sgl i.neutral{background:var(--line-2)}
+.hbr b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:38px;text-align:right}.hbr b small{font-weight:400;color:var(--muted);font-size:12px}.hbr b small.bad{color:#C22848;font-weight:600}
 .sg{display:grid;gap:10px}.sgb{display:flex;gap:2px;height:34px}.sg.thin .sgb{height:8px;margin-top:8px}
 .sgb i{display:grid;place-items:center;background:var(--ok);min-width:3px;flex-basis:0}.sgb i:first-child{border-radius:6px 0 0 6px}.sgb i:last-child{border-radius:0 6px 6px 0}.sgb i:only-child{border-radius:6px}
 .sgb i[class*="c-"],.sgl i[class*="c-"]{background:var(--ct)}.sgb i.c-gray,.sgl i.c-gray{background:var(--line-2)}
 .sgb em{font-style:normal;font-size:12px;font-weight:600;color:#fff;mix-blend-mode:normal}.sgb i.c-gray em,.sgb i.neutral em{color:var(--text)}
 .sgl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}.sgl span{display:inline-flex;align-items:center;gap:6px}.sgl i{width:10px;height:10px;border-radius:3px;background:var(--ok);flex:none}.sgl b{color:var(--text);font-variant-numeric:tabular-nums}
 .cl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;height:190px;align-items:stretch}
-.clc{display:grid;grid-template-rows:18px minmax(0,1fr) 18px;gap:4px;text-align:center}.clc b{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}.clc small{font-size:11.5px;color:var(--faint);white-space:nowrap}
-.clb{display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line-2)}.clb i{display:block;width:min(100%,34px);background:var(--ok);border-radius:4px 4px 0 0;min-height:0}.clc:hover .clb i{filter:brightness(.9)}
+.clc{display:grid;grid-template-rows:18px minmax(0,1fr) 18px;gap:4px;text-align:center}.clc b{font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}.clc small{font-size:11px;color:var(--muted);white-space:nowrap}
+.clc.key b{font-weight:600;color:var(--text)}.clc.key.bad b{color:#C22848}.clc.key small{color:var(--text);font-weight:600}
+.clb{display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line-2)}.clb i{display:block;width:min(100%,34px);background:var(--line-2);border-radius:4px 4px 0 0;min-height:0}.clb i.ink{background:var(--text)}.clc:hover .clb i{filter:brightness(.9)}
 .dash .attn{margin:0}.dash button.arow2{width:100%;text-align:left}.dash button.arow2:hover{background:var(--hover)}
+/* gráficos: título que conclui, nome na ponta, uma cor de destaque (o resto em cinza), sem trilho nem grade */
+.dcard .ov,.cht .ov{font:400 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dcard h3.hl,.cht h3.hl{font:600 18px/1.3 var(--display);letter-spacing:-.01em;margin:0;text-wrap:balance;color:var(--text)}
+h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
+.dcard .ov{margin-bottom:8px}.dcard h3.hl{margin-bottom:8px}
+@media (max-width:820px){.hbr,.hb.wide .hbr{grid-template-columns:minmax(64px,96px) minmax(0,1fr) auto;gap:8px}}
 #dtip{position:fixed;z-index:90;background:var(--text);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.dgrid>.s3{grid-column:span 6}.dgrid>.s5,.dgrid>.s6,.dgrid>.s7{grid-column:span 12}}
 @media (max-width:820px){.dgrid>.s3{grid-column:span 12}.kpi{border-right:0;border-bottom:1px solid var(--line)}.cl{gap:4px}}
@@ -662,7 +669,7 @@ button.h2link{font:inherit;font-size:13px}
 .dbv-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}.dbv-pick b{color:var(--text);font-weight:600}.dbv-pick select{max-width:280px}
 .ckrow{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0;color:var(--text);text-transform:none;letter-spacing:0}.ckgrp{display:grid;gap:2px}
 .cnum{display:grid;gap:4px;padding:6px 2px}.cnum b{font:700 clamp(30px,4vw,48px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cnum span{color:var(--muted);font-size:13.5px}
-.cline{width:100%;max-width:760px;height:auto;display:block}.cline .gl{stroke:var(--line);stroke-width:1}.cline .ax{font-size:11px;fill:var(--faint);font-family:var(--body)}.cline .lb{font-size:12px;font-weight:600;fill:var(--text);font-family:var(--body)}
+.cline{width:100%;max-width:760px;height:auto;display:block}.cline .gl{stroke:var(--line);stroke-width:1}.cline .ax{font-size:11px;fill:var(--muted);font-family:var(--body)}.cline .base{stroke:var(--line-2);stroke-width:1}.cline .end{font-size:13px;font-weight:600;fill:#0B7A4D;font-family:var(--body)}.cline .lb{font-size:12px;font-weight:600;fill:var(--text);font-family:var(--body)}
 .cline .ln{fill:none;stroke:var(--ok);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.cline .pt{fill:var(--ok);stroke:var(--bg);stroke-width:2}.cline .hit{fill:transparent}
 .cdw{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.cdon{width:170px;height:170px;flex:none;transform:rotate(-90deg)}.cdon circle{fill:none;stroke:var(--ct);stroke-width:24}.cdon circle.c-gray{stroke:var(--line-2)}
 .cdon text{pointer-events:none;transform:rotate(90deg);transform-origin:90px 90px;font-family:var(--display)}.cdon .dt{font-size:24px;font-weight:700;fill:var(--text)}.cdon .ds{font-size:11px;fill:var(--faint);font-family:var(--body)}
@@ -2022,6 +2029,8 @@ function drawGallery(b,d,v,rows){
   b.append(g);
 }
 function tipHost(n){n.addEventListener("mouseover",e=>{const t=e.target.closest("[data-tip]");if(!t)return dashTip();dashTip(t.dataset.tip,e);});n.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");if(t)dashTip(t.dataset.tip,e);});n.addEventListener("mouseleave",()=>dashTip());return n;}
+// título de gráfico: lista de trechos; {t,k} destaca um trecho (k "bad" = vermelho; sem k = verde)
+const hlEl=parts=>el("h3",{class:"hl"},parts.filter(Boolean).map(x=>typeof x==="string"?x:el("em",{class:x.k==="bad"?"bad":null},x.t)));
 const svgEl=(tag,at,...kids)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in at)if(at[k]!=null)n.setAttribute(k,at[k]);kids.flat(4).forEach(c=>c!=null&&n.append(c.nodeType?c:document.createTextNode(String(c))));return n;};
 function drawChart(b,d,v,rows){
   const kind=v.chart||"bar",m=props(d).find(p=>p.id===v.sum&&p.type==="number"),w=r=>m?(typeof r.props?.[m.id]==="number"?r.props[m.id]:0):1;
@@ -2033,14 +2042,19 @@ function drawChart(b,d,v,rows){
     if(!by.size){b.append(el("div",{class:"none"},"Nenhum item com "+dp.name+" preenchido."));return;}
     const ks=[...by.keys()].sort(),pts=[];let[y,mo]=ks[0].split("-").map(Number);const[ey,em]=ks[ks.length-1].split("-").map(Number);
     while(y<ey||(y===ey&&mo<=em)){const k=y+"-"+String(mo).padStart(2,"0");pts.push({k,v:by.get(k)||0});if(++mo>12){mo=1;y++;}if(pts.length>36)break;}
-    const P=pts.slice(-24),W=720,H=230,L=44,R=20,T=28,B=30,max=Math.max(1,...P.map(p=>p.v)),X=i=>L+(P.length<2?(W-L-R)/2:i*(W-L-R)/(P.length-1)),Y=val=>T+(H-T-B)*(1-val/max);
-    const mn=k=>{const[yy,mm]=k.split("-");return["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+mm-1]+"/"+yy.slice(2);},step=Math.ceil(P.length/8);
-    const svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"cline",role:"img","aria-label":measure+" por mês de "+dp.name},
-      [0,.5,1].map(f=>[svgEl("line",{x1:L,x2:W-R,y1:Y(max*f),y2:Y(max*f),class:"gl"}),svgEl("text",{x:L-8,y:Y(max*f)+4,class:"ax","text-anchor":"end"},fmt(Math.round(max*f*10)/10))]),
-      P.length>1?svgEl("polyline",{points:P.map((p,i)=>X(i)+","+Y(p.v)).join(" "),class:"ln"}):null,
-      P.map((p,i)=>[svgEl("circle",{cx:X(i),cy:Y(p.v),r:4,class:"pt"}),svgEl("circle",{cx:X(i),cy:Y(p.v),r:14,class:"hit","data-tip":mn(p.k)+": "+fmt(p.v)}),i%step===0||i===P.length-1?svgEl("text",{x:X(i),y:H-8,class:"ax","text-anchor":"middle"},mn(p.k)):null]),
-      svgEl("text",{x:X(P.length-1)-8,y:Y(P[P.length-1].v)-10,class:"lb","text-anchor":"end"},fmt(P[P.length-1].v)));
-    b.append(tipHost(el("div",{class:"cht"},el("div",{class:"cht-h"},measure+" por mês ("+dp.name+")"),svg)));return;}
+    const P=pts.slice(-24),n=P.length-1,W=720,H=210,L=12,R=132,T=20,B=30,max=Math.max(1,...P.map(p=>p.v)),X=i=>L+(n<1?(W-L-R)/2:i*(W-L-R)/n),Y=val=>T+(H-T-B)*(1-val/max);
+    const mn=k=>{const[yy,mm]=k.split("-");return["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+mm-1]+"/"+yy.slice(2);};
+    const last=P[n],name=m?m.name:(d.title||"Itens"),nm=name.length>14?name.slice(0,13)+"…":name,top=n>1&&last.v===max&&P.filter(p=>p.v===max).length===1;
+    // sem grade nem eixo de valores: linha de base, primeiro e último mês, nome e valor na ponta da linha
+    const svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"cline",role:"img","aria-label":measure+" por mês de "+dp.name+": "+P.map(p=>mn(p.k)+" "+fmt(p.v)).join(", ")},
+      svgEl("line",{x1:L,x2:W-R,y1:Y(0),y2:Y(0),class:"base"}),
+      n>0?svgEl("polyline",{points:P.map((p,i)=>X(i)+","+Y(p.v)).join(" "),class:"ln"}):null,
+      P.map((p,i)=>[i===0||i===n?svgEl("circle",{cx:X(i),cy:Y(p.v),r:4,class:"pt"}):null,svgEl("circle",{cx:X(i),cy:Y(p.v),r:14,class:"hit","data-tip":mn(p.k)+": "+fmt(p.v)})]),
+      n>0?svgEl("text",{x:X(0),y:Y(P[0].v)-10,class:"ax","text-anchor":"start"},fmt(P[0].v)):null,
+      svgEl("text",{x:X(n)+10,y:Y(last.v)+4,class:"end"},nm+" "+fmt(last.v)),
+      n>0?svgEl("text",{x:X(0),y:H-8,class:"ax","text-anchor":"start"},mn(P[0].k)):null,svgEl("text",{x:X(n),y:H-8,class:"ax","text-anchor":n>0?"end":"middle"},mn(last.k)));
+    b.append(tipHost(el("div",{class:"cht"},el("div",{class:"ov"},measure+" por mês ("+dp.name+")"),
+      hlEl([{t:name+": "+fmt(last.v)+" em "+mn(last.k)},top?", o maior mês "+(P.length>=12?"dos últimos "+P.length:"do período"):""]),svg)));return;}
   const cands=props(d).filter(p=>OPT(p.type)),g=cands.find(p=>p.id===v.group)||cands.find(p=>p.type==="status")||cands[0];
   if(!g){b.append(el("div",{class:"hint"},"O gráfico conta os itens por uma propriedade de Status, Seleção ou Pessoa. Esta base ainda não tem nenhuma."));return;}
   const has=(r,id)=>{const x=r.props?.[g.id];return Array.isArray(x)?x.includes(id):x===id;},none=r=>{const x=r.props?.[g.id];return Array.isArray(x)?!x.length:!x;};
@@ -2052,8 +2066,11 @@ function drawChart(b,d,v,rows){
       live.map(x=>{const len=x.n/tot*c,gap=live.length>1?2:0,seg=svgEl("circle",{cx:90,cy:90,r,class:"c-"+(x.o.color||"gray"),"stroke-dasharray":Math.max(0,len-gap)+" "+(c-Math.max(0,len-gap)),"stroke-dashoffset":-off,"data-tip":x.o.name+": "+fmt(x.n)+" ("+Math.round(x.n/tot*100)+"%)"});off+=len;return seg;}),
       svgEl("text",{x:90,y:88,class:"dt","text-anchor":"middle"},m&&m.format==="brl"&&tot>=1e4?(tot>=1e6?(tot/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":Math.round(tot/1e3)+" mil"):fmt(tot)),svgEl("text",{x:90,y:108,class:"ds","text-anchor":"middle"},m?"total":"itens"));
     b.append(tipHost(el("div",{class:"cht"},el("div",{class:"cht-h"},measure+" por "+g.name),el("div",{class:"cdw"},svg,el("div",{class:"cdl"},live.map(x=>el("div",null,el("i",{class:"c-"+(x.o.color||"gray")}),el("span",null,x.o.name),el("b",null,fmt(x.n)),el("small",null,Math.round(x.n/tot*100)+"%")))))))); return;}
-  b.append(tipHost(el("div",{class:"cht"},el("div",{class:"cht-h"},measure+" por "+g.name+(kind==="donut"&&live.length>6?" · mais de 6 fatias: mostrado em barras":"")),
-    data.map(x=>el("div",{class:"cht-r"},el("span",{class:"cht-l"},tag(x.o)),el("span",{class:"cht-t"},el("i",{class:"c-"+(x.o.color||"gray"),style:{width:(x.n/max*100)+"%"},"data-tip":x.o.name+": "+fmt(x.n)})),el("b",null,fmt(x.n)))))));
+  // barras: sem trilho, uma cor de destaque no maior grupo, nome e valor na linha
+  const lead=live.length>1&&live.filter(x=>x.n===max).length===1?live.find(x=>x.n===max):null;
+  b.append(tipHost(el("div",{class:"cht"},el("div",{class:"ov"},measure+" por "+g.name+(kind==="donut"&&live.length>6?" · mais de 6 fatias: mostrado em barras":"")),
+    lead?hlEl([{t:lead.o.name+" é o maior grupo"},": "+fmt(lead.n)+" de "+fmt(tot)]):null,
+    data.map(x=>el("div",{class:"cht-r"},el("span",{class:"cht-l",title:x.o.name},x.o.name),el("span",{class:"cht-t"},x.n>0?el("i",{class:x===lead?"acc":null,style:{width:(x.n/max*100)+"%"},"data-tip":x.o.name+": "+fmt(x.n)}):null),el("b",null,fmt(x.n),tot?el("small",null," · "+Math.round(x.n/tot*100)+"%"):null))))));
 }
 function drawFeed(b,d,v,rows){
   const list=v.sortBy?rows:[...rows].sort((x,y)=>(y.ts||0)-(x.ts||0));
@@ -2639,14 +2656,16 @@ function panelView(){
   const weighted=scp?deals.reduce((a,r)=>a+val(r)*(typeof r.props?.[scp.id]==="number"?r.props[scp.id]:0)/100,0):0,adv=pipe&&pipe.late&&stgp?deals.filter(r=>pipe.late.includes(r.props?.[stgp.id])).reduce((a,r)=>a+val(r),0):0;
   /* ---- peças de gráfico ---- */
   const tipOn=n=>{n.addEventListener("mouseover",e=>{const t=e.target.closest("[data-tip]");if(!t)return dashTip();dashTip(t.dataset.tip,e);});n.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]");if(t)dashTip(t.dataset.tip,e);});n.addEventListener("mouseleave",()=>dashTip());return n;};
-  const card=(title,body,o={})=>el("section",{class:"dcard"+(o.span?" s"+o.span:"")},el("h2",null,title,o.href?el("a",{href:o.href,class:"h2link"},o.link||"Abrir"):o.tab?el("button",{class:"h2link",onclick:()=>{S.panelTab=o.tab;renderMain();}},"Ver tudo"):null),o.note?el("p",{class:"dnote"},o.note):null,body);
+  // o.hl = título que conclui (trechos de hlEl); com ele, o nome do card vira rótulo pequeno
+  const card=(title,body,o={})=>{const link=o.href?el("a",{href:o.href,class:"h2link"},o.link||"Abrir"):o.tab?el("button",{class:"h2link",onclick:()=>{S.panelTab=o.tab;renderMain();}},"Ver tudo"):null;
+    return el("section",{class:"dcard"+(o.span?" s"+o.span:"")},o.hl?[el("div",{class:"ov"},title,link),hlEl(o.hl)]:el("h2",null,title,link),o.note?el("p",{class:"dnote"},o.note):null,body);};
   const empty=t=>el("div",{class:"hempty"},t);
-  // barras horizontais ordenadas: uma cor, valor ao lado; parts = [{v,cls,name}] empilha
+  // barras horizontais: cinza por padrão; cls "acc" (verde) ou "bad" (vermelho) marca a parte que conta a história; valor e nome na própria linha
   const hbars=(rows,o={})=>{const fmt=o.fmt||(v=>v.toLocaleString("pt-BR")),tot=r=>r.parts?r.parts.reduce((a,x)=>a+x.v,0):r.v,max=Math.max(1,...rows.map(tot));
     if(!rows.length)return empty(o.empty||"Sem dados.");
     return tipOn(el("div",{class:"hb"+(o.wide?" wide":"")},rows.map(r=>el(r.href?"a":"div",{class:"hbr",href:r.href||null},el("span",{class:"hbl",title:r.label},r.label),
-      el("span",{class:"hbt"},(r.parts||[{v:r.v,cls:r.cls||""}]).filter(x=>x.v>0).map(x=>el("i",{class:x.cls||"",style:{width:(x.v/max*100)+"%",...(x.op?{opacity:x.op}:{})},"data-tip":r.label+(x.name?" · "+x.name:"")+": "+fmt(x.v)}))),
-      el("b",null,fmt(tot(r)),r.sub?el("small",null," "+r.sub):null)))));};
+      el("span",{class:"hbt"},(r.parts||[{v:r.v,cls:r.cls||""}]).filter(x=>x.v>0).map(x=>el("i",{class:x.cls||"",style:{width:(x.v/max*100)+"%"},"data-tip":r.label+(x.name?" · "+x.name:"")+": "+fmt(x.v)}))),
+      el("b",null,fmt(tot(r)),r.sub?el("small",{class:r.subCls||null}," "+r.sub):null)))));};
   // barra segmentada: um todo em até 6 partes, com legenda
   const seg=(parts,o={})=>{const ps=parts.filter(x=>x.v>0),tot=ps.reduce((a,x)=>a+x.v,0),fmt=o.fmt||(v=>v.toLocaleString("pt-BR"));
     if(!tot)return empty(o.empty||"Sem dados.");
@@ -2654,7 +2673,7 @@ function panelView(){
       o.legend===false?null:el("div",{class:"sgl"},ps.map(x=>el("span",null,el("i",{class:x.cls||"",style:x.op?{opacity:x.op}:{}}),x.name,el("b",null,fmt(x.v)))))));};
   // colunas no tempo
   const cols=(pts,o={})=>{const max=Math.max(1,...pts.map(x=>x.v));if(!pts.some(x=>x.v))return empty(o.empty||"Sem dados.");
-    return tipOn(el("div",{class:"cl",role:"img","aria-label":pts.map(x=>x.label+": "+x.v).join(", ")},pts.map(x=>el("div",{class:"clc","data-tip":(x.tip||x.label)+": "+x.v},el("b",null,x.v||""),el("span",{class:"clb"},el("i",{class:x.cls||"",style:{height:(x.v/max*100)+"%"}})),el("small",null,x.label)))));};
+    return tipOn(el("div",{class:"cl",role:"img","aria-label":pts.map(x=>x.label+": "+x.v).join(", ")},pts.map(x=>el("div",{class:"clc"+(x.cls?" key "+x.cls:""),"data-tip":(x.tip||x.label)+": "+x.v},el("b",null,x.v||""),el("span",{class:"clb"},el("i",{class:x.cls||"",style:{height:(x.v/max*100)+"%"}})),el("small",null,x.label)))));};
   const kpi=(n,label,o={})=>el("div",{class:"kpi"+(o.warn&&n?" warn":""),title:o.title||null},el("b",null,String(n)),el("span",null,label),o.hint?el("small",null,o.hint):null);
   const kpis=(...k)=>el("div",{class:"kpis s12"},k.filter(Boolean));
   const stParts=(d,rows)=>{const st=stOf(d);if(!st)return[];const out=(st.options||[]).map(o=>({name:o.name,v:rows.filter(r=>r.props?.[st.id]===o.id).length,cls:"c-"+(o.color||"gray")}));const none=rows.filter(r=>!opt(st,r)).length;if(none)out.push({name:"Sem "+st.name.toLowerCase(),v:none,cls:"c-gray"});return out;};
@@ -2662,15 +2681,39 @@ function panelView(){
   const personOf=t=>{const o=opt(P(t.d,p=>p.type==="person"),t.r);return o?o.name:"Sem responsável";};
   const teamsOf=t=>{const tr=teamRel(t.d),ids=tr&&Array.isArray(t.r.props?.[tr.id])?t.r.props[tr.id].filter(id=>page(id)):[];return ids.length?ids.map(id=>page(id).title||"Equipe"):["Sem equipe"];};
   const split=(list,keyFn)=>{const m=new Map();list.forEach(t=>[].concat(keyFn(t)).forEach(k=>{const x=m.get(k)||{ok:0,late:0};const d=dueOf(t.d,t.r);if(d&&d<today)x.late++;else x.ok++;m.set(k,x);}));
-    return[...m.entries()].sort((x,y)=>(y[1].ok+y[1].late)-(x[1].ok+x[1].late)).map(([k,x])=>({label:k,parts:[{v:x.late,cls:"bad",name:"atrasadas"},{v:x.ok,cls:"",name:"no prazo"}],sub:x.late?"· "+x.late+" atras.":""}));};
+    return[...m.entries()].sort((x,y)=>(y[1].ok+y[1].late)-(x[1].ok+x[1].late)).map(([k,x])=>({label:k,late:x.late,parts:[{v:x.late,cls:"bad",name:"atrasadas"},{v:x.ok,cls:"",name:"no prazo"}],sub:x.late?"· "+plural(x.late,"atrasada","atrasadas"):"",subCls:"bad"}));};
   const weekly=(list,dateOf)=>{const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),pts=[{label:"Atraso",v:0,cls:"bad",tip:"Com prazo vencido"}];
-    for(let i=0;i<7;i++){const a=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+7*i),z=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6);pts.push({label:i===0?"Agora":String(a.getDate()).padStart(2,"0")+"/"+String(a.getMonth()+1).padStart(2,"0"),a:iso(a),z:iso(z),v:0,tip:(i===0?"Esta semana, ":"Semana de ")+fmtDate(iso(a))+" a "+fmtDate(iso(z))});}
+    for(let i=0;i<7;i++){const a=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+7*i),z=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6);pts.push({cls:i===0?"ink":"",label:i===0?"Agora":String(a.getDate()).padStart(2,"0")+"/"+String(a.getMonth()+1).padStart(2,"0"),a:iso(a),z:iso(z),v:0,tip:(i===0?"Esta semana, ":"Semana de ")+fmtDate(iso(a))+" a "+fmtDate(iso(z))});}
     list.forEach(x=>{const d=dateOf(x);if(!d)return;if(d<today)pts[0].v++;else{const b=pts.find(q=>q.a&&d>=q.a&&d<=q.z);if(b)b.v++;}});return pts;};
-  const legend2=()=>el("div",{class:"sgl"},el("span",null,el("i",{class:"bad"}),"Atrasadas"),el("span",null,el("i"),"No prazo"));
+  /* ---- títulos que concluem: calculados dos mesmos dados do gráfico; sem conclusão sustentada, devolvem null e fica só o nome ---- */
+  const lateHl=(rows,verb)=>{if(!rows.length)return null;const of=", de "+plural(open.length,"aberta","abertas");
+    if(!late.length)return[{t:"Nenhuma tarefa atrasada"},of];
+    const top=rows.reduce((a,r)=>r.late>a.late?r:a),solo=rows.filter(r=>r.late===top.late).length===1;
+    if(late.length<2||!solo)return[{t:plural(late.length,"tarefa atrasada","tarefas atrasadas"),k:"bad"},of];
+    const n={t:top.late+" das "+late.length+" tarefas atrasadas",k:"bad"};
+    return/^sem /.test(norm(top.label))?[n," estão "+top.label.toLowerCase()]:[top.label+" "+verb+" ",n];};
+  const weekHl=(pts,L,W,W0)=>{const l=pts[0].v,w=pts[1].v;if(!pts.some(x=>x.v))return null;
+    if(l)return[{t:plural(l,L[0],L[1]),k:"bad"},w?" e "+plural(w,W[0],W[1])+" nesta semana":""];
+    return w?[plural(w,W0[0],W0[1])+" nesta semana",", nada em atraso"]:["Nada em atraso nem para esta semana"];};
+  const taskWk=p=>weekHl(p,["tarefa já venceu","tarefas já venceram"],["vence","vencem"],["tarefa vence","tarefas vencem"]);
+  const pv=r=>r.parts?r.parts[0].v:r.v,topOf=rows=>{if(rows.length<2)return null;const t=rows.reduce((a,r)=>pv(r)>pv(a)?r:a);return pv(t)>0&&rows.filter(r=>pv(r)===pv(t)).length===1?t:null;};
+  // destaca a maior barra e devolve o título "X concentra N% ..."
+  const lead=(rows,tot,tail)=>{const t=topOf(rows);if(t)(t.parts?t.parts[0]:t).cls="acc";return{rows,hl:t&&tot?[{t:t.label+" concentra "+pct(pv(t),tot)+"%"}," "+tail]:null};};
+  const leadCard=(title,rows,tot,tail,o={})=>{const x=lead(rows,tot,tail);return card(title,hbars(x.rows,{fmt:o.fmt}),{span:o.span,hl:x.hl});};
+  // status em barras: concluído/no rumo em verde, bloqueio e risco em vermelho, o resto em cinza
+  const stRows=(d,rows,good)=>stParts(d,rows).filter(x=>x.v>0).map(x=>{const n=norm(x.name);return{label:x.name,parts:[{v:x.v,cls:good.test(n)?"acc":/risco|atras|bloq|fora/.test(n)?"bad":""}],sub:"· "+pct(x.v,rows.length)+"%"};});
+  const accSum=rs=>rs.filter(r=>r.parts[0].cls==="acc").reduce((a,r)=>a+r.parts[0].v,0);
   const dueList=(n)=>{const due=[...open.map(t=>({r:t.r,d:t.d,x:dueOf(t.d,t.r)})),...metas.filter(m=>!isDone(m.d,m.r)).map(m=>({r:m.r,d:m.d,x:dueOf(m.d,m.r)}))].filter(q=>q.x&&q.x<=soon).sort((a,b)=>a.x.localeCompare(b.x)).slice(0,n);
     return due.length?el("div",null,due.map(q=>el("div",{class:"hrow"},el("a",{href:"#p-"+q.r.id},q.r.title||"Sem título"),el("small",null,q.d.title||""),el("small",{class:q.x<today?"late":""},fmtDate(q.x))))):empty("Nenhum prazo vencido nem nos próximos 14 dias.");};
   const money=(pr)=>(pr.options||[]).map(o=>({label:o.name,v:deals.filter(r=>r.props?.[pr.id]===o.id).reduce((a,r)=>a+val(r),0)})).filter(g=>g.v>0);
-  const stageRows=()=>{const os=(stgp.options||[]).filter(o=>deals.some(r=>r.props?.[stgp.id]===o.id));return os.map((o,i)=>{const rs=deals.filter(r=>r.props?.[stgp.id]===o.id);return{label:o.name,parts:[{v:vp?rs.reduce((a,r)=>a+val(r),0):rs.length,op:ord(i,os.length)}],sub:vp?"· "+rs.length:""};});};
+  const stageRows=()=>{const os=(stgp.options||[]).filter(o=>deals.some(r=>r.props?.[stgp.id]===o.id));return os.map((o,i)=>{const rs=deals.filter(r=>r.props?.[stgp.id]===o.id);return{label:o.name,adv:!!(pipe.late&&pipe.late.includes(o.id)),parts:[{v:vp?rs.reduce((a,r)=>a+val(r),0):rs.length,op:ord(i,os.length)}],sub:vp?"· "+plural(rs.length,"negócio","negócios"):""};});};
+  // fases: verde nas fases avançadas (ou, sem essa marcação na base, na maior fase); o título diz quanto do aberto está lá
+  const stageCard=o=>{const rows=stageRows(),adv=rows.filter(r=>r.adv),title=vp?"Valor em aberto por fase":"Negócios por fase";let hl=null;
+    if(pipe.late&&rows.length){const a=adv.reduce((s,r)=>s+r.parts[0].v,0),nm=adv.map(r=>r.label.toLowerCase()),where=nm.length&&nm.length<=2?nm.join(" ou "):"fase avançada";adv.forEach(r=>{r.parts[0].cls="acc";});
+      hl=a?[{t:(vp?short(a):plural(a,"negócio","negócios"))+" em "+where},", de "+(vp?short(openVal):deals.length)+" em aberto"]:["Nenhum negócio em fase avançada",", de "+(vp?short(openVal):deals.length)+" em aberto"];}
+    else hl=lead(rows,vp?openVal:deals.length,vp?"do valor em aberto":"dos negócios em aberto").hl;
+    return card(title,hbars(rows,{fmt:vp?short:undefined,wide:1}),{...o,hl});};
+
   /* ---- o que pede atenção ---- */
   const att=[];
   if(late.length){const by=new Map();late.forEach(t=>{const k=personOf(t).split(" ")[0];by.set(k,(by.get(k)||0)+1);});att.push({t:plural(late.length,"tarefa atrasada","tarefas atrasadas"),d:[...by.entries()].sort((x,y)=>y[1]-x[1]).slice(0,4).map(([k,n])=>k+" "+n).join(" · "),tab:"exec"});}
@@ -2688,45 +2731,47 @@ function panelView(){
   const sortedM=[...metas].sort((x,y)=>rank(x)-rank(y)||String(dueOf(x.d,x.r)||"9").localeCompare(String(dueOf(y.d,y.r)||"9")));
   const area=(t,title,hero,sub,viz,warn)=>el("button",{class:"darea s3",onclick:go2(t)},el("h2",null,title),el("b",{class:warn?"warn":""},String(hero)),el("span",null,sub),viz);
   const taskSplit=()=>[{name:"Atrasadas",v:late.length,cls:"bad"},{name:"Próximos 7 dias",v:open.filter(t=>{const x=dueOf(t.d,t.r);return x&&x>=today&&x<=week;}).length,cls:""},{name:"Depois",v:open.filter(t=>{const x=dueOf(t.d,t.r);return x&&x>week;}).length,cls:"",op:.5},{name:"Sem prazo",v:open.filter(t=>!dueOf(t.d,t.r)).length,cls:"neutral"}];
+  const wk=weekly(open,t=>dueOf(t.d,t.r)),byTeam=split(open,teamsOf);
   if(tab==="resumo"){
     grid.append(attn,
       area("metas","Metas",metas.length?onTrack+"/"+metas.length:"0","no rumo ou concluídas",md0?seg(stParts(md0,metas.map(m=>m.r)),{thin:1,legend:false}):null),
       area("exec","Tarefas",open.length,late.length?plural(late.length,"atrasada","atrasadas")+" · "+pct(late.length,open.length)+"% das abertas":"abertas, nenhuma atrasada",seg(taskSplit(),{thin:1,legend:false})),
       pipe?area("com","Comercial",vp?short(openVal):deals.length,vp?plural(deals.length,"negócio em aberto","negócios em aberto"):"contas no pipeline",stgp?seg(stageRows().map(r=>({name:r.label,v:r.parts[0].v,op:r.parts[0].op})),{thin:1,legend:false,fmt:vp?short:undefined}):null):null,
       fd&&fst?area("cap","Captação",fActive.length,"fundos em conversa ou além"+(fLate.length?" · "+plural(fLate.length,"follow-up vencido","follow-ups vencidos"):""),seg(stParts(fd,funds),{thin:1,legend:false})):null,
-      card("Prazos das tarefas por semana",cols(weekly(open,t=>dueOf(t.d,t.r)),{empty:"Nenhuma tarefa aberta com prazo."}),{span:7,tab:"exec",note:"Tarefas abertas pela semana em que vencem."}),
-      card("Tarefas abertas por equipe",el("div",null,hbars(split(open,teamsOf).slice(0,8),{empty:"Nenhuma tarefa aberta."}),legend2()),{span:5,tab:"exec"}),
-      pipe&&stgp?card(vp?"Valor em aberto por fase":"Negócios por fase",hbars(stageRows(),{fmt:vp?short:undefined,wide:1}),{span:7,tab:"com",note:vp?"Soma das propostas em aberto em cada fase; ao lado, quantos negócios.":null}):null,
+      card("Prazos das tarefas por semana",cols(wk,{empty:"Nenhuma tarefa aberta com prazo."}),{span:7,tab:"exec",hl:taskWk(wk)}),
+      card("Tarefas abertas por equipe",hbars(byTeam.slice(0,8),{empty:"Nenhuma tarefa aberta."}),{span:5,tab:"exec",hl:lateHl(byTeam,"concentra")}),
+      pipe&&stgp?stageCard({span:7,tab:"com"}):null,
       card("Prazos vencidos e dos próximos 14 dias",dueList(7),{span:pipe&&stgp?5:12,tab:"exec"}));
   }else if(tab==="exec"){
-    const done=tasks.length-open.length;
+    const done=tasks.length-open.length,byPerson=split(open,personOf),tRows=td0?tasks.filter(t=>t.d===td0).map(t=>t.r):[],tSt=td0?stRows(td0,tRows,/conclu|feit|done|finaliz|entreg/):[],blk=tSt.filter(r=>/bloq/.test(norm(r.label))).reduce((a,r)=>a+r.parts[0].v,0);
     grid.append(kpis(kpi(open.length,"tarefas abertas"),kpi(late.length,"atrasadas",{warn:1,hint:pct(late.length,open.length)+"% das abertas"}),kpi(taskSplit()[1].v,"vencem em 7 dias"),kpi(noOwner.length,"sem responsável",{warn:1}),kpi(done,"concluídas",{hint:pct(done,tasks.length)+"% do total"})),
-      card("Tarefas por status",td0?seg(stParts(td0,tasks.filter(t=>t.d===td0).map(t=>t.r))):empty("Sem base de Tarefas."),{span:12,href:td0&&"#p-"+td0.id}),
-      card("Prazos por semana",cols(weekly(open,t=>dueOf(t.d,t.r)),{empty:"Nenhuma tarefa aberta com prazo."}),{span:7,note:"Tarefas abertas pela semana em que vencem."}),
-      card("Abertas por equipe",el("div",null,hbars(split(open,teamsOf),{empty:"Nenhuma tarefa aberta."}),legend2()),{span:5}),
-      card("Abertas por pessoa",el("div",null,hbars(split(open,personOf),{empty:"Nenhuma tarefa aberta."}),legend2()),{span:7}),
+      card("Tarefas por status",td0?hbars(tSt,{wide:1,empty:"A base de Tarefas está vazia."}):empty("Sem base de Tarefas."),{span:12,href:td0&&"#p-"+td0.id,hl:tSt.length?[{t:pct(accSum(tSt),tRows.length)+"% das tarefas concluídas"},blk?"; "+plural(blk,"bloqueada","bloqueadas"):""]:null}),
+      card("Prazos por semana",cols(wk,{empty:"Nenhuma tarefa aberta com prazo."}),{span:7,hl:taskWk(wk)}),
+      card("Abertas por equipe",hbars(byTeam,{empty:"Nenhuma tarefa aberta."}),{span:5,hl:lateHl(byTeam,"concentra")}),
+      card("Abertas por pessoa",hbars(byPerson,{empty:"Nenhuma tarefa aberta."}),{span:7,hl:lateHl(byPerson,"tem")}),
       card("Prazos vencidos e dos próximos 14 dias",dueList(12),{span:5}));
   }else if(tab==="metas"){
     const act=sortedM.filter(m=>rank(m)<3),dn=sortedM.filter(m=>rank(m)===3),box=el("div",{hidden:!S.panelDone});dn.forEach(m=>box.append(metaRow(m)));
     const lbl=()=>(S.panelDone?"Ocultar ":"Mostrar ")+plural(dn.length,"concluída","concluídas");
     grid.append(kpis(kpi(metas.length?onTrack+"/"+metas.length:"0","no rumo ou concluídas",{hint:pct(onTrack,metas.length)+"%"}),kpi(mDone.length,"concluídas"),kpi(mRisk.length,"em risco ou atrasadas",{warn:1}),kpi(metas.filter(m=>!progress(m)&&rank(m)<3).length,"sem indicador de progresso")),
-      card("Metas por status",md0?seg(stParts(md0,metas.map(m=>m.r))):empty("Ainda não existe uma base de Metas."),{span:12,href:md0&&"#p-"+md0.id}),
+      card("Metas por status",md0?hbars(stRows(md0,metas.map(m=>m.r),/rumo|conclu|ok|dia/),{wide:1,empty:"A base de Metas está vazia."}):empty("Ainda não existe uma base de Metas."),{span:12,href:md0&&"#p-"+md0.id,hl:metas.length?[{t:onTrack+" de "+plural(metas.length,"meta","metas")+" no rumo ou concluídas"},mRisk.length?"; "+mRisk.length+" em risco ou atrasadas":""]:null}),
       card("Em aberto",el("div",null,act.length?act.map(metaRow):empty(metas.length?"Todas as metas estão concluídas.":"A base de Metas está vazia."),dn.length?el("button",{class:"more","aria-expanded":String(!!S.panelDone),onclick:e=>{S.panelDone=!S.panelDone;box.hidden=!S.panelDone;e.currentTarget.setAttribute("aria-expanded",String(S.panelDone));e.currentTarget.textContent=lbl();}},lbl()):null,box),{span:12,note:"Em risco primeiro; depois por prazo."}));
   }else if(tab==="com"){
     const cl=keyProp(pipe,"close"),ic=keyProp(pipe,"icp"),pd=keyProp(pipe,"product"),top=[...deals].sort((x,y)=>val(y)-val(x)).slice(0,8);
     grid.append(kpis(kpi(deals.length,pipe.tpl?"negócios em aberto":"contas no pipeline"),vp&&kpi(short(openVal),"em propostas em aberto",{title:brl(openVal)}),vp&&scp&&kpi(short(weighted),"previsão ponderada pelo score",{title:brl(weighted),hint:pct(weighted,openVal)+"% do valor em aberto"}),vp&&pipe.late&&kpi(short(adv),"em fase avançada",{title:brl(adv),hint:"negociação em diante"}),vp&&deals.length&&kpi(short(openVal/deals.length),"ticket médio")),
-      stgp?card(vp?"Valor em aberto por fase":"Negócios por fase",hbars(stageRows(),{fmt:vp?short:undefined,wide:1}),{span:12,href:"#p-"+pipe.id,note:vp?"Soma das propostas em aberto em cada fase; ao lado, quantos negócios. Tom mais escuro = fase mais avançada.":null}):null,
-      vp&&cl?card("Por previsão de assinatura",hbars(money(cl),{fmt:short}),{span:6}):null,
-      vp&&pd?card("Por produto",hbars(money(pd).sort((x,y)=>y.v-x.v),{fmt:short}),{span:6}):null,
-      vp&&ic?card("Por ICP",hbars(money(ic).sort((x,y)=>y.v-x.v),{fmt:short}),{span:6}):null,
+      stgp?stageCard({span:12,href:"#p-"+pipe.id}):null,
+      vp&&cl?leadCard("Por previsão de assinatura",money(cl),openVal,"do valor em aberto",{fmt:short,span:6}):null,
+      vp&&pd?leadCard("Por produto",money(pd).sort((x,y)=>y.v-x.v),openVal,"do valor em aberto",{fmt:short,span:6}):null,
+      vp&&ic?leadCard("Por ICP",money(ic).sort((x,y)=>y.v-x.v),openVal,"do valor em aberto",{fmt:short,span:6}):null,
       vp?card("Maiores negócios em aberto",el("div",null,top.map(r=>el("div",{class:"hrow"},el("a",{href:"#p-"+r.id},r.title||"Sem título"),el("small",null,(opt(stgp,r)||{}).name||""),el("small",null,brl(val(r)))))),{span:6}):null);
   }else if(tab==="cap"){
     const tier=P(fd,p=>p.type==="select"&&/^tier/.test(norm(p.name))),onda=P(fd,p=>p.type==="select"&&/^onda/.test(norm(p.name))),os=(fst.options||[]);
     const byOpt=pr=>(pr.options||[]).map(o=>({label:o.name,v:funds.filter(r=>r.props?.[pr.id]===o.id).length})).filter(x=>x.v);
+    const fwk=ffu?weekly(funds.filter(fPend),r=>r.props?.[ffu.id]):null;
     grid.append(kpis(kpi(fActive.length,"em conversa ou além"),kpi(funds.filter(r=>/^(due diligence|term sheet)/.test(fName(r))).length,"em due diligence ou term sheet"),kpi(fLate.length,"follow-ups vencidos",{warn:1,hint:fToday.length?plural(fToday.length,"vence hoje","vencem hoje"):"sem conversa desde a data marcada"}),kpi(funds.filter(r=>fName(r).startsWith("investiu")).length,"já investiram"),kpi(funds.length,"fundos no CRM",{hint:funds.filter(r=>/^(mapeado|a conversar)/.test(fName(r))).length+" ainda sem conversa"})),
-      card("Funil de fundos por status",hbars(os.map((o,i)=>({label:o.name,parts:[{v:funds.filter(r=>r.props?.[fst.id]===o.id).length,cls:/^(passou|sem fit|sem resposta)/.test(norm(o.name))?"neutral":"",op:/^(passou|sem fit|sem resposta)/.test(norm(o.name))?1:ord(Math.min(i,5),6)}]})).filter(r=>r.parts[0].v),{wide:1}),{span:7,href:"#p-"+fd.id,note:"Tom mais escuro = mais perto do cheque. Cinza = fora da rodada."}),
-      card("Follow-ups por semana",ffu?cols(weekly(funds.filter(fPend),r=>r.props?.[ffu.id]),{empty:"Nenhum follow-up marcado."}):empty("A base não tem data de follow-up."),{span:5}),
-      tier?card("Por tier",hbars(byOpt(tier)),{span:6}):null,onda?card("Por onda",hbars(byOpt(onda)),{span:6}):null,
+      card("Funil de fundos por status",hbars(os.map(o=>({label:o.name,parts:[{v:funds.filter(r=>r.props?.[fst.id]===o.id).length,cls:/^(em conversa|due diligence|term sheet)/.test(norm(o.name))?"acc":""}]})).filter(r=>r.parts[0].v),{wide:1}),{span:7,href:"#p-"+fd.id,hl:funds.length?[{t:plural(fActive.length,"fundo","fundos")+" em conversa ou além"},", de "+funds.length+" no CRM"]:null}),
+      card("Follow-ups por semana",fwk?cols(fwk,{empty:"Nenhum follow-up marcado."}):empty("A base não tem data de follow-up."),{span:5,hl:fwk?weekHl(fwk,["follow-up vencido","follow-ups vencidos"],["vence","vencem"],["follow-up vence","follow-ups vencem"]):null}),
+      tier?leadCard("Por tier",byOpt(tier),funds.length,"dos fundos",{span:6}):null,onda?leadCard("Por onda",byOpt(onda),funds.length,"dos fundos",{span:6}):null,
       card("Follow-ups vencidos",fLate.length?el("div",null,[...fLate].sort((x,y)=>String(y.props[ffu.id]).localeCompare(String(x.props[ffu.id]))).slice(0,12).map(r=>el("div",{class:"hrow"},el("a",{href:"#p-"+r.id},r.title||"Sem nome"),el("small",null,(opt(fst,r)||{}).name||""),el("small",{class:"late"},fmtDate(r.props[ffu.id]))))):empty("Nenhum follow-up vencido."),{span:12}));
   }
   const pscSel=scopeSel("pn-scope","panel",()=>renderMain()),pscNote=!ptm?"":psc==="mine"?(myTeams().length?"Metas e tarefas de "+myTeams().map(x=>x.title).join(", ")+" e as atribuídas a você.":"Você ainda não está em nenhuma equipe: aparecem só as tarefas atribuídas a você."):"Metas e tarefas da equipe "+(page(psc).title||"")+".";
@@ -2739,7 +2784,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1795531504";let newer=false;
+const BUILD="1795985440";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
