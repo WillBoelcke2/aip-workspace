@@ -208,6 +208,17 @@ O Painel tem uma aba por área: **Resumo**, **Execução**, **Metas**, **Comerci
 
 Nos gráficos do Painel e nos blocos de gráfico das páginas, o título diz a conclusão (por exemplo, "TI concentra 9 das 21 tarefas atrasadas") e é calculado dos mesmos dados; o nome do gráfico fica como rótulo pequeno acima. As barras são cinza e só o que conta a história tem cor: vermelho para atraso, bloqueio e risco; verde para concluído, fase avançada ou o maior grupo. Não há legenda separada: o nome e o valor ficam na própria linha.
 
+### Marketing: métricas de redes sociais
+
+A aba **Marketing** do Painel lê a base **Conteúdos**, que tem uma linha por post (data, conta, formato, visualizações, alcance, curtidas, comentários, envios, salvamentos, cliques no link, seguidores ganhos e tempo médio assistido). Ela mostra os números do período, uma leitura automática com o que os números mostram e o que fazer, e os gráficos de retenção, formato, semana, envios e cliques.
+
+Para atualizar, qualquer pessoa com acesso de edição faz assim:
+
+1. No Meta Business Suite, abra **Insights**, depois **Conteúdo**, escolha o período e clique em **Exportar dados**.
+2. No Workspace, abra o Painel, aba Marketing, e clique em **Atualizar métricas**. Escolha o arquivo exportado (ou cole os dados).
+
+Posts que já estão na base são atualizados, não duplicados. A importação reconhece os cabeçalhos em português e em inglês. A leitura automática descreve o período; com poucos posts ela não prova causa. Alcance, tempo assistido e cliques só existem nos conteúdos que vieram dos Insights.
+
 ## Páginas com bases, gráficos e colunas
 
 Digite `/` numa página para inserir:

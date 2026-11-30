@@ -653,6 +653,15 @@ button.h2link{font:inherit;font-size:13px}
 h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .dcard .ov{margin-bottom:8px}.dcard h3.hl{margin-bottom:8px}
 @media (max-width:820px){.hbr,.hb.wide .hbr{grid-template-columns:minmax(64px,96px) minmax(0,1fr) auto;gap:8px}}
+/* Marketing: barra de período, leitura automática */
+.mkbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.mkbar .inp{width:auto;min-width:176px;padding-right:28px}.mkbar small{color:var(--muted);font-size:13px;margin-right:auto}.mkbar .h2link{font-size:13px}
+.home .rb{background:var(--mist);border-radius:16px;padding:20px 24px;display:grid;gap:12px}
+.rb .rbh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}.rb .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.home .rb h3{font:600 18px/1.3 var(--display);margin:0;color:var(--text)}
+.rb ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.rb .lim{font-size:13px;color:var(--text-2)}
+.rb .sug{display:grid;gap:8px}.rb .sug>div{background:var(--bg);border-radius:12px;padding:12px 16px;display:grid;gap:2px}.rb .sug b{font-weight:600;font-size:14px}.rb .sug span{font-size:13px;color:var(--muted)}
+.dash .clc b{white-space:nowrap}
+.mkrow{justify-content:space-between}.mkrow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrow small{color:var(--muted);white-space:nowrap}.mkrow b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 #dtip{position:fixed;z-index:90;background:var(--text);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.dgrid>.s3{grid-column:span 6}.dgrid>.s5,.dgrid>.s6,.dgrid>.s7{grid-column:span 12}}
 @media (max-width:820px){.dgrid>.s3{grid-column:span 12}.kpi{border-right:0;border-bottom:1px solid var(--line)}.cl{gap:4px}}
@@ -2623,6 +2632,86 @@ function homeView(){
 }
 
 /* ============ Painel ============ */
+/* ============ Marketing: base Conteúdos, importação de métricas e leitura ============ */
+// Uma linha por post. A chave (key) de cada coluna é o que a aba Marketing do Painel e a importação usam; os nomes das colunas podem ser editados à vontade.
+const MKT_COLS=[["date","Data","date"],["account","Conta","select"],["format","Formato","select"],["views","Visualizações","number"],["reach","Alcance","number"],["likes","Curtidas","number"],["comments","Comentários","number"],["shares","Envios","number"],["saves","Salvamentos","number"],["clicks","Cliques no link","number"],["follows","Seguidores ganhos","number"],["avg","Tempo médio assistido (s)","number"],["watch","Tempo assistido (min)","number"],["dur","Duração (s)","number"],["url","Link","url"],["source","Fonte","select"],["ext","ID de origem","text"]];
+const contentDb=()=>[...S.pages.values()].find(d=>d.kind==="db"&&d.tpl==="conteudos"&&alive(d));
+function ensureContentDb(){
+  let d=contentDb();if(d)return d;
+  const O=(name,color)=>({id:rid(),name,color}),home=[...S.pages.values()].find(p=>p.kind==="page"&&alive(p)&&!isRow(p)&&norm(p.title)==="marketing");
+  d={id:page("conteudos")?rid():"conteudos",kind:"db",tpl:"conteudos",title:"Conteúdos",parent:home?home.id:null,order:(kids(home?home.id:null).at(-1)?.order||0)+1,color:"mint",blocks:[],
+    schema:{props:[{id:"title",name:"Post",type:"title"},...MKT_COLS.map(([key,name,type])=>Object.assign({id:"mk-"+key,name,type,key},type==="select"?{options:key==="format"?[O("Reel","mint"),O("Carrossel","purple"),O("Foto","yellow"),O("Story","gray")]:key==="source"?[O("Insights","mint"),O("Público","gray")]:[]}:{}))]},
+    views:[{id:rid(),name:"Tabela",type:"table"},{id:rid(),name:"Por formato",type:"board",group:"mk-format"}]};
+  save(d);
+  if(home&&!(home.blocks||[]).some(b=>b.ref===d.id)){(home.blocks=home.blocks||[]).push({id:rid(),t:"page",ref:d.id});save(home);}
+  return d;
+}
+// números como o Business Suite e o Instagram mostram: "1.234", "12,8 mil", "1,2 mi", "1,234" (exportação em inglês)
+const mkNum=v=>{if(typeof v==="number")return isFinite(v)?v:null;let x=String(v??"").replace(/[‐-―−]/g,"-").trim().toLowerCase();if(!x||/^-+$/.test(x))return null;
+  const mult=/\bmil\b|\dk$/.test(x)?1e3:/\bmi\b|\dm$/.test(x)?1e6:1;x=x.replace(/[^\d.,]/g,"");if(!x)return null;
+  if(/,\d{1,2}$/.test(x))x=x.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(x))x=x.replace(/\./g,"");else if(/^\d{1,3}(,\d{3})+$/.test(x))x=x.replace(/,/g,"");else x=x.replace(",",".");
+  const n=parseFloat(x);return isFinite(n)?Math.round(n*mult*100)/100:null;};
+// durações: "1 h 17 min", "50 min 3 s", "14 s" ou um número de segundos
+const mkSecs=v=>{if(typeof v==="number")return isFinite(v)?v:null;const x=String(v??"").toLowerCase().trim();if(!x||/^[-‐-―]+$/.test(x))return null;let t=0,m,hit=false;
+  if((m=x.match(/(\d+)\s*h\b/))){t+=+m[1]*3600;hit=true;}if((m=x.match(/(\d+)\s*min/))){t+=+m[1]*60;hit=true;}if((m=x.match(/(\d+(?:[.,]\d+)?)\s*s(?![a-z])/))){t+=parseFloat(m[1].replace(",","."));hit=true;}
+  return hit?t:mkNum(x);};
+const MK_MES={jan:1,fev:2,feb:2,mar:3,abr:4,apr:4,mai:5,may:5,jun:6,jul:7,ago:8,aug:8,set:9,sep:9,out:10,oct:10,nov:11,dez:12,dec:12};
+const mkDate=(v,mdy)=>{const x=String(v??"").trim(),z=n=>String(n).padStart(2,"0");let m;if(!x)return"";
+  if((m=x.match(/^(\d{4})-(\d{2})-(\d{2})/)))return m[1]+"-"+m[2]+"-"+m[3];
+  if((m=x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))){const d=mdy?+m[2]:+m[1],mo=mdy?+m[1]:+m[2];return mo>=1&&mo<=12&&d>=1&&d<=31?m[3]+"-"+z(mo)+"-"+z(d):"";}
+  const n=norm(x);
+  if((m=n.match(/(\d{1,2}) de ([a-z]{3})[a-z]*(?: de (\d{4}))?/))&&MK_MES[m[2]]){let y=+m[3];if(!y){const now=new Date();y=now.getFullYear();if(new Date(y,MK_MES[m[2]]-1,+m[1])>new Date(now.getTime()+2*864e5))y--;}return y+"-"+z(MK_MES[m[2]])+"-"+z(m[1]);}
+  if((m=n.match(/([a-z]{3})[a-z]* (\d{1,2}),? (\d{4})/))&&MK_MES[m[1]])return m[3]+"-"+z(MK_MES[m[1]])+"-"+z(m[2]);
+  return"";};
+const mkFmt=v=>{const n=norm(v);return/reel|video/.test(n)?"Reel":/carro|carousel|album/.test(n)?"Carrossel":/stor/.test(n)?"Story":/foto|photo|imag/.test(n)?"Foto":String(v||"").trim();};
+// cabeçalhos aceitos: os nossos, os da tela de Insights e os da exportação do Meta Business Suite (em português ou inglês)
+const MK_HEAD=[["ext",/^(identificacao do post|id do post|post id|id de origem|ext)$/],["url",/^(link permanente|permalink|link|url)$/],["title",/^(descricao|description|legenda|caption|titulo|title|post)$/],["date",/^(horario de publicacao|publish time|data de publicacao|data da publicacao|data|date)$/],["account",/^(nome de usuario da conta|account username|nome da conta|account name|conta|account)$/],["format",/^(tipo de post|post type|tipo de conteudo|formato|format)$/],["views",/^(visualizacoes|views)$/],["reach",/^(alcance|reach)$/],["likes",/^(curtidas|likes|curtidas e reacoes|reactions)$/],["comments",/^(comentarios|comments)$/],["shares",/^(compartilhamentos|shares|envios)$/],["saves",/^(salvamentos|saves|salvos)$/],["clicks",/^(cliques no link|link clicks|cliques|clicks)$/],["follows",/^(seguidores|seguimentos|follows|seguidores ganhos)$/],["avg",/^(tempo medio de reproducao do video|tempo medio assistido( \(s\))?|average watch time|avg)$/],["watch",/^(tempo de visualizacao|tempo assistido( \(min\))?|watch time|watch)$/],["dur",/^(duracao( \((s|seg)\))?|duration( \(sec\))?|dur)$/],["source",/^(fonte|source)$/]];
+function metricsFrom(src){
+  const rows=(Array.isArray(src)?src:src&&Array.isArray(src.items)?src.items:[]).filter(r=>r&&typeof r==="object");if(!rows.length)return[];
+  const hn=h=>norm(h).replace(/[​]/g,"").replace(/\s+/g," ").trim(),heads=[...new Set(rows.flatMap(r=>Object.keys(r)))],map={};
+  MK_HEAD.forEach(([k,re])=>{const c=heads.filter(h=>re.test(hn(h)));if(c.length)map[k]=k==="date"?(c.find(h=>/publica|publish/.test(hn(h)))||c[0]):c[0];});
+  if(!map.title&&!map.ext)return[];
+  const dm=rows.map(r=>String(r[map.date]??"").match(/^(\d{1,2})\/(\d{1,2})\/\d{4}/)).filter(Boolean),mdy=dm.some(m=>+m[2]>12)||(!dm.some(m=>+m[1]>12)&&/publish|date/.test(hn(map.date||"")));
+  return rows.map(r=>{const g=k=>map[k]!=null?r[map[k]]:undefined,o={};
+    o.title=String(g("title")??"").replace(/\s+/g," ").trim();o.date=mkDate(g("date"),mdy);
+    let acc=String(g("account")??"").trim();if(acc&&!/\s/.test(acc)&&acc[0]!=="@")acc="@"+acc;o.account=acc;
+    o.format=mkFmt(g("format"));o.url=String(g("url")??"").trim();o.source=String(g("source")??"").trim()||"Insights";o.ext=String(g("ext")??"").trim();
+    ["views","reach","likes","comments","shares","saves","clicks","follows","dur"].forEach(k=>{const n=mkNum(g(k));if(n!=null)o[k]=n;});
+    const a=mkSecs(g("avg"));if(a!=null)o.avg=Math.round(a*10)/10;
+    const w=g("watch");if(w!=null&&w!==""){if(typeof w==="number"||/^[\d.,]+$/.test(String(w).trim())){if(/min|^watch$/.test(hn(map.watch))){const n=mkNum(w);if(n!=null)o.watch=n;}}else{const t=mkSecs(w);if(t!=null)o.watch=Math.round(t/6)/10;}}
+    return o;}).filter(o=>o.title||o.ext);
+}
+// grava na base: quem já existe (mesmo ID de origem, mesmo link ou mesma data e legenda) é atualizado; o resto entra como linha nova
+function importMetrics(list){
+  const d=ensureContentDb(),P=k=>keyProp(d,k),pid=k=>P(k)&&P(k).id,tk=(dt,t)=>(dt||"")+"|"+norm(t||"").replace(/[^a-z0-9]+/g," ").trim().slice(0,40);
+  const rows=kids(d.id),byExt=new Map(),byUrl=new Map(),byKey=new Map();
+  rows.forEach(r=>{const pr=r.props||{};if(pr[pid("ext")])byExt.set(pr[pid("ext")],r);if(pr[pid("url")])byUrl.set(pr[pid("url")],r);byKey.set(tk(pr[pid("date")],r.title),r);});
+  let add=0,upd=0,schema=false,ord=rows.at(-1)?.order||0;
+  const optId=(pr,name)=>{name=String(name).trim();if(!name)return null;let o=(pr.options=pr.options||[]).find(x=>norm(x.name)===norm(name));if(!o){o={id:rid(),name,color:COLORS[pr.options.length%COLORS.length]};pr.options.push(o);schema=true;}return o.id;};
+  (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;
+    const title=String(m.title||"").replace(/\s+/g," ").trim().slice(0,300)||"Sem legenda";
+    let r=(m.ext&&byExt.get(String(m.ext)))||(m.url&&byUrl.get(String(m.url)))||byKey.get(tk(m.date,title));const isNew=!r;
+    if(isNew){r={id:rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};}else if(m.title)r.title=title;
+    r.props=r.props||{};
+    MKT_COLS.forEach(([k,,type])=>{const v=m[k],pr=P(k);if(!pr||v==null||v==="")return;
+      if(type==="number"){const n=Number(v);if(isFinite(n))r.props[pr.id]=n;}else if(type==="select"){const id=optId(pr,v);if(id)r.props[pr.id]=id;}else r.props[pr.id]=String(v);});
+    save(r);if(r.props[pid("ext")])byExt.set(r.props[pid("ext")],r);if(r.props[pid("url")])byUrl.set(r.props[pid("url")],r);byKey.set(tk(r.props[pid("date")],r.title),r);isNew?add++:upd++;});
+  d.mktAt=Date.now();save(d);
+  return{add,upd,db:d.id};
+}
+function mktPop(anchor){
+  const ta=el("textarea",{class:"inp",rows:5,placeholder:"Ou cole aqui os dados (CSV ou JSON)","aria-label":"Dados de métricas"}),fi=el("input",{type:"file",accept:".csv,.tsv,.json,text/csv,application/json",hidden:true});
+  const run=txt=>{txt=String(txt||"").replace(/^﻿/,"").replace(/^sep=.\r?\n/i,"").trim();if(!txt)return toast("Escolha um arquivo ou cole os dados.");let src;
+    try{src=JSON.parse(txt);}catch(_){const t=csvTables(txt,"metricas");src=t.length?t[0].rows:null;}
+    const list=src?metricsFrom(src):[];if(!list.length)return toast("Não reconheci colunas de métricas neste arquivo. Ele precisa ter, no mínimo, a legenda do post.");
+    closePop();const r=importMetrics(list);S.panelTab="mkt";if(S.panel)renderMain();else location.hash="#painel";
+    toast(`Métricas atualizadas: ${r.add} ${r.add===1?"conteúdo novo":"conteúdos novos"}, ${r.upd} ${r.upd===1?"atualizado":"atualizados"}.`);};
+  fi.addEventListener("change",async e=>{const f=e.target.files[0];if(f)run(await f.text());});
+  pop(anchor||$(".side-foot"),[el("div",{class:"field",style:{"max-width":"360px"}},el("b",null,"Atualizar métricas de redes sociais"),
+      el("span",{style:{color:"var(--muted)","font-size":"13px"}},"No Meta Business Suite, abra Insights, depois Conteúdo, escolha o período e clique em Exportar dados. Traga o arquivo para cá. Posts que já estão na base são atualizados, não duplicados.")),
+    el("div",{class:"field"},el("button",{class:"btn line",onclick:()=>fi.click()},"Escolher arquivo"),fi,ta),
+    el("div",{class:"field"},el("button",{class:"btn pri",onclick:()=>run(ta.value)},"Importar"))],{focus:"x-none"});
+}
 function panelView(){
   const dbs=[...S.pages.values()].filter(d=>d.kind==="db"&&alive(d)),today=iso(new Date()),soon=iso(new Date(Date.now()+14*864e5));
   const P=(d,fn)=>props(d).find(fn),stOf=d=>P(d,p=>p.type==="status"),opt=(pr,r)=>pr&&(pr.options||[]).find(o=>o.id===r.props?.[pr.id]);
@@ -2673,7 +2762,7 @@ function panelView(){
       o.legend===false?null:el("div",{class:"sgl"},ps.map(x=>el("span",null,el("i",{class:x.cls||"",style:x.op?{opacity:x.op}:{}}),x.name,el("b",null,fmt(x.v)))))));};
   // colunas no tempo
   const cols=(pts,o={})=>{const max=Math.max(1,...pts.map(x=>x.v));if(!pts.some(x=>x.v))return empty(o.empty||"Sem dados.");
-    return tipOn(el("div",{class:"cl",role:"img","aria-label":pts.map(x=>x.label+": "+x.v).join(", ")},pts.map(x=>el("div",{class:"clc"+(x.cls?" key "+x.cls:""),"data-tip":(x.tip||x.label)+": "+x.v},el("b",null,x.v||""),el("span",{class:"clb"},el("i",{class:x.cls||"",style:{height:(x.v/max*100)+"%"}})),el("small",null,x.label)))));};
+    return tipOn(el("div",{class:"cl",role:"img","aria-label":pts.map(x=>x.label+": "+x.v).join(", ")},pts.map(x=>el("div",{class:"clc"+(x.cls?" key "+x.cls:""),"data-tip":(x.tip||x.label)+": "+(o.fmt?o.fmt(x.v):x.v)},el("b",null,x.v?(o.fmt?o.fmt(x.v):x.v):""),el("span",{class:"clb"},el("i",{class:x.cls||"",style:{height:(x.v/max*100)+"%"}})),el("small",null,x.label)))));};
   const kpi=(n,label,o={})=>el("div",{class:"kpi"+(o.warn&&n?" warn":""),title:o.title||null},el("b",null,String(n)),el("span",null,label),o.hint?el("small",null,o.hint):null);
   const kpis=(...k)=>el("div",{class:"kpis s12"},k.filter(Boolean));
   const stParts=(d,rows)=>{const st=stOf(d);if(!st)return[];const out=(st.options||[]).map(o=>({name:o.name,v:rows.filter(r=>r.props?.[st.id]===o.id).length,cls:"c-"+(o.color||"gray")}));const none=rows.filter(r=>!opt(st,r)).length;if(none)out.push({name:"Sem "+st.name.toLowerCase(),v:none,cls:"c-gray"});return out;};
@@ -2723,7 +2812,9 @@ function panelView(){
   const go2=t=>()=>{S.panelTab=t;renderMain();};
   const attn=el("section",{class:"attn s12"+(att.length?"":" ok")},el("h2",null,"Precisa de atenção"),att.length?att.map(x=>el("button",{class:"arow2",onclick:go2(x.tab)},el("b",null,x.t),el("span",null,x.d))):el("div",{class:"arow2"},el("b",null,"Nada pendente"),el("span",null,"Sem tarefas atrasadas, metas em risco ou follow-ups vencidos.")));
   /* ---- abas ---- */
-  const tabs=[["resumo","Resumo"],["exec","Execução"],["metas","Metas"],pipe&&["com","Comercial"],fd&&fst&&["cap","Captação"]].filter(Boolean);
+  const cdb=dbs.find(d=>d.tpl==="conteudos"),CK=k=>cdb&&keyProp(cdb,k),cv=(r,k)=>{const q=CK(k);return q?r.props?.[q.id]:undefined;},cn=(r,k)=>{const v=cv(r,k);return typeof v==="number"&&isFinite(v)?v:null;},
+    cname=(r,k)=>{const q=CK(k),o=q&&(q.options||[]).find(x=>x.id===r.props?.[q.id]);return o?o.name:"";};
+  const tabs=[["resumo","Resumo"],["exec","Execução"],["metas","Metas"],pipe&&["com","Comercial"],fd&&fst&&["cap","Captação"],cdb&&["mkt","Marketing"]].filter(Boolean);
   const tab=tabs.some(t=>t[0]===S.panelTab)?S.panelTab:"resumo",grid=el("div",{class:"dgrid"});
   const metaRow=m=>{const pg=progress(m),o=opt(stOf(m.d),m.r),due=dueOf(m.d,m.r);return el("div",{class:"prog"},el("a",{href:"#p-"+m.r.id,title:m.r.title||""},m.r.title||"Sem título"),o?tag(o):el("span"),
     pg?el("div",{class:"track",title:Math.round(pg.pct*100)+"%"},el("i",{class:pg.pct>=1?"full":"",style:{width:Math.round(pg.pct*100)+"%"}})):el("small",null,"sem indicador"),el("small",null,pg?pg.label:due?fmtDate(due):""));};
@@ -2764,6 +2855,60 @@ function panelView(){
       vp&&pd?leadCard("Por produto",money(pd).sort((x,y)=>y.v-x.v),openVal,"do valor em aberto",{fmt:short,span:6}):null,
       vp&&ic?leadCard("Por ICP",money(ic).sort((x,y)=>y.v-x.v),openVal,"do valor em aberto",{fmt:short,span:6}):null,
       vp?card("Maiores negócios em aberto",el("div",null,top.map(r=>el("div",{class:"hrow"},el("a",{href:"#p-"+r.id},r.title||"Sem título"),el("small",null,(opt(stgp,r)||{}).name||""),el("small",null,brl(val(r)))))),{span:6}):null);
+  }else if(tab==="mkt"){
+    /* ---- Marketing: lê a base Conteúdos (uma linha por post) ---- */
+    const rng=S.mktRange==null?90:S.mktRange,accP=CK("account"),acc=accP&&(accP.options||[]).some(o=>o.id===S.mktAcc)?S.mktAcc:"",since=rng?iso(new Date(Date.now()-rng*864e5)):"";
+    const rows=kids(cdb.id).filter(r=>{const dt=cv(r,"date");return dt&&(!since||dt>=since)&&(!acc||r.props?.[accP.id]===acc);});
+    const fmtOf=r=>cname(r,"format"),posts=rows.filter(r=>fmtOf(r)!=="Story"),stories=rows.filter(r=>fmtOf(r)==="Story"),reels=posts.filter(r=>fmtOf(r)==="Reel");
+    const tt=(r,n)=>{const x=r.title||"Sem legenda";return x.length>n?x.slice(0,n-1).trimEnd()+"…":x;},kn=n=>n>=1e6?nf(Math.round(n/1e5)/10)+" mi":n>=1e4?nf(Math.round(n/100)/10)+" mil":nf(Math.round(n));
+    const sum=(a,k)=>a.reduce((t,r)=>t+(cn(r,k)||0),0),med=a=>{const x=a.filter(v=>v!=null).sort((p,q)=>p-q),n=x.length;return n?(n%2?x[(n-1)/2]:(x[n/2-1]+x[n/2])/2):null;};
+    const p1=x=>(x*100).toLocaleString("pt-BR",{maximumFractionDigits:x<.01?2:1})+"%";
+    const wr=posts.filter(r=>cn(r,"reach")>0),likeR=med(wr.map(r=>cn(r,"likes")!=null?cn(r,"likes")/cn(r,"reach"):null)),shareR=wr.length?sum(wr,"shares")/sum(wr,"reach"):null;
+    const clk=rows.filter(r=>cn(r,"clicks")>0).sort((a,b)=>cn(b,"clicks")-cn(a,"clicks")),clkSum=sum(clk,"clicks");
+    const ret=reels.filter(r=>cn(r,"avg")>0).sort((a,b)=>cn(b,"avg")-cn(a,"avg")),retMed=med(ret.map(r=>cn(r,"avg")));
+    const sh=posts.filter(r=>cn(r,"shares")>0).sort((a,b)=>cn(b,"shares")-cn(a,"shares")),top=[...posts].sort((a,b)=>(cn(b,"views")||0)-(cn(a,"views")||0));
+    const byDate=[...posts].sort((a,b)=>String(cv(a,"date")).localeCompare(String(cv(b,"date"))));let gap=0,gA="",gB="";
+    byDate.forEach((r,i)=>{if(!i)return;const a=cv(byDate[i-1],"date"),b=cv(r,"date"),g=Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);if(g>gap){gap=g;gA=a;gB=b;}});
+    const fm=[...new Set(posts.map(fmtOf).filter(Boolean))].map(f=>{const a=posts.filter(r=>fmtOf(r)===f);return{label:f,v:med(a.map(r=>cn(r,"views")))||0,n:a.length};}).sort((a,b)=>b.v-a.v);
+    const sel=(id,label,opts,val,on)=>el("select",{class:"inp",id,"aria-label":label,onchange:e=>{on(e.target.value);renderMain(true);}},opts.map(([v,n])=>el("option",{value:String(v),selected:String(v)===String(val)},n)));
+    const bar=el("div",{class:"mkbar"},sel("mk-rng","Período",[[28,"Últimos 28 dias"],[90,"Últimos 90 dias"],[365,"Últimos 12 meses"],[0,"Tudo"]],rng,v=>{S.mktRange=+v;}),
+      accP&&(accP.options||[]).length>1?sel("mk-acc","Conta",[["","Todas as contas"],...accP.options.map(o=>[o.id,o.name])],acc,v=>{S.mktAcc=v;}):null,
+      el("small",null,cdb.mktAt?"Atualizado em "+new Date(cdb.mktAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""),
+      !S.ro?el("button",{class:"btn line",onclick:e=>mktPop(e.currentTarget)},"Atualizar métricas"):null,el("a",{class:"h2link",href:"#p-"+cdb.id},"Abrir base"));
+    if(!rows.length)grid.append(bar,card("Marketing",empty("Nenhum conteúdo com data neste período. Troque o período ou use Atualizar métricas para trazer os números do Meta Business Suite."),{span:12}));
+    else{
+      const L=[],Ac=[];
+      if(ret.length>=2)L.push(`“${tt(ret[0],60)}” segurou ${nf(cn(ret[0],"avg"))} s de tempo médio; a mediana dos reels é ${nf(retMed)} s.`);
+      if(shareR!=null)L.push(`Envios por alcance: ${p1(shareR)}.`+(likeR!=null?` Curtidas por alcance: ${p1(likeR)}.`:"")+(shareR<.01?" O envio é o sinal mais fraco.":""));
+      L.push(clk.length?`${plural(clkSum,"clique","cliques")} no link em ${plural(clk.length,"conteúdo","conteúdos")}`+(clk.every(r=>fmtOf(r)==="Story")?", todos em stories.":"."):"Nenhum conteúdo do período registrou clique no link.");
+      if(gap>=10)L.push(`Maior intervalo sem post: ${gap} dias, de ${fmtDate(gA)} a ${fmtDate(gB)}.`);
+      if(fm.length>1)L.push(`${fm[0].label} tem a maior mediana de visualizações: ${kn(fm[0].v)} por post.`);
+      if(shareR!=null&&shareR<.01)Ac.push(["Terminar cada reel com um motivo para enviar a alguém","Envios por alcance em "+p1(shareR)+"."]);
+      if(posts.length&&clk.length<posts.length*.5)Ac.push(["Publicar um story com link no mesmo dia de cada post",clk.length?"Só "+plural(clk.length,"conteúdo teve","conteúdos tiveram")+" clique medido, para "+plural(posts.length,"post","posts")+".":"Hoje nenhum conteúdo leva clique medido ao link."]);
+      if(ret.length>=3&&cn(ret[0],"avg")>=retMed*1.3)Ac.push([`Repetir a abertura de “${tt(ret[0],48)}”`,"Foi o reel que mais segurou: "+nf(cn(ret[0],"avg"))+" s, contra "+nf(retMed)+" s na mediana."]);
+      if(gap>=14)Ac.push(["Manter ao menos um post por semana","Houve um intervalo de "+gap+" dias sem publicar."]);
+      const read=el("section",{class:"rb"},el("div",{class:"rbh"},el("i",{class:"dot"}),"Leitura automática · "+plural(posts.length,"post","posts")+" e "+plural(stories.length,"story","stories")+" no período"),
+        el("h3",null,"O que os números mostram"),el("ul",null,L.map(x=>el("li",null,x))),
+        Ac.length?[el("h3",null,"O que fazer"),el("div",{class:"sug"},Ac.slice(0,3).map(([a,why])=>el("div",null,el("b",null,a),el("span",null,why))))]:null,
+        el("div",{class:"lim"},"Com "+plural(posts.length,"post","posts")+", isto descreve o período e não prova causa. Alcance, tempo assistido e cliques só existem nos conteúdos importados dos Insights."));
+      const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),nW=rng&&rng<=28?5:12,wkPts=[];
+      for(let i=nW-1;i>=0;i--){const a=new Date(mon);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+6);const A=iso(a),B=iso(b);
+        wkPts.push({label:A.slice(8)+"/"+A.slice(5,7),tip:"Semana de "+fmtDate(A),cls:i===0?"ink":"",v:posts.filter(r=>{const d=cv(r,"date");return d>=A&&d<=B;}).reduce((t,r)=>t+(cn(r,"views")||0),0)});}
+      const wC=wkPts[nW-1].v,wP=wkPts[nW-2].v,wkHl=wkPts.some(x=>x.v)?[wC?kn(wC)+" visualizações nesta semana":"Nenhum post nesta semana",", contra "+kn(wP)+" na anterior"]:null;
+      grid.append(bar,kpis(kpi(posts.length,rng?"posts em "+rng+" dias":"posts",{hint:stories.length?plural(stories.length,"story","stories")+" no período":null}),
+          kpi(kn(sum(posts,"views")),"visualizações nos posts"),
+          wr.length?kpi(kn(med(wr.map(r=>cn(r,"reach")))),"alcance mediano por post",{hint:"em "+plural(wr.length,"post","posts")+" com alcance medido"}):null,
+          shareR!=null?kpi(p1(shareR),"envios por alcance",{hint:likeR!=null?"curtidas por alcance: "+p1(likeR):null}):null,
+          kpi(clkSum,"cliques no link",{hint:clk.length?"em "+plural(clk.length,"conteúdo","conteúdos"):"nenhum conteúdo com clique"}),
+          kpi(sum(rows,"follows"),"seguidores ganhos")),
+        read,
+        card("Tempo médio assistido por reel",hbars(ret.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"avg"),cls:i===0?"acc":""}],sub:cn(r,"dur")?"· de "+nf(cn(r,"dur"))+" s":""})),{fmt:v=>nf(v)+" s",wide:1,empty:"Nenhum reel com tempo assistido no período. Esse dado vem dos Insights."}),{span:7,hl:ret.length>=2?[{t:nf(cn(ret[0],"avg"))+" s de tempo médio"}," no reel que mais segurou; a mediana é "+nf(retMed)+" s"]:null}),
+        card("Visualizações por formato",hbars(fm.map((x,i)=>({label:x.label,parts:[{v:x.v,cls:i===0&&fm.length>1?"acc":""}],sub:"· "+plural(x.n,"post","posts")})),{fmt:kn,empty:"Sem posts no período."}),{span:5,note:"Mediana por post.",hl:fm.length>1?[{t:fm[0].label+" lidera"},": "+kn(fm[0].v)+" visualizações por post"]:null}),
+        card("Visualizações por semana",cols(wkPts,{fmt:kn,empty:"Sem posts no período."}),{span:7,hl:wkHl}),
+        card("Envios por post",hbars(sh.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"shares"),cls:i===0&&sh.length>1?"acc":""}],sub:"· "+fmtOf(r)})),{wide:1,empty:"Nenhum post com envio registrado no período."}),{span:5,hl:sh.length>1?[{t:plural(cn(sh[0],"shares"),"envio","envios")}," em “"+tt(sh[0],44)+"”"]:null}),
+        card("Cliques no link por conteúdo",hbars(clk.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"clicks"),cls:i===0&&clk.length>1?"acc":""}],sub:"· "+fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)})),{wide:1,empty:"Nenhum conteúdo do período teve clique medido. Story com link é o formato que registra clique."}),{span:6,hl:clk.length?[{t:plural(clkSum,"clique","cliques")+" no link"}," em "+plural(clk.length,"conteúdo","conteúdos")]:null}),
+        card("Mais vistos no período",el("div",null,top.slice(0,8).map(r=>el("div",{class:"hrow mkrow"},el("a",{href:"#p-"+r.id,title:r.title||""},r.title||"Sem legenda"),el("small",null,fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)),el("b",null,kn(cn(r,"views")||0))))),{span:6,href:"#p-"+cdb.id,link:"Abrir base"}));
+    }
   }else if(tab==="cap"){
     const tier=P(fd,p=>p.type==="select"&&/^tier/.test(norm(p.name))),onda=P(fd,p=>p.type==="select"&&/^onda/.test(norm(p.name))),os=(fst.options||[]);
     const byOpt=pr=>(pr.options||[]).map(o=>({label:o.name,v:funds.filter(r=>r.props?.[pr.id]===o.id).length})).filter(x=>x.v);
@@ -2784,7 +2929,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1795985440";let newer=false;
+const BUILD="1796051802";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
@@ -2815,6 +2960,7 @@ function accountMenu(anchor){
     S.roles&&S.admin&&mi("Pessoas e acessos","lock",()=>peoplePop(anchor)),
     mi("Exportar backup (JSON)","page",exportData),
     mi("Importar arquivo (JSON, CSV ou Markdown)","plus",()=>$("#imp-file").click()),
+    !S.ro&&mi("Atualizar métricas de redes sociais","plus",()=>mktPop()),
     el("hr"),mi("Sair","x",()=>{G.token=null;G.exp=0;G.cal={};try{sessionStorage.removeItem("aip-g");}catch(_){}auth.signOut();})]);
 }
 async function peoplePop(anchor){
