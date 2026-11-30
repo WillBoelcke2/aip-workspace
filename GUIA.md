@@ -228,6 +228,17 @@ O favorito funciona na conta que estiver aberta no Business Suite, então serve 
 
 Posts que já estão na base são atualizados, não duplicados. A importação reconhece os cabeçalhos em português e em inglês. A leitura automática descreve o período; com poucos posts ela não prova causa. Alcance, tempo assistido e cliques só existem nos conteúdos que vieram dos Insights.
 
+### Marketing: referências e ideias de conteúdo
+
+Na frente Marketing há mais duas bases, que a aba Marketing do Painel também lê:
+
+- **Referências**: uma linha por conta que vale acompanhar, com quem é, seguidores, o padrão principal dos vídeos, o gancho que mais rendeu na amostra, as visualizações dele e o que copiar. O Painel ordena pelas contas cujo melhor vídeo mais passou do próprio número de seguidores e diz qual padrão se repete mais.
+- **Ideias de conteúdo**: a fila do que gravar. Cada ideia tem formato, padrão, em quem foi inspirada, o porquê (de preferência amarrado a um número nosso) e status. O Painel mostra as que ainda não foram publicadas, pela coluna Ordem. Ao publicar, mude o status para Publicado e a ideia sai da fila.
+
+As duas são bases comuns: dá para editar, incluir e apagar linhas direto nelas. Os números das referências são uma amostra tirada à mão dos perfis públicos; a coluna Visto em diz de quando.
+
+Na base Conteúdos ficam só as contas que já estão nela. Na conferência de uma coleta, post de outra conta chega desmarcado.
+
 ## Páginas com bases, gráficos e colunas
 
 Digite `/` numa página para inserir:

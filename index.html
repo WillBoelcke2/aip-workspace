@@ -664,6 +664,10 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .mklist{max-height:324px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}.mkpend{display:grid;gap:12px}.mkpend .dnote{margin:0;color:var(--muted);font-size:13px}.mkpend .more{justify-self:start}
 .mkpick{cursor:pointer}.mkpick .cb{margin:0;flex:none}.mkpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkpick b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:56px;text-align:right}
 .mkact{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.mkact small{color:var(--muted);font-size:13px}
+.mkref{display:grid;gap:2px}.mkrf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px;border-radius:var(--r-s);text-decoration:none;color:inherit}.mkrf:hover{background:var(--hover)}
+.mkrf b{font-weight:600;font-size:14px;white-space:nowrap}.mkrf small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrf i{font-style:normal;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;text-align:right}.mkrf span{grid-column:1/-1;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkrf span.ls{white-space:normal;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mkrf.idea b{grid-column:1/3;white-space:normal;text-wrap:balance}.mkrf.idea i{font-weight:400;color:var(--muted)}.mkrf.idea span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .mkrow{justify-content:space-between}.mkrow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrow small{color:var(--muted);white-space:nowrap}.mkrow b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 #dtip{position:fixed;z-index:90;background:var(--text);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.dgrid>.s3{grid-column:span 6}.dgrid>.s5,.dgrid>.s6,.dgrid>.s7{grid-column:span 12}}
@@ -2689,6 +2693,34 @@ function metricsFrom(src){
     const w=g("watch");if(w!=null&&w!==""){if(typeof w==="number"||/^[\d.,]+$/.test(String(w).trim())){if(/min|^watch$/.test(hn(map.watch))){const n=mkNum(w);if(n!=null)o.watch=n;}}else{const t=mkSecs(w);if(t!=null)o.watch=Math.round(t/6)/10;}}
     return o;}).filter(o=>o.title||o.ext);
 }
+// Referências (contas que vale acompanhar) e Ideias de conteúdo (fila do que gravar): bases irmãs da Conteúdos, lidas pela aba Marketing
+const REF_COLS=[["who","Quem é","text"],["followers","Seguidores","number"],["pattern","Padrão","select"],["hook","Gancho que mais rendeu","text"],["hookViews","Visualizações do gancho","number"],["lesson","O que copiar","text"],["url","Link","url"],["seen","Visto em","date"]];
+const IDEA_COLS=[["format","Formato","select"],["pattern","Padrão","select"],["ref","Inspirada em","text"],["why","Por quê","text"],["status","Status","select"],["prio","Ordem","number"]];
+const MK_SIDE={referencias:{title:"Referências",first:"Conta",cols:REF_COLS,color:"mist"},
+  ideias:{title:"Ideias de conteúdo",first:"Ideia",cols:IDEA_COLS,color:"yellow",opts:{status:[["A fazer","gray"],["Roteiro","yellow"],["Gravado","purple"],["Publicado","mint"]],format:[["Reel","mint"],["Carrossel","purple"],["Foto","yellow"],["Story","gray"]]}}};
+const sideDb=tpl=>[...S.pages.values()].find(d=>d.kind==="db"&&d.tpl===tpl&&alive(d));
+const mkOpt=(pr,name)=>{name=String(name).trim();if(!name)return null;let o=(pr.options=pr.options||[]).find(x=>norm(x.name)===norm(name));if(!o){o={id:rid(),name,color:COLORS[pr.options.length%COLORS.length]};pr.options.push(o);}return o.id;};
+function ensureSideDb(tpl){
+  let d=sideDb(tpl);if(d)return d;
+  const M=MK_SIDE[tpl],c=contentDb(),par=c?c.parent||null:null,home=par&&page(par);
+  d={id:page(tpl)?rid():tpl,kind:"db",tpl,title:M.title,parent:par,order:(kids(par).at(-1)?.order||0)+1,color:M.color,blocks:[],
+    schema:{props:[{id:"title",name:M.first,type:"title"},...M.cols.map(([key,name,type])=>Object.assign({id:"mk-"+key,name,type,key},type==="select"?{options:((M.opts||{})[key]||[]).map(([n,cl])=>({id:rid(),name:n,color:cl}))}:{}))]},
+    views:[{id:rid(),name:"Tabela",type:"table"}]};
+  save(d);
+  if(home&&!(home.blocks||[]).some(b=>b.ref===d.id)){(home.blocks=home.blocks||[]).push({id:rid(),t:"page",ref:d.id});save(home);}
+  return d;
+}
+// grava linhas numa dessas bases: a mesma conta ou a mesma ideia (pelo título) é atualizada, não duplicada
+function importSide(tpl,list){
+  if(!MK_SIDE[tpl]||!mkCan())return{add:0,upd:0};
+  const d=ensureSideDb(tpl),cols=MK_SIDE[tpl].cols,rows=kids(d.id),by=new Map(rows.map(r=>[norm(r.title),r]));let add=0,upd=0,ord=rows.at(-1)?.order||0;
+  (list||[]).forEach(m=>{const title=String(m&&m.title||"").replace(/\s+/g," ").trim().slice(0,200);if(!title)return;
+    let r=by.get(norm(title));const isNew=!r;if(isNew)r={id:rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};r.props=r.props||{};
+    cols.forEach(([k,,type])=>{const v=m[k],pr=keyProp(d,k);if(!pr||v==null||v==="")return;
+      if(type==="number"){const n=Number(v);if(isFinite(n))r.props[pr.id]=n;}else if(type==="select"){const id=mkOpt(pr,v);if(id)r.props[pr.id]=id;}else if(type==="url"){if(/^https?:\/\//i.test(v))r.props[pr.id]=String(v);}else r.props[pr.id]=String(v).slice(0,600);});
+    save(r);by.set(norm(title),r);isNew?add++:upd++;});
+  save(d);return{add,upd,db:d.id};
+}
 // quem pode gravar métricas: precisa enxergar a base Conteúdos, ou ser quem pode criá-la
 const mkCan=()=>!S.ro&&!!(contentDb()||!S.roles||S.admin);
 const mkTk=(dt,t)=>(dt||"")+"|"+norm(t||"").replace(/[^a-z0-9]+/g," ").trim().slice(0,40);
@@ -2711,7 +2743,6 @@ function mkIndex(d){
 function importMetrics(list){
   const d=ensureContentDb(),P=k=>keyProp(d,k),ix=mkIndex(d);
   let add=0,upd=0,ord=kids(d.id).at(-1)?.order||0;
-  const optId=(pr,name)=>{name=String(name).trim();if(!name)return null;let o=(pr.options=pr.options||[]).find(x=>norm(x.name)===norm(name));if(!o){o={id:rid(),name,color:COLORS[pr.options.length%COLORS.length]};pr.options.push(o);}return o.id;};
   (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;
     const title=mkTitle(m);
     let r=ix.find(m);const isNew=!r;
@@ -2719,22 +2750,23 @@ function importMetrics(list){
     else if(m.title&&(!r.title||/legenda nao coletada|^(story|post|reel|foto|carrossel) de \d\d\/\d\d|^sem legenda$/.test(norm(r.title))))r.title=title; // não troca uma legenda já revisada por outra cortada
     r.props=r.props||{};
     MKT_COLS.forEach(([k,,type])=>{const v=m[k],pr=P(k);if(!pr||v==null||v==="")return;
-      if(type==="number"){const n=Number(v);if(isFinite(n))r.props[pr.id]=n;}else if(type==="select"){const id=optId(pr,v);if(id)r.props[pr.id]=id;}else r.props[pr.id]=String(v);});
+      if(type==="number"){const n=Number(v);if(isFinite(n))r.props[pr.id]=n;}else if(type==="select"){const id=mkOpt(pr,v);if(id)r.props[pr.id]=id;}else r.props[pr.id]=String(v);});
     save(r);ix.put(r);isNew?add++:upd++;});
   d.mktAt=Date.now();save(d);
   return{add,upd,db:d.id};
 }
 // conferência antes de gravar. Separa o que já está na base (atualiza) do que ainda não está (entra marcado ou não).
-// Stories só entram marcados quando têm clique no link ou citam a empresa; o que foi desmarcado antes, ou apagado da base, volta desmarcado.
+// Stories só entram marcados quando têm clique no link ou citam a empresa; conta que não está na base, e o que foi desmarcado ou apagado antes, volta desmarcado.
 const mkSkip=d=>new Map((d&&Array.isArray(d.mktSkip)?d.mktSkip:[]).map(x=>{const i=String(x).indexOf(" ");return[String(x).slice(i+1),String(x).slice(0,i)];}));
 function mkSort(list){
   const d=contentDb(),ix=mkIndex(d),sk=mkSkip(d),ep=d&&keyProp(d,"ext");
   const gone=new Set(d&&ep?[...S.pages.values()].filter(p=>p.parent===d.id&&p.trashed&&p.props&&p.props[ep.id]).map(p=>String(p.props[ep.id])):[]);
+  const ap=d&&keyProp(d,"account"),accs=new Set(d&&ap?kids(d.id).map(r=>{const o=(ap.options||[]).find(x=>x.id===(r.props||{})[ap.id]);return o?norm(o.name):"";}).filter(Boolean):[]);
   const upd=[],cand=[],seen=new Set();
   (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;const k=mkKey(m);if(seen.has(k))return;seen.add(k);
     if(ix.find(m))return upd.push(m);
-    const old=sk.has(k)||gone.has(k)||(!!m.tk&&gone.has(m.tk));
-    cand.push({m,k,old,on:!old&&(m.format!=="Story"||m.clicks>0||/aipathology|ai pathology|\bnevo\b/.test(norm(m.title)))});});
+    const old=sk.has(k)||gone.has(k)||(!!m.tk&&gone.has(m.tk)),known=!accs.size||!m.account||accs.has(norm(m.account));
+    cand.push({m,k,old,on:!old&&known&&(m.format!=="Story"||m.clicks>0||/aipathology|ai pathology|\bnevo\b/.test(norm(m.title)))});});
   return{upd,cand};
 }
 function mktStage(list,from){
@@ -2758,7 +2790,7 @@ function mktPendView(){
   const row=c=>{const m=c.m;return el("label",{class:"hrow mkpick"},el("input",{type:"checkbox",class:"cb",checked:isOn(c),onchange:e=>{P.on.set(c.k,e.target.checked);lbl();}}),
     el("span",{title:m.title},m.title),el("small",null,[m.format,fmtDate(m.date).slice(0,5),m.account].filter(Boolean).join(" · ")),el("b",null,m.views!=null?num(m.views):""));};
   const body=el("div",{class:"mkpend"},
-    el("p",{class:"dnote"},cnt(P.list.length,"conteúdo lido","conteúdos lidos")+(P.from==="coletor"?" no Meta Business Suite. ":" no arquivo. ")+(upd.length?cnt(upd.length,"já está na base e será atualizado.","já estão na base e serão atualizados."):"Nenhum deles está na base ainda.")+(nOn?" "+cnt(nOn,"é novo e entra marcado.","são novos e entram marcados."):"")+(cand.length-nOn?" "+cnt(cand.length-nOn,"fica","ficam")+" de fora: stories sem clique no link nem menção à empresa, e o que foi desmarcado ou apagado antes.":"")),
+    el("p",{class:"dnote"},cnt(P.list.length,"conteúdo lido","conteúdos lidos")+(P.from==="coletor"?" no Meta Business Suite. ":" no arquivo. ")+(upd.length?cnt(upd.length,"já está na base e será atualizado.","já estão na base e serão atualizados."):"Nenhum deles está na base ainda.")+(nOn?" "+cnt(nOn,"é novo e entra marcado.","são novos e entram marcados."):"")+(cand.length-nOn?" "+cnt(cand.length-nOn,"fica","ficam")+" de fora: stories sem clique no link nem menção à empresa, posts de contas que não estão na base e o que foi desmarcado ou apagado antes.":"")),
     shown.length?el("div",{class:"mklist"},shown.map(row)):null,
     hid?el("button",{class:"more",onclick:()=>{P.all=true;renderMain(true);}},hid===1?"Mostrar o conteúdo que ficou de fora":"Mostrar os "+hid+" que ficam de fora"):null,
     el("div",{class:"mkact"},go,el("button",{class:"btn line",onclick:()=>{S.mktPend=null;renderMain(true);}},"Descartar"),cand.length?el("small",null,"O que fica desmarcado não entra nas próximas coletas. Para trazer de volta, marque aqui."):null));
@@ -2986,11 +3018,24 @@ function panelView(){
     const lastD=byDate.length?cv(byDate.at(-1),"date"):"",ago=lastD?Math.max(0,Math.round((new Date(today+"T12:00")-new Date(lastD+"T12:00"))/864e5)):null;
     const fm=[...new Set(posts.map(fmtOf).filter(Boolean))].map(f=>{const a=posts.filter(r=>fmtOf(r)===f);return{label:f,v:med(a.map(r=>cn(r,"views")))||0,n:a.length};}).sort((a,b)=>b.v-a.v);
     const sel=(id,label,opts,val,on)=>el("select",{class:"inp",id,"aria-label":label,onchange:e=>{on(e.target.value);renderMain(true);}},opts.map(([v,n])=>el("option",{value:String(v),selected:String(v)===String(val)},n)));
+    const accO=accP?(accP.options||[]).filter(o=>kids(cdb.id).some(r=>r.props?.[accP.id]===o.id)):[];
+    const rdb=dbs.find(d=>d.tpl==="referencias"),idb=dbs.find(d=>d.tpl==="ideias"),side=[];
+    if(rdb){const Q=k=>keyProp(rdb,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined,pn=r=>{const o=Q("pattern")&&(Q("pattern").options||[]).find(x=>x.id===g(r,"pattern"));return o?o.name:"";};
+      const rf=kids(rdb.id).map(r=>{const f=+g(r,"followers")||0,v=+g(r,"hookViews")||0;return{r,v,p:pn(r),hook:String(g(r,"hook")||""),who:String(g(r,"who")||""),ls:String(g(r,"lesson")||""),m:f&&v?v/f:0};}).sort((a,b)=>b.m-a.m||b.v-a.v);
+      const cnt={};rf.forEach(x=>{if(x.p)cnt[x.p]=(cnt[x.p]||0)+1;});const topP=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+      side.push(card("Referências",rf.length?el("div",{class:"mkref"},rf.slice(0,10).map(x=>el("a",{class:"mkrf",href:"#p-"+x.r.id,title:x.who},el("b",null,x.r.title||"Sem nome"),el("small",null,x.p),el("i",null,x.m?(Math.round(x.m*10)/10).toLocaleString("pt-BR")+"×":""),
+          el("span",null,x.hook?"“"+x.hook+"”"+(x.v?" · "+kn(x.v)+" visualizações":""):x.who),x.ls?el("span",{class:"ls"},x.ls):null))):empty("A base Referências está vazia."),
+        {span:6,href:"#p-"+rdb.id,link:"Abrir base",note:rf.some(x=>x.m)?"À direita, quantas vezes o vídeo mais visto da amostra passou do número de seguidores da conta.":null,
+          hl:topP&&rf.length>1?[{t:topP[0]},topP[1]>1?" é o padrão de "+topP[1]+" das "+rf.length+" referências":" abre a lista de "+rf.length+" referências"]:null}));}
+    if(idb){const Q=k=>keyProp(idb,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined,on=(r,k)=>{const o=Q(k)&&(Q(k).options||[]).find(x=>x.id===g(r,k));return o?o.name:"";};
+      const all=kids(idb.id).map(r=>({r,st:on(r,"status"),fm:on(r,"format"),ref:String(g(r,"ref")||""),why:String(g(r,"why")||""),o:+g(r,"prio")||999})),todo=all.filter(x=>!/publicad/.test(norm(x.st))).sort((a,b)=>a.o-b.o),done=all.length-todo.length;
+      side.push(card("Ideias de conteúdo",todo.length?el("div",{class:"mkref"},todo.slice(0,8).map(x=>el("a",{class:"mkrf idea",href:"#p-"+x.r.id},el("b",null,x.r.title||"Sem título"),el("i",null,x.st&&!/a fazer/.test(norm(x.st))?x.st:x.fm),el("span",null,[x.ref,x.why].filter(Boolean).join(" · "))))):empty(all.length?"Todas as ideias da fila foram publicadas.":"A base Ideias de conteúdo está vazia."),
+        {span:6,href:"#p-"+idb.id,link:"Abrir base",hl:all.length?[{t:plural(todo.length,"ideia na fila","ideias na fila")},done?"; "+plural(done,"publicada","publicadas"):""]:null}));}
     const bar=el("div",{class:"mkbar"},sel("mk-rng","Período",[[28,"Últimos 28 dias"],[90,"Últimos 90 dias"],[365,"Últimos 12 meses"],[0,"Tudo"]],rng,v=>{S.mktRange=+v;}),
-      accP&&(accP.options||[]).length>1?sel("mk-acc","Conta",[["","Todas as contas"],...accP.options.map(o=>[o.id,o.name])],acc,v=>{S.mktAcc=v;}):null,
+      accO.length>1?sel("mk-acc","Conta",[["","Todas as contas"],...accO.map(o=>[o.id,o.name])],acc,v=>{S.mktAcc=v;}):null,
       el("small",null,cdb.mktAt?"Atualizado em "+new Date(cdb.mktAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""),
       mkCan()?el("button",{class:"btn line",onclick:e=>mktPop(e.currentTarget)},"Atualizar métricas"):null,el("a",{class:"h2link",href:"#p-"+cdb.id},"Abrir base"));
-    if(!rows.length)grid.append(bar,card("Marketing",empty("Nenhum conteúdo com data neste período. Troque o período ou use Atualizar métricas para trazer os números do Meta Business Suite."),{span:12}));
+    if(!rows.length)grid.append(bar,card("Marketing",empty("Nenhum conteúdo com data neste período. Troque o período ou use Atualizar métricas para trazer os números do Meta Business Suite."),{span:12}),...side);
     else{
       const L=[],Ac=[];
       if(ret.length>=2)L.push(`“${tt(ret[0],60)}” segurou ${nf(cn(ret[0],"avg"))} s de tempo médio; a mediana dos reels é ${nf(retMed)} s.`);
@@ -3017,7 +3062,7 @@ function panelView(){
           shareR!=null?kpi(p1(shareR),"envios por alcance",{hint:likeR!=null?"curtidas por alcance: "+p1(likeR):null}):null,
           kpi(clkSum,"cliques no link",{hint:clk.length?"em "+plural(clk.length,"conteúdo","conteúdos"):"nenhum conteúdo com clique"}),
           kpi(sum(rows,"follows"),"seguidores ganhos")),
-        read,
+        read,...side,
         card("Tempo médio assistido por reel",hbars(ret.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"avg"),cls:i===0?"acc":""}],sub:cn(r,"dur")?"· de "+nf(cn(r,"dur"))+" s":""})),{fmt:v=>nf(v)+" s",wide:1,empty:"Nenhum reel com tempo assistido no período. Esse dado vem dos Insights."}),{span:7,hl:ret.length>=2?[{t:nf(cn(ret[0],"avg"))+" s de tempo médio"}," no reel que mais segurou; a mediana é "+nf(retMed)+" s"]:null}),
         card("Visualizações por formato",hbars(fm.map((x,i)=>({label:x.label,parts:[{v:x.v,cls:i===0&&fm.length>1?"acc":""}],sub:"· "+plural(x.n,"post","posts")})),{fmt:kn,empty:"Sem posts no período."}),{span:5,note:"Mediana por post.",hl:fm.length>1?[{t:fm[0].label+" lidera"},": "+kn(fm[0].v)+" visualizações por post"]:null}),
         card("Visualizações por semana",cols(wkPts,{fmt:kn,empty:"Sem posts no período."}),{span:7,hl:wkHl}),
@@ -3045,7 +3090,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796053569";let newer=false;
+const BUILD="1796058769";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
