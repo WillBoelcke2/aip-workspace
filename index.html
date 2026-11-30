@@ -2373,9 +2373,12 @@ function revPanel(m,o={}){
   const dec=(it,st)=>{it.estado=st;it.dts=Date.now();it.por=me.email;redraw();};
   const grp=(title,list,fn)=>list.length?[el("h4",null,title+" ("+list.length+")"),list.map(fn)]:null;
   const I=rv.itens,sug=I.filter(i=>i.estado==="sugerida"),apl=I.filter(i=>i.estado==="aplicada"),av=I.filter(i=>i.estado==="aviso"),fin=I.filter(i=>["aprovada","rejeitada","desfeita"].includes(i.estado));
-  if(o.inbox){const mine=sug.filter(mayI);if(!mine.length)return null;box.classList.add("inbox");
-    box.append(el("header",null,el("h3",null,el("a",{href:"#p-"+m.id},m.title||"Reunião")),el("small",null,mine.length===1?"1 sugestão":mine.length+" sugestões")),
-      el("div",null,mine.map(it=>row(it,[B("Aprovar",()=>{if(revApply(m,it))dec(it,"aprovada");},true),B("Rejeitar",()=>dec(it,"rejeitada"))]))));return box;}
+  if(o.inbox){const fresh=(rv.ts||0)>Date.now()-14*864e5,mine=sug.filter(mayI),ap=fresh?apl.filter(mayI):[],vg=av.filter(mayI);if(!mine.length&&!ap.length&&!vg.length)return null;box.classList.add("inbox");
+    const cnt=[mine.length&&(mine.length===1?"1 sugestão":mine.length+" sugestões"),ap.length&&(ap.length===1?"1 aplicada pelo bot":ap.length+" aplicadas pelo bot"),vg.length&&(vg.length===1?"1 tarefa vaga":vg.length+" tarefas vagas")].filter(Boolean).join(" · ");
+    box.append(el("header",null,el("h3",null,el("a",{href:"#p-"+m.id},m.title||"Reunião")),el("small",null,cnt)),el("div",null,
+      grp("Aguardando decisão",mine,it=>row(it,[B("Aprovar",()=>{if(revApply(m,it))dec(it,"aprovada");},true),B("Rejeitar",()=>dec(it,"rejeitada"))])),
+      grp("Aplicadas pelo bot, para conferir",ap,it=>row(it,[B("Está certo",()=>dec(it,"aprovada"),true),B("Desfazer",()=>{if(revUndo(m,it))dec(it,"desfeita");})])),
+      grp("Tarefas vagas, para definir",vg,it=>row(it,[B("Dispensar",()=>dec(it,"rejeitada"))]))));return box;}
   box.append(el("header",null,el("h3",null,"O que o bot entendeu desta reunião"),
     el("small",null,(rv.lidas?rv.lidas+" tarefas abertas comparadas":"")+(rv.liderNome?" · decide: "+rv.liderNome:"")+(rv.ts?" · "+ago(rv.ts):""))));
   if(!I.length)box.append(el("p",{class:"none"},"Nenhuma tarefa aberta precisou de mudança a partir desta reunião."));
@@ -2607,8 +2610,9 @@ function homeView(){
         list.map(t=>el("div",{class:"hrow"},el("a",{href:"#p-"+t.r.id,onclick:e=>{e.preventDefault();openPeek(t.r.id);}},t.r.title||"Sem título"),el("small",{class:"due late",title:"Venceu em "+fmtDate(t.due)},lateTxt(t.due)))))));}
   /* sugestões do bot de atas que esperam a sua decisão (líder da equipe da tarefa ou administrador) */
   let secRev=null;
-  {const md=meetDb(),boxes=md?kids(md.id).filter(m=>m.rev&&(m.rev.itens||[]).some(i=>i.estado==="sugerida")).sort((x,y)=>(y.rev.ts||0)-(x.rev.ts||0)).map(m=>revPanel(m,{inbox:true})).filter(Boolean):[];
-    if(boxes.length){const n=boxes.reduce((a,b)=>a+b.querySelectorAll(".revi").length,0);secRev=el("section",{class:"hcard",id:"rev-inbox","aria-label":"Sugestões do bot para decidir"},el("h2",null,"Para você decidir: "+pl(n,"sugestão","sugestões")+" das reuniões"),boxes);}}
+  {const md=meetDb(),boxes=md?kids(md.id).filter(m=>m.rev&&(m.rev.itens||[]).some(i=>["sugerida","aplicada","aviso"].includes(i.estado))).sort((x,y)=>(y.rev.ts||0)-(x.rev.ts||0)).map(m=>revPanel(m,{inbox:true})).filter(Boolean):[];
+    if(boxes.length){const n=boxes.reduce((a,b)=>a+b.querySelectorAll(".revi.s-sugerida").length,0),k=boxes.reduce((a,b)=>a+b.querySelectorAll(".revi").length,0)-n;
+      secRev=el("section",{class:"hcard",id:"rev-inbox","aria-label":"Reuniões: o que o bot propôs e fez"},el("h2",null,"Das reuniões: "+[n&&pl(n,"sugestão para decidir","sugestões para decidir"),k&&pl(k,"item para conferir","itens para conferir")].filter(Boolean).join(" e ")),boxes);}}
   /* robôs: última execução de cada um, só para administradores (como a página Robôs) */
   const rb=S.admin&&page("robos")&&alive(page("robos"))?page("robos").bots||{}:null;
   let secBots=null;
@@ -3104,7 +3108,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796065583";let newer=false;
+const BUILD="1796065752";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
