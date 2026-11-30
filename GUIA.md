@@ -210,7 +210,9 @@ Nos gráficos do Painel e nos blocos de gráfico das páginas, o título diz a c
 
 ### Marketing: métricas de redes sociais
 
-A aba **Marketing** do Painel lê a base **Conteúdos**, que tem uma linha por post (data, conta, formato, visualizações, alcance, curtidas, comentários, envios, salvamentos, cliques no link, seguidores ganhos e tempo médio assistido). Ela mostra os números do período, uma leitura automática com o que os números mostram e o que fazer, e os gráficos de retenção, formato, semana, envios e cliques.
+A aba **Marketing** do Painel tem três visões, no seletor do topo: **Nossos números**, **Referências** e **Ideias**.
+
+**Nossos números** lê a base **Conteúdos**, que tem uma linha por post (data, conta, formato, visualizações, alcance, curtidas, comentários, envios, salvamentos, cliques no link, seguidores ganhos e tempo médio assistido). Abre com o bloco **Marketing nesta semana**: há quantos dias não sai post, a próxima ideia da fila e até três ações tiradas dos números. Abaixo vêm os números do período, a leitura automática, e os gráficos de retenção, formato, semana, envios e cliques. O **Calendário de publicações** mostra um quadrado por dia: preto quando houve post, cinza quando houve só story.
 
 Para atualizar, quem tem acesso à base Conteúdos tem dois caminhos.
 
@@ -230,13 +232,17 @@ Posts que já estão na base são atualizados, não duplicados. A importação r
 
 ### Marketing: referências, vídeos de referência e ideias de conteúdo
 
-Na frente Marketing há mais três bases, que a aba Marketing do Painel também lê:
+Na frente Marketing há mais três bases, que alimentam as visões Referências e Ideias:
 
-- **Referências**: uma linha por conta que vale acompanhar, com quem é, seguidores, o padrão principal dos vídeos, o gancho que mais rendeu na amostra, as visualizações dele e o que copiar. O Painel ordena pelas contas cujo melhor vídeo mais passou do próprio número de seguidores e diz qual padrão se repete mais.
-- **Vídeos de referência**: os 10 vídeos mais vistos de cada conta de referência, um por linha, com visualizações, curtidas, comentários, duração, data, o padrão, a chamada usada no fim e uma frase sobre o que aproveitar. A coluna Link abre o vídeo no Instagram. O Painel lista o mais visto de cada conta, diz a duração que metade deles passa e compara os comentários de quem pede um comentário com os dos demais. Para estudar uma conta, abra a base e filtre pela coluna Conta.
-- **Ideias de conteúdo**: a fila do que gravar. Cada ideia tem formato, padrão, em quem foi inspirada, o porquê (de preferência amarrado a um número nosso) e status. O Painel mostra as que ainda não foram publicadas, pela coluna Ordem. Ao publicar, mude o status para Publicado e a ideia sai da fila.
+- **Referências**: uma linha por conta que vale acompanhar, com quem é, seguidores, o padrão principal dos vídeos, o gancho que mais rendeu, as visualizações dele e o que copiar.
+- **Vídeos de referência**: os 10 vídeos mais vistos de cada conta, um por linha, com visualizações, curtidas, comentários, duração, data, o padrão, a chamada usada no fim e uma frase sobre o que aproveitar.
+- **Ideias de conteúdo**: a fila do que gravar. Cada ideia tem formato, padrão, em quem foi inspirada, o porquê e status (A fazer, Roteiro, Gravado, Publicado).
 
-As três são bases comuns: dá para editar, incluir e apagar linhas direto nelas. Os números das referências e dos vídeos são uma amostra tirada à mão dos perfis públicos; a coluna Visto em diz de quando. Nas contas com muitos vídeos, a amostra cobre os 260 reels mais recentes, e alguns dos mais vistos podem ter sido impulsionados com anúncio (muitas visualizações para poucas curtidas).
+**Visão Referências.** O gráfico de pontos põe cada vídeo pela duração e pelas visualizações (a altura está em escala de 10×). Verde é o vídeo que pede um comentário; ponto vazado é o vídeo com muito menos curtidas por visualização que o normal da conta, sinal de alcance impulsionado, que não serve de modelo. Ao lado ficam os números que resumem a amostra. Abaixo, dois gráficos: quanto cada padrão de vídeo passa da mediana da própria conta, e os comentários por mil visualizações de quem pede e de quem não pede comentário, no geral e dentro de cada conta. Em **Contas de referência**, escolha a conta à esquerda; cada vídeo abre com o que aproveitar e três ações: **Assistir aqui** (o vídeo toca dentro do Workspace, vindo do Instagram), **Abrir no Instagram** e **Criar ideia a partir deste**, que põe uma ideia na fila já com o padrão e o porquê. Clicar em um ponto do gráfico leva direto ao vídeo.
+
+**Visão Ideias.** As ideias aparecem agrupadas por status, na ordem da coluna Ordem. O status muda no próprio cartão. **Montar roteiro** escreve dentro da ideia a estrutura do vídeo (gancho, título fixo na tela, desenvolvimento, prova na tela, chamada final, legenda e uma lista de conferência), com a dica de abertura do padrão daquela ideia e o gancho da conta de referência; se a ideia já tem texto, o botão só abre. **Nova ideia** cria uma linha em branco na fila.
+
+As três são bases comuns: dá para editar, incluir e apagar linhas direto nelas, e linha sem título não entra nas contas. Os números das referências e dos vídeos são uma amostra tirada à mão dos perfis públicos; a coluna Visto em diz de quando. Nas contas com muitos vídeos, a amostra cobre os 260 reels mais recentes. Com 3 a 13 vídeos por padrão, os gráficos indicam onde olhar e não provam causa.
 
 Na base Conteúdos ficam só as contas que já estão nela. Na conferência de uma coleta, post de outra conta chega desmarcado.
 

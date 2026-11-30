@@ -665,11 +665,55 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .mklist{max-height:324px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}.mkpend{display:grid;gap:12px}.mkpend .dnote{margin:0;color:var(--muted);font-size:13px}.mkpend .more{justify-self:start}
 .mkpick{cursor:pointer}.mkpick .cb{margin:0;flex:none}.mkpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkpick b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:56px;text-align:right}
 .mkact{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.mkact small{color:var(--muted);font-size:13px}
-.mkref{display:grid;gap:2px}.mkrf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:8px;border-radius:var(--r-s);text-decoration:none;color:inherit}.mkrf:hover{background:var(--hover)}
-.mkrf b{font-weight:600;font-size:14px;white-space:nowrap}.mkrf small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrf i{font-style:normal;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;text-align:right}.mkrf span{grid-column:1/-1;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mkrf span.ls{white-space:normal;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.mkref.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}@media (max-width:820px){.mkref.two{grid-template-columns:minmax(0,1fr)}}
-.mkrf.idea b{grid-column:1/3;white-space:normal;text-wrap:balance}.mkrf.idea i{font-weight:400;color:var(--muted)}.mkrf.idea span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* Marketing: visões, bloco da semana, dispersão, contas, quadro de ideias, calendário e janela de vídeo */
+.dgrid>.s4{grid-column:span 4}.dgrid>.s8{grid-column:span 8}@media (max-width:1000px){.dgrid>.s4,.dgrid>.s8{grid-column:span 12}}
+.mkseg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--active)}
+.mkseg button{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;min-height:32px;border-radius:999px;font-size:13px;color:var(--text-2)}
+.mkseg button.on{background:var(--bg);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(20,22,28,.08)}.mkseg small{font:11px var(--mono);color:var(--muted)}
+.brief .bl{display:grid;gap:8px}.brief .bl>div{display:grid;gap:4px;align-content:start;padding:12px 16px;border:1px solid rgba(250,251,252,.16);border-radius:12px}
+.brief .bl b{font-weight:600;font-size:14px;color:var(--paper)}.brief .bl span{font-size:13px;color:#A7ADB6}
+@media (min-width:821px){.brief .bl{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.mkins{display:grid;gap:16px;padding-top:4px}.mkins>div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.mkins b{font:600 28px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#0B7A4D}.mkins b.n{color:var(--text)}
+.mkins span{font-size:13px;color:var(--text-2)}.mkins small{grid-column:2;font-size:12px;color:var(--muted)}
+.mksc{display:grid;gap:12px}.mksc svg{width:100%;height:auto;display:block;overflow:visible}
+.mksc text{font:11px var(--body);fill:var(--muted)}.mksc text.lb{fill:var(--text);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.mksc .d{fill:#8A909A;stroke:#fff;stroke-width:1.5;cursor:pointer}.mksc .d.a{fill:#0B7A4D}.mksc .d.o{fill:#fff;stroke:#8A909A;stroke-width:2}.mksc .d.ao{fill:#fff;stroke:#0B7A4D;stroke-width:2}
+.mksc .d.s,.mksc .d:hover{stroke:var(--text);stroke-width:2}
+.mkleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--text-2)}.mkleg span{display:inline-flex;align-items:center;gap:8px}
+.mkleg i{width:10px;height:10px;border-radius:50%;background:#8A909A;flex:none}.mkleg i.a{background:#0B7A4D}.mkleg i.o{background:#fff;box-shadow:inset 0 0 0 2px #8A909A}.mkleg i.s{background:#fff;box-shadow:inset 0 0 0 2px var(--text)}
+.mkleg i.sq{border-radius:4px;width:12px;height:12px;background:var(--active)}.mkleg i.sq.p{background:var(--text)}.mkleg i.sq.s{background:var(--line-2);box-shadow:none}
+.mkcmp{display:grid;margin-top:8px;font-size:13px}.mkcmp>div{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:12px;padding:4px 8px;border-top:1px solid var(--line)}
+.mkcmp .h{border-top:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.mkcmp b,.mkcmp span+span{text-align:right;font-variant-numeric:tabular-nums}.mkcmp b{font-weight:600}.mkcmp b.up{color:#0B7A4D}
+.mkmd{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.mkal{display:grid;gap:2px}.mkal button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:8px 12px;border-radius:var(--r-s);align-items:center}
+.mkal button:hover{background:var(--hover)}.mkal button.on{background:var(--active)}.mkal b{font-weight:600;font-size:14px}
+.mkal i{font:12px var(--mono);font-style:normal;color:var(--muted);grid-row:1/3;grid-column:2}.mkal small{font-size:12px;color:var(--muted);grid-column:1}
+.mkdet{display:grid;gap:12px;min-width:0}.mkdet header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mkdet header .h2link{white-space:nowrap;flex:none}
+.mkdet h3{font:600 18px/1.3 var(--display);margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.mkdet h3 small{font:400 13px var(--body);color:var(--muted)}
+.mkdet .ls{margin:0;font-size:14px;color:var(--text-2);max-width:72ch}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;font:12px var(--mono);color:var(--muted)}
+.mkvl{display:grid;border-top:1px solid var(--line)}.mkv{border-bottom:1px solid var(--line)}
+.mkv summary{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:8px 4px;cursor:pointer;list-style:none}.mkv summary::-webkit-details-marker{display:none}.mkv summary:hover{background:var(--hover)}
+.mkv summary i{font:12px var(--mono);font-style:normal;color:var(--muted)}.mkv summary b{grid-column:2;grid-row:1;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkv[open] summary b{white-space:normal;font-weight:600}
+.mkv summary span{grid-column:3;grid-row:1;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.mkv summary small{grid-column:2;grid-row:2;font-size:12px;color:var(--muted)}.mkv summary em{grid-column:3;grid-row:2;font-style:normal;font-size:12px;color:var(--muted);text-align:right}.mkv summary em.a{color:#0B7A4D}
+.mkvb{display:grid;gap:12px;padding:4px 4px 16px 36px}.mkvb p{margin:0;font-size:14px;max-width:72ch}.mkvb .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mkboard{display:grid;gap:24px}.mkboard .none{margin:0;font-size:13px;color:var(--muted)}
+.mkcol{display:grid;gap:8px}.mkcol h4{margin:0;font:600 14px var(--body);display:flex;gap:8px;align-items:baseline}.mkcol h4 small{font:12px var(--mono);color:var(--muted)}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;align-items:start}
+.mkic{display:grid;gap:4px;align-content:start;border:1px solid var(--line);border-radius:12px;padding:12px 16px 16px}
+.mkic .t{font-weight:600;font-size:14px;line-height:1.35;text-wrap:balance}.mkic .t:hover{text-decoration:underline}
+.mkic small{font-size:12px;color:var(--muted)}.mkic p{margin:0;font-size:13px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mkic .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.mkic .f .inp{width:auto;min-width:0;min-height:28px;padding:2px 28px 2px 8px;font-size:12px}.mkic .f .btn{min-height:28px;font-size:12px;padding:2px 12px}
+.mkcalw{display:grid;gap:12px}.mkcal{display:flex;gap:4px;align-items:flex-start}.mkcw,.mkcd{display:grid;gap:4px;grid-auto-rows:20px}.mkcw{grid-template-columns:20px;width:20px;flex:none}
+.mkcd{font-size:11px;line-height:20px;color:var(--muted);padding-right:4px}.mkcw i{display:block;border-radius:4px;background:var(--active)}.mkcw i.s{background:var(--line-2)}.mkcw i.p{background:var(--text)}
+.mkcw i.f{background:none;box-shadow:inset 0 0 0 1px var(--line)}.mkcw i.t{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--text)}.mkcw small{width:20px;overflow:visible;font-size:11px;line-height:20px;color:var(--muted);white-space:nowrap}
+.mkwatch{position:fixed;inset:0;z-index:95;background:rgba(20,22,28,.6);display:grid;place-items:center;padding:16px}
+.mkwb{background:var(--bg);border-radius:16px;padding:16px;display:grid;gap:12px;width:min(420px,100%);max-height:100%}
+.mkwb header{display:flex;align-items:center;gap:12px}.mkwb header b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkwb iframe{width:100%;height:min(70vh,720px);border:0;border-radius:12px;background:var(--paper)}.mkwb small{font-size:12px;color:var(--muted)}
+@media (max-width:820px){.mkmd{grid-template-columns:minmax(0,1fr)}.mkal{grid-template-columns:repeat(2,minmax(0,1fr))}.mkvb{padding-left:4px}.mkins>div{grid-template-columns:64px minmax(0,1fr)}}
 .mkrow{justify-content:space-between}.mkrow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrow small{color:var(--muted);white-space:nowrap}.mkrow b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 #dtip{position:fixed;z-index:90;background:var(--text);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.dgrid>.s3{grid-column:span 6}.dgrid>.s5,.dgrid>.s6,.dgrid>.s7{grid-column:span 12}}
@@ -2127,7 +2171,7 @@ function propsPanel(row,d){
 
 /* ============ painel do item ============ */
 function openPeek(id){S.peek=id;drawPeek();}
-function closePeek(){if(!S.peek)return;S.peek=null;drawPeek();refreshDb();}
+function closePeek(){if(!S.peek)return;S.peek=null;drawPeek();refreshDb();if(S.panel)renderMain(true);}
 function drawPeek(){
   const a=$("#peek");a.textContent="";const p=page(S.peek);
   if(!p||p.trashed){S.peek=null;a.hidden=true;return;}
@@ -2742,6 +2786,49 @@ function importSide(tpl,list){
     save(r);by.set(key,r);isNew?add++:upd++;});
   save(d);return{add,upd,db:d.id};
 }
+/* ---- ferramentas da aba Marketing: assistir um vídeo de referência, criar ideia a partir dele e montar o roteiro dentro da ideia ---- */
+const mkEmbed=u=>{const m=/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reel|p|tv)\/([\w-]+)/i.exec(String(u||""));return m?"https://www.instagram.com/"+m[1].toLowerCase()+"/"+m[2]+"/embed/":null;};
+function mkWatch(url,title){
+  const src=mkEmbed(url);if(!src)return;const prev=document.activeElement;
+  const close=()=>{w.remove();document.removeEventListener("keydown",key,true);if(prev&&prev.focus)prev.focus();},key=e=>{if(e.key==="Escape"){e.stopPropagation();e.preventDefault();close();}};
+  const w=el("div",{class:"mkwatch",role:"dialog","aria-modal":"true","aria-label":"Assistir: "+(title||"vídeo"),onclick:e=>{if(e.target===w)close();}},
+    el("div",{class:"mkwb"},el("header",null,el("b",null,title||"Vídeo"),el("a",{class:"h2link",href:url,target:"_blank",rel:"noopener noreferrer"},"Abrir no Instagram"),el("button",{class:"tbtn","aria-label":"Fechar",title:"Fechar (Esc)",onclick:close},icon("x"))),
+      el("iframe",{src,title:"Vídeo do Instagram: "+(title||""),allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",referrerpolicy:"strict-origin-when-cross-origin",sandbox:"allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"}),
+      el("small",null,"O vídeo vem direto do Instagram. Se não carregar aqui, use Abrir no Instagram.")));
+  document.body.append(w);document.addEventListener("keydown",key,true);w.querySelector("button").focus();
+}
+const mkNextPrio=d=>{const pr=keyProp(d,"prio");return Math.max(0,...kids(d.id).map(r=>+((r.props||{})[pr&&pr.id])||0))+1;};
+function mkIdeaFrom(x){
+  if(!mkCan())return;const d=ensureSideDb("ideias"),title=("Adaptar: "+String(x.title||"vídeo de referência")).slice(0,200);
+  importSide("ideias",[{title,format:"Reel",pattern:x.pat,ref:x.acc,why:x.take,status:"A fazer",prio:mkNextPrio(d)}]);
+  const row=kids(d.id).find(r=>r.title===title);S.mktView="ideias";if(S.panel)renderMain();if(row)openPeek(row.id);toast("Ideia criada na fila. Troque o título pelo nosso tema.");
+}
+function mkIdeaNew(){
+  if(!mkCan())return;const d=ensureSideDb("ideias"),pr=keyProp(d,"prio"),st=keyProp(d,"status"),o=st&&(st.options||[])[0];
+  const r={id:rid(),kind:"page",title:"Nova ideia",parent:d.id,order:(kids(d.id).at(-1)?.order||0)+1,props:{},blocks:[]};if(pr)r.props[pr.id]=mkNextPrio(d);if(o)r.props[st.id]=o.id;
+  save(r);S.mktView="ideias";if(S.panel)renderMain(true);openPeek(r.id);
+}
+// como abrir o vídeo, por padrão: tirado dos vídeos mais vistos das referências
+const MK_TIPS={"demonstracao":"Cinco segundos de rosto dizendo o que a ferramenta faz; depois a tela filmada, com a mão apontando.","relato do lugar":"Diga onde você está e o que está acontecendo ali, na primeira frase.","lista para salvar":"Prometa o número de itens no título, e mostre o primeiro já nos 3 segundos iniciais.","noticia do dia":"Três segundos só da imagem ou da manchete, com uma etiqueta dizendo a afirmação. O rosto vem depois.","prova na tela":"O documento, o gráfico ou o número aparece primeiro; você entra pequeno, no canto.","corte com tese":"Comece pela frase mais forte da fala, uma que dá para repetir.","collab":"A pergunta de quem recebe abre o corte; nome e cargo ficam escritos na tela.","animacao sem rosto":"A pergunta ou o resultado aparece desenhado no segundo 0, na paleta da marca.","pergunta do publico":"A pergunta fica fixa no topo da tela; responda em até 40 segundos.","historia pessoal":"Comece pela decisão ou pela virada, com a prova na tela.","palavra-codigo":"Diga logo no início o que a pessoa recebe se comentar a palavra.","":"Mostre o objeto ou a afirmação escrita nos 3 primeiros segundos."};
+function mkScript(id){
+  const r=page(id);if(!r)return;
+  if(mkCan()&&!(r.blocks||[]).some(b=>plain(b.h||"").trim())){
+    const d=page(r.parent),Q=k=>d&&keyProp(d,k),val=k=>{const q=Q(k);return q?(r.props||{})[q.id]:undefined;},nm=k=>{const q=Q(k),o=q&&(q.options||[]).find(x=>x.id===val(k));return o?o.name:"";};
+    const pat=nm("pattern"),fm=nm("format"),ref=String(val("ref")||""),rd=sideDb("referencias"),hk=rd&&keyProp(rd,"hook"),rr=rd&&ref?kids(rd.id).find(x=>x.title&&ref.includes(x.title)):null,hook=rr&&hk?String((rr.props||{})[hk.id]||""):"";
+    const B=(t,h)=>({id:rid(),t,h:esc(h)});
+    r.blocks=[B("h2","Roteiro"),B("p",[fm,pat&&"molde: "+pat,ref&&"inspirada em "+ref].filter(Boolean).join(" · ")),
+      B("h3","Gancho (0 a 3 s)"),B("p",(MK_TIPS[norm(pat)]||MK_TIPS[""])+(hook?" Na referência: “"+hook+"”.":"")),
+      B("h3","Título fixo na tela"),B("p","Uma frase curta, que fica escrita o vídeo todo."),
+      B("h3","Desenvolvimento"),B("ul","Ponto 1"),B("ul","Ponto 2"),B("ul","Ponto 3"),
+      B("h3","Prova na tela"),B("p","Qual tela, documento ou número aparece, e em que segundo."),
+      B("h3","Chamada final"),B("p","Peça um comentário com uma palavra (por exemplo: “Comenta NEVO que eu te mando o link”) ou feche com uma pergunta."),
+      B("h3","Legenda"),B("p",""),
+      B("h3","Antes de publicar"),B("todo","Os 3 primeiros segundos mostram o objeto ou a afirmação escrita"),B("todo","O título fica na tela o vídeo todo"),B("todo","Termina pedindo um comentário ou com uma pergunta"),B("todo","Revisão clínica feita, se o vídeo fala de sinal, sintoma ou resultado"),B("todo","Story com link publicado no mesmo dia")];
+    const sq=Q("status"),so=sq&&(sq.options||[]).find(o=>norm(o.name)==="roteiro"),cur=norm(nm("status"));if(so&&(!cur||cur==="a fazer"))(r.props=r.props||{})[sq.id]=so.id;
+    save(r);toast("Roteiro montado dentro da ideia. Ctrl+Z desfaz.");
+  }
+  if(S.panel)renderMain(true);openPeek(id);
+}
 // quem pode gravar métricas: precisa enxergar a base Conteúdos, ou ser quem pode criá-la
 const mkCan=()=>!S.ro&&!!(contentDb()||!S.roles||S.admin);
 const mkTk=(dt,t)=>(dt||"")+"|"+norm(t||"").replace(/[^a-z0-9]+/g," ").trim().slice(0,40);
@@ -2877,6 +2964,7 @@ function mktPop(anchor){
     el("div",{class:"field"},el("button",{class:"btn pri",onclick:()=>run(ta.value)},"Conferir e importar"))],{focus:"x-none"});
 }
 function panelView(){
+  dashTip();
   const dbs=[...S.pages.values()].filter(d=>d.kind==="db"&&alive(d)),today=iso(new Date()),soon=iso(new Date(Date.now()+14*864e5));
   const P=(d,fn)=>props(d).find(fn),stOf=d=>P(d,p=>p.type==="status"),opt=(pr,r)=>pr&&(pr.options||[]).find(o=>o.id===r.props?.[pr.id]);
   const isDone=(d,r)=>{const o=opt(stOf(d),r);return!!o&&DONE.test(norm(o.name));},nf=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:1});
@@ -3040,31 +3128,84 @@ function panelView(){
     const fm=[...new Set(posts.map(fmtOf).filter(Boolean))].map(f=>{const a=posts.filter(r=>fmtOf(r)===f);return{label:f,v:med(a.map(r=>cn(r,"views")))||0,n:a.length};}).sort((a,b)=>b.v-a.v);
     const sel=(id,label,opts,val,on)=>el("select",{class:"inp",id,"aria-label":label,onchange:e=>{on(e.target.value);renderMain(true);}},opts.map(([v,n])=>el("option",{value:String(v),selected:String(v)===String(val)},n)));
     const accO=accP?(accP.options||[]).filter(o=>kids(cdb.id).some(r=>r.props?.[accP.id]===o.id)):[];
-    const rdb=dbs.find(d=>d.tpl==="referencias"),idb=dbs.find(d=>d.tpl==="ideias"),side=[];
-    if(rdb){const Q=k=>keyProp(rdb,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined,pn=r=>{const o=Q("pattern")&&(Q("pattern").options||[]).find(x=>x.id===g(r,"pattern"));return o?o.name:"";};
-      const rf=kids(rdb.id).filter(r=>(r.title||"").trim()).map(r=>{const f=+g(r,"followers")||0,v=+g(r,"hookViews")||0;return{r,v,p:pn(r),hook:String(g(r,"hook")||""),who:String(g(r,"who")||""),ls:String(g(r,"lesson")||""),m:f&&v?v/f:0};}).sort((a,b)=>b.m-a.m||b.v-a.v);
-      const cnt={};rf.forEach(x=>{if(x.p)cnt[x.p]=(cnt[x.p]||0)+1;});const topP=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-      side.push(card("Referências",rf.length?el("div",{class:"mkref"},rf.slice(0,10).map(x=>el("a",{class:"mkrf",href:"#p-"+x.r.id,title:x.who},el("b",null,x.r.title||"Sem nome"),el("small",null,x.p),el("i",null,x.m?(Math.round(x.m*10)/10).toLocaleString("pt-BR")+"×":""),
-          el("span",null,x.hook?"“"+x.hook+"”"+(x.v?" · "+kn(x.v)+" visualizações":""):x.who),x.ls?el("span",{class:"ls"},x.ls):null))):empty("A base Referências está vazia."),
-        {span:6,href:"#p-"+rdb.id,link:"Abrir base",note:rf.some(x=>x.m)?"À direita, quantas vezes o vídeo mais visto da amostra passou do número de seguidores da conta.":null,
-          hl:topP&&topP[1]>1?[{t:topP[0]}," é o padrão de "+topP[1]+" das "+rf.length+" referências"]:rf[0]&&rf[0].m?[{t:rf[0].r.title||"A primeira"},": o vídeo mais visto passou "+(Math.round(rf[0].m*10)/10).toLocaleString("pt-BR")+"× o número de seguidores"]:null}));}
-    if(idb){const Q=k=>keyProp(idb,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined,on=(r,k)=>{const o=Q(k)&&(Q(k).options||[]).find(x=>x.id===g(r,k));return o?o.name:"";};
-      const all=kids(idb.id).filter(r=>(r.title||"").trim()).map(r=>({r,st:on(r,"status"),fm:on(r,"format"),ref:String(g(r,"ref")||""),why:String(g(r,"why")||""),o:+g(r,"prio")||999})),todo=all.filter(x=>!/publicad/.test(norm(x.st))).sort((a,b)=>a.o-b.o),done=all.length-todo.length;
-      side.push(card("Ideias de conteúdo",todo.length?el("div",{class:"mkref"},todo.slice(0,8).map(x=>el("a",{class:"mkrf idea",href:"#p-"+x.r.id},el("b",null,x.r.title||"Sem título"),el("i",null,x.st&&!/a fazer/.test(norm(x.st))?x.st:x.fm),el("span",null,[x.ref,x.why].filter(Boolean).join(" · "))))):empty(all.length?"Todas as ideias da fila foram publicadas.":"A base Ideias de conteúdo está vazia."),
-        {span:6,href:"#p-"+idb.id,link:"Abrir base",hl:all.length?[{t:plural(todo.length,"ideia na fila","ideias na fila")},done?"; "+plural(done,"publicada","publicadas"):""]:null}));}
-    const vdb=dbs.find(d=>d.tpl==="videos");
-    if(vdb){const Q=k=>keyProp(vdb,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined,on=(r,k)=>{const o=Q(k)&&(Q(k).options||[]).find(x=>x.id===g(r,k));return o?o.name:"";},asks=x=>/coment|comment/.test(norm(x.cta));
-      const vs=kids(vdb.id).filter(r=>(r.title||"").trim()).map(r=>({r,acc:on(r,"account"),v:+g(r,"views")||0,d:+g(r,"dur")||0,c:+g(r,"comments")||0,cta:String(g(r,"cta")||""),url:String(g(r,"url")||""),rank:+g(r,"rank")||99}));
-      const ds=vs.map(x=>x.d).filter(Boolean),yes=vs.filter(asks).map(x=>x.c),no=vs.filter(x=>!asks(x)).map(x=>x.c);
-      const tops=[...new Set(vs.map(x=>x.acc))].map(a=>vs.filter(x=>x.acc===a).sort((p,q)=>p.rank-q.rank||q.v-p.v)[0]).filter(Boolean).sort((p,q)=>q.v-p.v);
-      side.push(card("Vídeos de referência",vs.length?el("div",{class:"mkref two"},tops.map(x=>el("a",{class:"mkrf",href:/^https?:\/\//i.test(x.url)?x.url:"#p-"+x.r.id,target:/^https?:\/\//i.test(x.url)?"_blank":null,rel:"noopener"},el("b",null,x.acc||"Sem conta"),el("small",null,x.d?x.d+" s":""),el("i",null,kn(x.v)),el("span",null,x.r.title||"")))):empty("A base Vídeos de referência está vazia."),
-        {span:12,href:"#p-"+vdb.id,link:"Abrir base",note:vs.length?"A lista traz o mais visto de cada conta e abre no Instagram; a base tem todos, com o que aproveitar de cada um."+(yes.length>2&&no.length>2?" Quando o vídeo pede um comentário, a mediana é de "+Math.round(med(yes)).toLocaleString("pt-BR")+" comentários; nos demais, "+Math.round(med(no)).toLocaleString("pt-BR")+".":""):null,
-          hl:ds.length>3?[{t:"Metade passa de "+Math.round(med(ds))+" s"}," entre os "+vs.length+" vídeos mais vistos das referências"]:null}));}
-    const bar=el("div",{class:"mkbar"},sel("mk-rng","Período",[[28,"Últimos 28 dias"],[90,"Últimos 90 dias"],[365,"Últimos 12 meses"],[0,"Tudo"]],rng,v=>{S.mktRange=+v;}),
-      accO.length>1?sel("mk-acc","Conta",[["","Todas as contas"],...accO.map(o=>[o.id,o.name])],acc,v=>{S.mktAcc=v;}):null,
-      el("small",null,cdb.mktAt?"Atualizado em "+new Date(cdb.mktAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""),
-      mkCan()?el("button",{class:"btn line",onclick:e=>mktPop(e.currentTarget)},"Atualizar métricas"):null,el("a",{class:"h2link",href:"#p-"+cdb.id},"Abrir base"));
-    if(!rows.length)grid.append(bar,card("Marketing",empty("Nenhum conteúdo com data neste período. Troque o período ou use Atualizar métricas para trazer os números do Meta Business Suite."),{span:12}),...side);
+    /* ---- três visões: nossos números, referências (os vídeos mais vistos de cada conta) e ideias (fila e roteiro) ---- */
+    const rdb=dbs.find(d=>d.tpl==="referencias"),idb=dbs.find(d=>d.tpl==="ideias"),vdb=dbs.find(d=>d.tpl==="videos");
+    const SD=d=>{const Q=k=>keyProp(d,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined;return{Q,g,on:(r,k)=>{const o=Q(k)&&(Q(k).options||[]).find(x=>x.id===g(r,k));return o?o.name:"";},rows:kids(d.id).filter(r=>(r.title||"").trim())};};
+    const f1=x=>Number(x).toLocaleString("pt-BR",{maximumFractionDigits:x<1?2:1});
+    const R=rdb&&SD(rdb),rf=R?R.rows.map(r=>{const f=+R.g(r,"followers")||0,v=+R.g(r,"hookViews")||0;return{r,name:r.title,f,v,p:R.on(r,"pattern"),who:String(R.g(r,"who")||""),ls:String(R.g(r,"lesson")||""),url:String(R.g(r,"url")||""),m:f&&v?v/f:0};}):[];
+    const I=idb&&SD(idb),ideas=I?I.rows.map(r=>({r,st:I.on(r,"status"),fm:I.on(r,"format"),pat:I.on(r,"pattern"),ref:String(I.g(r,"ref")||""),why:String(I.g(r,"why")||""),o:+I.g(r,"prio")||999})).sort((a,b)=>a.o-b.o):[],todo=ideas.filter(x=>!/publicad/.test(norm(x.st)));
+    const V=vdb&&SD(vdb),vs=V?V.rows.map(r=>({r,acc:V.on(r,"account"),pat:V.on(r,"pattern"),v:+V.g(r,"views")||0,l:V.g(r,"likes"),d:+V.g(r,"dur")||0,c:+V.g(r,"comments")||0,cta:String(V.g(r,"cta")||""),take:String(V.g(r,"take")||""),url:String(V.g(r,"url")||""),date:String(V.g(r,"date")||""),rank:+V.g(r,"rank")||99})).filter(x=>x.v>0):[];
+    const view=["nos","ref","ideias"].includes(S.mktView)?S.mktView:"nos",goView=k=>()=>{S.mktView=k;renderMain();};
+    const vsw=el("div",{class:"mkseg",role:"tablist","aria-label":"Visões do Marketing"},[["nos","Nossos números"],["ref","Referências"],["ideias","Ideias"]].map(([k,n])=>el("button",{role:"tab","aria-selected":String(k===view),class:k===view?"on":"",onclick:goView(k)},n,k==="ideias"&&todo.length?el("small",null,String(todo.length)):null)));
+    const bar=[el("div",{class:"mkbar"},vsw,el("small"),
+        view==="ideias"&&idb&&mkCan()?el("button",{class:"btn pri",onclick:()=>mkIdeaNew()},"Nova ideia"):null,
+        el("a",{class:"h2link",href:"#p-"+(view==="ref"&&vdb?vdb.id:view==="ideias"&&idb?idb.id:cdb.id)},view==="ref"?"Abrir base de vídeos":view==="ideias"?"Abrir base de ideias":"Abrir base de conteúdos")),
+      view==="nos"?el("div",{class:"mkbar"},sel("mk-rng","Período",[[28,"Últimos 28 dias"],[90,"Últimos 90 dias"],[365,"Últimos 12 meses"],[0,"Tudo"]],rng,v=>{S.mktRange=+v;}),
+        accO.length>1?sel("mk-acc","Conta",[["","Todas as contas"],...accO.map(o=>[o.id,o.name])],acc,v=>{S.mktAcc=v;}):null,
+        el("small",null,cdb.mktAt?"Atualizado em "+new Date(cdb.mktAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""),
+        mkCan()?el("button",{class:"btn line",onclick:e=>mktPop(e.currentTarget)},"Atualizar métricas"):null):null].filter(Boolean);
+    if(view==="ref"&&!vs.length)grid.append(...bar,card("Referências",empty("A base Vídeos de referência está vazia. Ela guarda os vídeos mais vistos de cada conta que vale acompanhar."),{span:12}));
+    else if(view==="ref"){
+      const accs=[...new Set(vs.map(x=>x.acc).filter(Boolean))],byAcc=a=>vs.filter(x=>x.acc===a).sort((p,q)=>p.rank-q.rank||q.v-p.v),aMed={},aLk={};
+      accs.forEach(a=>{const x=byAcc(a);aMed[a]=med(x.map(y=>y.v));aLk[a]=med(x.map(y=>typeof y.l==="number"?y.l/y.v:null));});
+      // por vídeo: pede comentário, comentários por mil visualizações, quanto passa da mediana da conta, alcance com curtidas muito abaixo do normal da conta
+      vs.forEach(x=>{x.ask=/coment|comment/.test(norm(x.cta));x.cpm=x.c/x.v*1000;x.lift=aMed[x.acc]?x.v/aMed[x.acc]:null;x.odd=typeof x.l==="number"&&aLk[x.acc]>0&&x.l/x.v<aLk[x.acc]/5;});
+      const qt=(a,p)=>{const x=[...a].sort((m,n)=>m-n),i=(x.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return x.length?x[lo]+(x[hi]-x[lo])*(i-lo):null;};
+      const ds=vs.map(x=>x.d).filter(Boolean),q1=qt(ds,.25),q3=qt(ds,.75),tops=accs.map(a=>byAcc(a)[0]).sort((p,q)=>q.v-p.v),topD=med(tops.map(x=>x.d||null)),odd=vs.filter(x=>x.odd);
+      const A=vs.filter(x=>x.ask),N=vs.filter(x=>!x.ask),cA=med(A.map(x=>x.cpm)),cN=med(N.map(x=>x.cpm));
+      const both=accs.map(a=>{const x=byAcc(a),y=x.filter(q=>q.ask),n=x.filter(q=>!q.ask);return y.length&&n.length?{a,y:med(y.map(q=>q.cpm)),n:med(n.map(q=>q.cpm))}:null;}).filter(Boolean),win=both.filter(b=>b.y>b.n).length;
+      const pats=[...new Set(vs.map(x=>x.pat).filter(Boolean))].map(p=>{const x=vs.filter(q=>q.pat===p);return{p,n:x.length,k:new Set(x.map(q=>q.acc)).size,lift:med(x.map(q=>q.lift))};}).filter(x=>x.n>=3&&x.lift>0).sort((a,b)=>b.lift-a.lift),hot=pats.filter(x=>x.lift>=1.5).slice(0,2);
+      const refOf=a=>rf.find(x=>norm(x.name)===norm(a)),accList=[...accs].sort((a,b)=>((refOf(b)||{}).m||0)-((refOf(a)||{}).m||0)),selA=accs.includes(S.mktAccSel)?S.mktAccSel:accList[0];
+      const pick=x=>{S.mktAccSel=x.acc;S.mktVidSel=x.r.id;renderMain(true);setTimeout(()=>{const n=$("#mk-det details[open]")||$("#mk-det");if(n)n.scrollIntoView({behavior:"smooth",block:"center"});},40);};
+      /* dispersão: duração no eixo x, visualizações em escala de 10× no eixo y */
+      const NS="http://www.w3.org/2000/svg",sv=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const q in a)if(a[q]!=null&&a[q]!==false)n.setAttribute(q,a[q]);k.flat(3).forEach(c=>{if(c!=null&&c!==false)n.append(c);});return n;};
+      const nar=innerWidth<=820,W=nar?360:680,H=nar?300:380,mL=nar?44:56,mR=16,mT=24,mB=36,xMax=Math.max(60,Math.ceil(Math.max(...ds)/30)*30),lo=Math.log10(Math.min(...vs.map(x=>x.v)))-.08,hi=Math.log10(Math.max(...vs.map(x=>x.v)))+.08;
+      const X=d=>mL+d/xMax*(W-mL-mR),Y=v=>mT+(hi-Math.log10(v))/(hi-lo)*(H-mT-mB),yT=[],xT=[];for(let e=Math.ceil(lo);e<=Math.floor(hi);e++)yT.push(10**e);for(let t=0;t<=xMax;t+=nar?60:30)xT.push(t);
+      const lab=new Set(tops.slice(0,3).map(x=>x.r.id)),order=x=>(x.acc===selA?2:0)+(x.ask?1:0);
+      const plot=sv("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`Dispersão de ${vs.length} vídeos por duração e visualizações. Metade tem entre ${Math.round(q1)} e ${Math.round(q3)} segundos. A lista de contas abaixo traz os mesmos vídeos.`},
+        sv("rect",{x:X(q1),y:mT,width:X(q3)-X(q1),height:H-mT-mB,fill:"#F5F6F8"}),sv("text",{x:(X(q1)+X(q3))/2,y:mT-8,"text-anchor":"middle"},"metade dos vídeos"),
+        yT.map(v=>[sv("line",{x1:mL,x2:W-mR,y1:Y(v),y2:Y(v),stroke:"#ECEEF1"}),sv("text",{x:mL-8,y:Y(v)+4,"text-anchor":"end"},kn(v))]),
+        sv("line",{x1:mL,x2:W-mR,y1:H-mB,y2:H-mB,stroke:"#C8CCD2"}),xT.map(t=>sv("text",{x:X(t),y:H-mB+16,"text-anchor":"middle"},t+" s")),
+        sv("text",{x:W-mR,y:H-4,"text-anchor":"end"},"duração do vídeo"),sv("text",{x:0,y:mT-8},"visualizações"),
+        [...vs].sort((p,q)=>order(p)-order(q)).map(x=>{const c=sv("circle",{cx:X(x.d),cy:Y(x.v),r:nar?4.5:5.5,class:"d"+(x.odd?(x.ask?" ao":" o"):x.ask?" a":"")+(x.acc===selA?" s":""),"data-tip":`${x.acc} · ${tt(x.r,44)} · ${x.d} s · ${kn(x.v)} visualizações · ${nf(x.c)} comentários`});c.addEventListener("click",()=>pick(x));return c;}),
+        vs.filter(x=>lab.has(x.r.id)).map(x=>sv("text",{x:X(x.d)+10,y:Y(x.v)+4,class:"lb"},x.acc)));
+      const leg=el("div",{class:"mkleg"},el("span",null,el("i",{class:"a"}),"Pede um comentário ("+A.length+")"),el("span",null,el("i"),"Não pede ("+N.length+")"),odd.length?el("span",null,el("i",{class:"o"}),"Alcance atípico para a conta ("+odd.length+")"):null,el("span",null,el("i",{class:"s"}),selA));
+      const ins=el("div",{class:"mkins"},
+        cA&&cN?el("div",null,el("b",null,Math.round(cA/cN)+"×"),el("span",null,"mais comentários por visualização quando o vídeo pede um comentário: "+f1(cA)+" por mil, contra "+f1(cN)+"."),both.length>1?el("small",null,"Dentro da mesma conta, vale em "+win+" de "+both.length+"."):null):null,
+        hot.length?el("div",null,el("b",null,f1(hot[0].lift)+"×"),el("span",null,"a mediana da própria conta nos vídeos de "+hot.map(x=>x.p+" ("+x.n+")").join(" e ")+"."),el("small",null,"São poucos vídeos por padrão: indica onde olhar.")):null,
+        topD?el("div",null,el("b",null,Math.round(topD)+" s"),el("span",null,"é a duração mediana do vídeo mais visto de cada conta. Entre todos, metade fica entre "+Math.round(q1)+" e "+Math.round(q3)+" s.")):null,
+        odd.length?el("div",null,el("b",{class:"n"},String(odd.length)),el("span",null,(odd.length===1?"vídeo tem":"vídeos têm")+" muito menos curtidas por visualização que o normal da conta."),el("small",null,"O alcance pode ter sido impulsionado. Não servem de modelo.")):null);
+      const dx=byAcc(selA),rr=refOf(selA),dd=dx.map(x=>x.d).filter(Boolean),nAsk=dx.filter(x=>x.ask).length;
+      const left=el("div",{class:"mkal",role:"tablist","aria-label":"Contas de referência","aria-orientation":"vertical"},accList.map(a=>{const q=refOf(a);return el("button",{role:"tab","aria-selected":String(a===selA),class:a===selA?"on":"",onclick:()=>{S.mktAccSel=a;S.mktVidSel=null;renderMain(true);}},el("b",null,a),el("i",{title:"Quantas vezes o vídeo mais visto passou do número de seguidores"},q&&q.m?f1(q.m)+"×":""),el("small",null,q?q.p:""));}));
+      const det=el("div",{class:"mkdet",id:"mk-det",role:"tabpanel","aria-label":selA},
+        el("header",null,el("h3",null,selA,rr&&rr.who?el("small",null,rr.who):null),rr&&/^https?:\/\//i.test(rr.url)?el("a",{class:"h2link",href:rr.url,target:"_blank",rel:"noopener noreferrer"},"Abrir perfil"):null),
+        rr&&rr.ls?el("p",{class:"ls"},rr.ls):null,
+        el("div",{class:"facts"},[plural(dx.length,"vídeo","vídeos"),dd.length?Math.min(...dd)+" a "+Math.max(...dd)+" s":null,nAsk?plural(nAsk,"pede comentário","pedem comentário"):"nenhum pede comentário",aLk[selA]?"curtidas em "+p1(aLk[selA])+" das visualizações":null,rr&&rr.f?kn(rr.f)+" seguidores":null].filter(Boolean).map(t=>el("span",null,t))),
+        el("div",{class:"mkvl"},dx.map(x=>{const ok=/^https?:\/\//i.test(x.url);return el("details",{class:"mkv",open:x.r.id===S.mktVidSel||null,ontoggle:e=>{if(e.target.open)S.mktVidSel=x.r.id;else if(S.mktVidSel===x.r.id)S.mktVidSel=null;}},
+          el("summary",null,el("i",null,String(x.rank)),el("b",null,x.r.title),el("small",null,[x.d?x.d+" s":"",x.pat].filter(Boolean).join(" · ")),el("span",null,kn(x.v)),x.odd?el("em",{title:"Muito menos curtidas por visualização que o normal da conta: o alcance pode ter sido impulsionado."},"alcance atípico"):x.ask?el("em",{class:"a"},"pede comentário"):null),
+          el("div",{class:"mkvb"},x.take?el("p",null,x.take):null,
+            el("div",{class:"facts"},[kn(x.v)+" visualizações",typeof x.l==="number"?kn(x.l)+" curtidas":null,nf(x.c)+" comentários",x.date?fmtDate(x.date):null,x.cta?"chamada: "+x.cta:null].filter(Boolean).map(t=>el("span",null,t))),
+            el("div",{class:"acts"},ok&&mkEmbed(x.url)?el("button",{class:"btn line",onclick:()=>mkWatch(x.url,x.r.title)},"Assistir aqui"):null,ok?el("a",{class:"btn line",href:x.url,target:"_blank",rel:"noopener noreferrer"},"Abrir no Instagram"):null,
+              idb&&mkCan()?el("button",{class:"btn line",onclick:()=>mkIdeaFrom({title:x.r.title,pat:x.pat,acc:x.acc,take:x.take})},"Criar ideia a partir deste"):null)));})));
+      grid.append(...bar,
+        card("Duração e visualizações dos "+vs.length+" vídeos mais vistos",el("div",{class:"mksc"},leg,tipOn(plot)),{span:8,note:"Cada ponto é um vídeo. A altura está em escala de 10×. Clique em um ponto para ver o que aproveitar dele.",hl:q1!=null?[{t:"Metade dos mais vistos tem entre "+Math.round(q1)+" e "+Math.round(q3)+" s"}]:null}),
+        card("O que muda o resultado",ins,{span:4}),
+        card("Padrão do vídeo e a mediana da própria conta",hbars(pats.map(x=>({label:x.p,parts:[{v:x.lift,cls:x.lift>=1.5?"acc":""}],sub:"· "+plural(x.n,"vídeo","vídeos")+(x.k>1?", "+x.k+" contas":"")})),{fmt:v=>f1(v)+"×",wide:1,empty:"Ainda não há 3 vídeos de um mesmo padrão."}),{span:6,note:"1× é a mediana dos vídeos mais vistos da conta. Só entram padrões com 3 vídeos ou mais.",hl:hot.length?[{t:hot.map(x=>x.p).join(" e ")},(hot.length>1?" passam de ":" passa de ")+f1(Math.floor(hot.at(-1).lift*10)/10)+"× a mediana da própria conta"]:null}),
+        card("Comentários por mil visualizações",[hbars([cA?{label:"Pede um comentário",parts:[{v:cA,cls:"acc"}],sub:"· "+plural(A.length,"vídeo","vídeos")}:null,cN?{label:"Não pede",parts:[{v:cN}],sub:"· "+plural(N.length,"vídeo","vídeos")}:null].filter(Boolean),{fmt:f1,wide:1,empty:"Sem comentários registrados."}),
+          both.length?el("div",{class:"mkcmp"},el("div",{class:"h"},el("span",null,"Na mesma conta"),el("span",null,"Pede"),el("span",null,"Não pede")),both.map(b=>el("div",null,el("span",null,b.a),el("b",{class:b.y>b.n?"up":""},f1(b.y)),el("span",null,f1(b.n))))):null],{span:6,note:"Mediana dos vídeos de cada grupo.",hl:cA&&cN?[{t:Math.round(cA/cN)+"× mais comentários por visualização"}," quando o vídeo pede um comentário"]:null}),
+        card("Contas de referência",el("div",{class:"mkmd"},left,det),{span:12,hl:[{t:selA},rr&&rr.p?": "+rr.p:""],note:"Escolha a conta à esquerda. Cada vídeo abre com o que aproveitar, para assistir e para virar ideia."}));
+    }else if(view==="ideias"&&!idb)grid.append(...bar,card("Ideias de conteúdo",empty("Ainda não existe a base Ideias de conteúdo."),{span:12}));
+    else if(view==="ideias"){
+      const stP=I.Q("status"),stO=stP?(stP.options||[]):[],groups=stO.length?stO.map(o=>({name:o.name,items:ideas.filter(x=>x.st===o.name)})):[{name:"Ideias",items:ideas}];
+      if(stO.length)groups[0].items=ideas.filter(x=>!x.st).concat(groups[0].items);
+      const scripted=r=>(r.blocks||[]).some(b=>plain(b.h||"").trim()),done=ideas.length-todo.length,emptyG=groups.filter(g=>!g.items.length);
+      const ic=x=>el("div",{class:"mkic"},el("button",{class:"t",title:"Abrir a ideia",onclick:()=>openPeek(x.r.id)},x.r.title),el("small",null,[x.fm,x.pat,x.ref].filter(Boolean).join(" · ")),x.why?el("p",{title:x.why},x.why):null,
+        mkCan()?el("div",{class:"f"},stP?el("select",{class:"inp","aria-label":"Status de "+x.r.title,onchange:e=>{x.r.props=x.r.props||{};x.r.props[stP.id]=e.target.value;save(x.r);renderMain(true);}},stO.map(o=>el("option",{value:o.id,selected:o.name===x.st},o.name))):null,
+          el("button",{class:"btn line",onclick:()=>mkScript(x.r.id)},scripted(x.r)?"Abrir roteiro":"Montar roteiro")):null);
+      grid.append(...bar,card("Ideias de conteúdo",ideas.length?el("div",{class:"mkboard"},groups.filter(g=>g.items.length).map(g=>el("div",{class:"mkcol"},el("h4",null,g.name,el("small",null,String(g.items.length))),el("div",{class:"mkgrid"},g.items.map(ic)))),
+          emptyG.length?el("p",{class:"none"},"Nenhuma ideia em "+emptyG.map(g=>g.name).join(", ")+"."):null):empty("A fila está vazia. Use Nova ideia, ou crie uma a partir de um vídeo em Referências."),
+        {span:12,note:"Mude o status no próprio cartão. Montar roteiro cria a estrutura dentro da ideia, a partir do padrão dela.",hl:ideas.length?[{t:plural(todo.length,"ideia na fila","ideias na fila")},done?"; "+plural(done,"publicada","publicadas"):""]:null}));
+    }else if(!rows.length)grid.append(...bar,card("Marketing",empty("Nenhum conteúdo com data neste período. Troque o período ou use Atualizar métricas para trazer os números do Meta Business Suite."),{span:12}));
     else{
       const L=[],Ac=[];
       if(ret.length>=2)L.push(`“${tt(ret[0],60)}” segurou ${nf(cn(ret[0],"avg"))} s de tempo médio; a mediana dos reels é ${nf(retMed)} s.`);
@@ -3079,25 +3220,41 @@ function panelView(){
       if(gap>=14||ago>=10)Ac.push(["Manter ao menos um post por semana",ago>=10?"O último post foi há "+ago+" dias.":"Houve um intervalo de "+gap+" dias sem publicar."]);
       const read=el("section",{class:"rb"},el("div",{class:"rbh"},el("i",{class:"dot"}),"Leitura automática · "+plural(posts.length,"post","posts")+" e "+plural(stories.length,"story","stories")+" no período"),
         el("h3",null,"O que os números mostram"),el("ul",null,L.map(x=>el("li",null,x))),
-        Ac.length?[el("h3",null,"O que fazer"),el("div",{class:"sug"},Ac.slice(0,3).map(([a,why])=>el("div",null,el("b",null,a),el("span",null,why))))]:null,
         el("div",{class:"lim"},"Com "+plural(posts.length,"post","posts")+", isto descreve o período e não prova causa. Alcance, tempo assistido e cliques só existem nos conteúdos importados dos Insights."));
       const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),nW=rng&&rng<=28?5:12,wkPts=[];
       for(let i=nW-1;i>=0;i--){const a=new Date(mon);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+6);const A=iso(a),B=iso(b);
         wkPts.push({label:A.slice(8)+"/"+A.slice(5,7),tip:"Semana de "+fmtDate(A),cls:i===0?"ink":"",v:posts.filter(r=>{const d=cv(r,"date");return d>=A&&d<=B;}).reduce((t,r)=>t+(cn(r,"views")||0),0)});}
       const wC=wkPts[nW-1].v,wP=wkPts[nW-2].v,wkHl=!wkPts.some(x=>x.v)?null:wC?[kn(wC)+" visualizações nesta semana",", contra "+kn(wP)+" na anterior"]:wP?["Nenhum post nesta semana",", contra "+kn(wP)+" visualizações na anterior"]:[ago>=14?{t:"Sem posts há "+ago+" dias",k:"bad"}:"Sem posts há "+ago+" dias","; o último foi em "+fmtDate(lastD)];
-      grid.append(bar,kpis(kpi(posts.length,rng?"posts em "+rng+" dias":"posts",{hint:stories.length?plural(stories.length,"story","stories")+" no período":null}),
+      /* bloco da semana: o que decidir agora, com a próxima ideia da fila */
+      const nxt=todo[0],wkN=posts.filter(r=>cv(r,"date")>=iso(mon)).length;
+      const brief=el("section",{class:"brief","aria-label":"Marketing nesta semana"},
+        el("div",null,el("div",{class:"bk"},"Marketing nesta semana"),el("h2",null,ago!=null&&ago>=7?"Sem post há "+ago+" dias":wkN?plural(wkN,"post publicado","posts publicados")+" nesta semana":"Nenhum post nesta semana ainda"),nxt?el("p",null,"Próxima ideia da fila: "+nxt.r.title):null),
+        Ac.length?el("div",{class:"bl"},Ac.slice(0,3).map(([a,why])=>el("div",null,el("b",null,a),el("span",null,why)))):null,
+        el("div",{class:"bfoot"},el("div",{class:"bnum"},el("b",null,String(ago!=null?ago:posts.length)),el("span",null,ago!=null?(ago===1?"dia":"dias")+" desde o último post, em "+fmtDate(lastD):"posts no período")),
+          el("div",{class:"bact"},nxt?el("button",{class:"go",onclick:()=>openPeek(nxt.r.id)},"Abrir a próxima ideia"):idb?el("button",{class:"go",onclick:goView("ideias")},"Ver ideias"):null,vdb?el("button",{class:"alt",onclick:goView("ref")},"Ver referências"):null)));
+      /* calendário: um quadrado por dia, nas mesmas semanas do gráfico ao lado */
+      const allD=new Map();kids(cdb.id).forEach(r=>{const d=cv(r,"date");if(!d||(acc&&r.props?.[accP.id]!==acc))return;if(!allD.has(d))allD.set(d,[]);allD.get(d).push(r);});
+      let wkWith=0;const calCols=[];
+      for(let w=0;w<nW;w++){const cells=[];let any=false,first="";
+        for(let dd=0;dd<7;dd++){const dt=new Date(mon);dt.setDate(dt.getDate()-7*(nW-1-w)+dd);const k=iso(dt),it=allD.get(k)||[],ps=it.filter(r=>fmtOf(r)!=="Story");if(!dd)first=k;if(ps.length)any=true;
+          cells.push(el("i",{class:(k>today?"f":ps.length?"p":it.length?"s":"")+(k===today?" t":""),"data-tip":fmtDate(k)+": "+(it.length?it.map(r=>fmtOf(r)+" “"+tt(r,36)+"”").join("; "):k>today?"ainda não chegou":"sem publicação")}));}
+        if(any)wkWith++;calCols.push(el("div",{class:"mkcw"},cells,el("small",null,w%3===0?first.slice(8)+"/"+first.slice(5,7):"")));}
+      const cal=tipOn(el("div",{class:"mkcalw"},el("div",{class:"mkcal",role:"img","aria-label":wkWith+" de "+nW+" semanas com post"},el("div",{class:"mkcd"},["Seg","","Qua","","Sex","","Dom"].map(t=>el("span",null,t))),calCols),
+        el("div",{class:"mkleg"},el("span",null,el("i",{class:"sq p"}),"Post"),el("span",null,el("i",{class:"sq s"}),"Só story"),el("span",null,el("i",{class:"sq"}),"Sem publicação"))));
+      grid.append(...bar,brief,kpis(kpi(posts.length,rng?"posts em "+rng+" dias":"posts",{hint:stories.length?plural(stories.length,"story","stories")+" no período":null}),
           kpi(kn(sum(posts,"views")),"visualizações nos posts"),
           wr.length?kpi(kn(med(wr.map(r=>cn(r,"reach")))),"alcance mediano por post",{hint:"em "+plural(wr.length,"post","posts")+" com alcance medido"}):null,
           shareR!=null?kpi(p1(shareR),"envios por alcance",{hint:likeR!=null?"curtidas por alcance: "+p1(likeR):null}):null,
           kpi(clkSum,"cliques no link",{hint:clk.length?"em "+plural(clk.length,"conteúdo","conteúdos"):"nenhum conteúdo com clique"}),
           kpi(sum(rows,"follows"),"seguidores ganhos")),
-        read,...side,
+        read,
         card("Tempo médio assistido por reel",hbars(ret.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"avg"),cls:i===0?"acc":""}],sub:cn(r,"dur")?"· de "+nf(cn(r,"dur"))+" s":""})),{fmt:v=>nf(v)+" s",wide:1,empty:"Nenhum reel com tempo assistido no período. Esse dado vem dos Insights."}),{span:7,hl:ret.length>=2?[{t:nf(cn(ret[0],"avg"))+" s de tempo médio"}," no reel que mais segurou; a mediana é "+nf(retMed)+" s"]:null}),
         card("Visualizações por formato",hbars(fm.map((x,i)=>({label:x.label,parts:[{v:x.v,cls:i===0&&fm.length>1?"acc":""}],sub:"· "+plural(x.n,"post","posts")})),{fmt:kn,empty:"Sem posts no período."}),{span:5,note:"Mediana por post.",hl:fm.length>1?[{t:fm[0].label+" lidera"},": "+kn(fm[0].v)+" visualizações por post"]:null}),
         card("Visualizações por semana",cols(wkPts,{fmt:kn,empty:"Sem posts no período."}),{span:7,hl:wkHl}),
-        card("Envios por post",hbars(sh.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"shares"),cls:i===0&&sh.length>1?"acc":""}],sub:"· "+fmtOf(r)})),{wide:1,empty:"Nenhum post com envio registrado no período."}),{span:5,hl:sh.length>1?[{t:plural(cn(sh[0],"shares"),"envio","envios")}," em “"+tt(sh[0],44)+"”"]:null}),
+        card("Calendário de publicações",cal,{span:5,hl:[{t:wkWith+" de "+nW+" semanas"}," tiveram post"],note:gap>=10?"Maior intervalo sem post no período: "+gap+" dias, de "+fmtDate(gA)+" a "+fmtDate(gB)+".":null}),
+        card("Envios por post",hbars(sh.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"shares"),cls:i===0&&sh.length>1?"acc":""}],sub:"· "+fmtOf(r)})),{wide:1,empty:"Nenhum post com envio registrado no período."}),{span:6,hl:sh.length>1?[{t:plural(cn(sh[0],"shares"),"envio","envios")}," em “"+tt(sh[0],44)+"”"]:null}),
         card("Cliques no link por conteúdo",hbars(clk.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"clicks"),cls:i===0&&clk.length>1?"acc":""}],sub:"· "+fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)})),{wide:1,empty:"Nenhum conteúdo do período teve clique medido. Story com link é o formato que registra clique."}),{span:6,hl:clk.length?[{t:plural(clkSum,"clique","cliques")+" no link"}," em "+plural(clk.length,"conteúdo","conteúdos")]:null}),
-        card("Mais vistos no período",el("div",null,top.slice(0,8).map(r=>el("div",{class:"hrow mkrow"},el("a",{href:"#p-"+r.id,title:r.title||""},r.title||"Sem legenda"),el("small",null,fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)),el("b",null,kn(cn(r,"views")||0))))),{span:6,href:"#p-"+cdb.id,link:"Abrir base"}));
+        card("Mais vistos no período",el("div",null,top.slice(0,8).map(r=>el("div",{class:"hrow mkrow"},el("a",{href:"#p-"+r.id,title:r.title||""},r.title||"Sem legenda"),el("small",null,fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)),el("b",null,kn(cn(r,"views")||0))))),{span:12,href:"#p-"+cdb.id,link:"Abrir base"}));
     }
   }else if(tab==="cap"){
     const tier=P(fd,p=>p.type==="select"&&/^tier/.test(norm(p.name))),onda=P(fd,p=>p.type==="select"&&/^onda/.test(norm(p.name))),os=(fst.options||[]);
@@ -3119,7 +3276,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796067703";let newer=false;
+const BUILD="1796070522";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
