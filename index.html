@@ -1960,7 +1960,10 @@ function cardProps(r,d,skip,v){
   const show=p=>{const n=showVal(r,p);if(n&&rowLate(d,r,p)){n.classList.add("late");n.title="Prazo vencido";}return n;};
   if(v&&Array.isArray(v.card))return v.card.map(id=>props(d).find(p=>p.id===id)).filter(p=>p&&p.id!==skip).map(show).filter(Boolean);
   if(d.tpl==="crm"){const pick=["score","value","icp"].map(k=>keyProp(d,k)).concat(props(d).find(p=>p.type==="person"&&!p.key));return pick.filter(p=>p&&p.id!==skip).map(show).filter(Boolean);}
-  return props(d).filter(p=>p.type!=="title"&&p.type!=="text"&&p.type!=="url"&&p.id!==skip).map(show).filter(Boolean).slice(0,4);}
+  // o cartão mostra os 4 primeiros campos preenchidos; se o prazo venceu e ficou de fora, ele entra como quinto, em vermelho
+  const all=props(d).filter(p=>p.type!=="title"&&p.type!=="text"&&p.type!=="url"&&p.id!==skip).map(p=>[p,show(p)]).filter(x=>x[1]),out=all.slice(0,4),dp=dueProp(d);
+  if(dp&&rowLate(d,r,dp)&&!out.some(x=>x[0].id===dp.id)){const x=all.find(x=>x[0].id===dp.id);if(x)out.push(x);}
+  return out.map(x=>x[1]);}
 function drawBoard(b,d,v,rows){
   const cands=props(d).filter(p=>OPT(p.type)&&p.type!=="multi");const g=cands.find(p=>p.id===v.group)||cands[0];
   if(!g){b.append(el("div",{class:"hint"},"O quadro agrupa os itens por uma propriedade de Status, Seleção ou Pessoa. Esta base ainda não tem nenhuma.",
@@ -3302,7 +3305,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796072054";let newer=false;
+const BUILD="1796072300";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}

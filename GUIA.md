@@ -158,7 +158,7 @@ Em **Nova base de dados** há o modelo **CRM comercial**, espelhado na planilha 
 - **Descrição da base**: menu "…" da base, "Adicionar descrição". O texto fica logo abaixo do título.
 - **Link em propriedade de URL**: dentro do item, o botão "Abrir" ao lado do endereço.
 - **Campos do cartão**: uma visualização em quadro pode fixar quais propriedades aparecem no cartão (campo `card` da visualização, definido na importação).
-- **Prazo vencido**: no quadro, na lista, na galeria e no feed, a data aparece em vermelho quando é um prazo que já passou e o item não está concluído nem cancelado. Vale para a base de Tarefas e para qualquer campo de data chamado prazo, vencimento ou entrega. No cartão do quadro, a cor de cada etiqueta vira um ponto ao lado do texto.
+- **Prazo vencido**: no quadro, na lista, na galeria e no feed, a data aparece em vermelho quando é um prazo que já passou e o item não está concluído nem cancelado. Vale para a base de Tarefas e para qualquer campo de data chamado prazo, vencimento ou entrega. O cartão mostra os quatro primeiros campos preenchidos; quando o prazo venceu e ficou de fora desses quatro, ele entra como quinto. No cartão do quadro, a cor de cada etiqueta vira um ponto ao lado do texto.
 - **Agenda de hoje**: uma base pode indicar quais datas contam como agenda (campo `agenda`); sem isso, qualquer data igual a hoje aparece na página Hoje.
 
 ## Mais visualizações
