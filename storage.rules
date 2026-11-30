@@ -1,15 +1,46 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Só contas Google verificadas do domínio da empresa enviam e leem arquivos, até 25 MB cada.
+    // O anexo segue o acesso da página a que pertence. O caminho é files/<id da página>/<arquivo>.
+    // Cada avaliação lê no máximo dois documentos do Firestore (limite do Storage): a página e o registro de quem pede.
+
+    function email() { return request.auth.token.email; }
+
+    // Só contas Google verificadas do domínio da empresa.
     function membro() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('.*@aipathology[.]com[.]br$');
+        && email().matches('.*@aipathology[.]com[.]br$');
     }
-    match /files/{caminho=**} {
-      allow read, delete: if membro();
-      allow create, update: if membro() && request.resource.size < 25 * 1024 * 1024;
+
+    // Papel de quem pede. Quem ainda não tem papel gravado conta como editor.
+    function papel() {
+      let m = firestore.get(/databases/(default)/documents/members/$(email()));
+      return m == null ? 'editor' : m.data.get('role', 'editor');
+    }
+
+    // Enxerga a página: página aberta ao time, ou a conta está na lista de acesso dela.
+    function ve(p) {
+      return p != null && (p.data.lock == false || email() in p.data.get('acl', []));
+    }
+
+    function podeLer(pid) {
+      let p = firestore.get(/databases/(default)/documents/pages/$(pid));
+      return ve(p) || papel() == 'admin';
+    }
+
+    // Leitor não envia nem apaga. Página ainda não gravada aceita o envio de quem edita.
+    function podeEditar(pid) {
+      let p = firestore.get(/databases/(default)/documents/pages/$(pid));
+      let r = papel();
+      return r == 'admin' || (r != 'leitor' && (p == null || ve(p)));
+    }
+
+    match /files/{pid}/{arquivo} {
+      // Sem "list": ninguém enumera anexos pelo SDK. O app não lista nem apaga arquivos; só envia e guarda o link.
+      allow get: if membro() && podeLer(pid);
+      allow create, update: if membro() && request.resource.size < 25 * 1024 * 1024 && podeEditar(pid);
+      allow delete: if membro() && podeEditar(pid);
     }
   }
 }

@@ -3346,7 +3346,8 @@ async function loadAccess(){
     S.roles=true;S.owner=o.exists?o.data().email:null;
     const mref=db.doc("members/"+me.email),m=await mref.get(),base={email:me.email,name:(m.exists&&m.data().name)||me.displayName||"",seen:Date.now()};
     if(m.exists&&m.data().role)S.role=m.data().role;
-    mref.set(Object.assign({},m.exists?m.data():{},base)).catch(()=>{});
+    // o dono grava o próprio papel como administrador: as regras do Storage leem o papel em members (só cabem duas leituras por avaliação)
+    mref.set(Object.assign({},m.exists?m.data():{},base,S.owner===me.email&&!(m.exists&&m.data().role)?{role:"admin"}:{})).catch(()=>{});
     S.admin=S.owner===me.email||S.role==="admin";if(S.admin)S.role="admin";
     try{const q=await db.collection("members").get();S.members=q.docs.map(d=>Object.assign({id:d.id},d.data()));}catch(_){S.members=[];}
     if(!S.members.some(x=>x.id===me.email))S.members.push(Object.assign({id:me.email},base));
