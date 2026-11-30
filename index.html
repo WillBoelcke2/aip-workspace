@@ -2673,9 +2673,12 @@ function metricsFrom(src){
   if(!map.title&&!map.ext)return[];
   const dm=rows.map(r=>String(r[map.date]??"").match(/^(\d{1,2})\/(\d{1,2})\/\d{4}/)).filter(Boolean),mdy=dm.some(m=>+m[2]>12)||(!dm.some(m=>+m[1]>12)&&/publish|date/.test(hn(map.date||"")));
   return rows.map(r=>{const g=k=>map[k]!=null?r[map[k]]:undefined,o={};
-    o.title=String(g("title")??"").replace(/\s+/g," ").trim();o.date=mkDate(g("date"),mdy);
+    const raw=String(g("date")??""),tm=raw.match(/(\d{1,2}):(\d{2})(?!\d)/),hm=tm?tm[1].padStart(2,"0")+":"+tm[2]:"";
+    o.title=String(g("title")??"").replace(/\s+/g," ").trim();o.date=mkDate(raw,mdy);
     let acc=String(g("account")??"").trim();if(acc&&!/\s/.test(acc)&&acc[0]!=="@")acc="@"+acc;o.account=acc;
     o.format=mkFmt(g("format"));o.url=String(g("url")??"").trim();o.source=String(g("source")??"").trim()||"Insights";o.ext=String(g("ext")??"").trim();
+    if(!o.ext&&o.date&&hm)o.ext="t:"+o.date+"T"+hm; // sem ID de origem, a data e a hora da publicação identificam o post
+    if(!o.title||/^(este (post|conteudo) nao tem texto|this (post|content) has no (text|caption))$/.test(norm(o.title)))o.title=(o.format||"Post")+" de "+fmtDate(o.date).slice(0,5)+(hm?", "+hm:"");
     ["views","reach","likes","comments","shares","saves","clicks","follows","dur"].forEach(k=>{const n=mkNum(g(k));if(n!=null)o[k]=n;});
     const a=mkSecs(g("avg"));if(a!=null)o.avg=Math.round(a*10)/10;
     const w=g("watch");if(w!=null&&w!==""){if(typeof w==="number"||/^[\d.,]+$/.test(String(w).trim())){if(/min|^watch$/.test(hn(map.watch))){const n=mkNum(w);if(n!=null)o.watch=n;}}else{const t=mkSecs(w);if(t!=null)o.watch=Math.round(t/6)/10;}}
@@ -2931,7 +2934,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796052211";let newer=false;
+const BUILD="1796052285";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
