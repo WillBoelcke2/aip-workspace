@@ -582,6 +582,7 @@ td:hover .reladd,.pval .reladd,.reladd:focus-visible{opacity:1}
 .one-f.t-dark{background:var(--text);border-color:var(--text);color:#fff}.one-f.t-dark label{color:var(--mint)}.one-f.t-dark .v{font-weight:600;font-size:14.5px}
 .one-f.t-ok{background:#EFFFF8;border-color:#A8F0D0}.one-f.t-warn{background:#FFF9EA;border-color:#FFE0A3}.one-f.t-risk{background:#FFF1F3;border-color:#FFC2CC;color:#8E1230}
 .one-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.revp.inbox{border:0;padding:0;margin:8px 0 0;background:none}.revp.inbox h3 a{color:inherit}.home .brief .bact button.go{font:inherit;cursor:pointer}
 .revp{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 18px;background:var(--bg);display:grid;gap:8px}
 .revp header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}.revp h3{margin:0;font:600 15px var(--display)}.revp header small{color:var(--muted);font-size:12px}
 .revp h4{margin:8px 0 4px;font:600 11px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.revp .none,.revp .rn{margin:0;color:var(--muted);font-size:13px}
@@ -718,7 +719,7 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .brief .bnum b{font:600 72px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .brief .bnum span{font-size:14px;color:#A7ADB6}
 .brief .bact{display:flex;flex-wrap:wrap;gap:8px}
-.brief .bact a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
+.brief .bact a,.brief .bact button{border:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
 .brief .bact .go{background:var(--mint);color:var(--text);font-weight:600}.brief .bact .go:hover{background:var(--emerald)}
 .brief .bact .alt{border:1px solid rgba(250,251,252,.28);color:var(--paper)}.brief .bact .alt:hover{border-color:rgba(250,251,252,.6)}
 .home .brief-ok{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
@@ -2354,10 +2355,10 @@ function revUndo(m,it){
   else if(it.tipo==="agrupar"){t.title=it.antes.title;t.blocks=it.antes.blocks||[];T.slice(1).forEach(x=>{if(x){delete x.trashed;save(x);}});}
   revLog(t,m,it,"desfeito");save(t);return true;
 }
-function revPanel(m){
+function revPanel(m,o={}){
   const rv=m&&m.rev;if(!rv||!Array.isArray(rv.itens))return null;
   const top=!S.ro&&me&&(S.admin||(rv.lider&&rv.lider===me.email)),mayI=it=>!!(top||(!S.ro&&me&&it.decide&&it.decide===me.email)),box=el("section",{class:"revp","aria-label":"Revisão do bot de atas"});
-  const redraw=()=>{save(m);refreshDb();if(S.cur===m.id)renderMain(true);else if(!S.peek){const n=revPanel(m);if(n)box.replaceWith(n);}};
+  const redraw=()=>{save(m);if(o.inbox){renderMain(true);renderSide();return;}refreshDb();if(S.cur===m.id)renderMain(true);else if(!S.peek){const n=revPanel(m);if(n)box.replaceWith(n);}};
   const lk=(id,t)=>{const p=page(id);return p&&!p.trashed?el("a",{href:"#p-"+id,onclick:e=>{e.preventDefault();openPeek(id);}},t||p.title||"Sem título"):el("span",{class:"gone"},t||"tarefa removida");};
   const what=it=>{const a=lk(it.tarefas[0],it.titulos&&it.titulos[0]);
     if(it.tipo==="concluir")return[el("b",null,"Concluir: "),a];if(it.tipo==="adiar")return[el("b",null,"Adiar para "+fmtDate(it.prazo)+": "),a];if(it.tipo==="repassar")return[el("b",null,"Repassar para "+(it.quemNome||"outra pessoa")+": "),a];
@@ -2372,6 +2373,9 @@ function revPanel(m){
   const dec=(it,st)=>{it.estado=st;it.dts=Date.now();it.por=me.email;redraw();};
   const grp=(title,list,fn)=>list.length?[el("h4",null,title+" ("+list.length+")"),list.map(fn)]:null;
   const I=rv.itens,sug=I.filter(i=>i.estado==="sugerida"),apl=I.filter(i=>i.estado==="aplicada"),av=I.filter(i=>i.estado==="aviso"),fin=I.filter(i=>["aprovada","rejeitada","desfeita"].includes(i.estado));
+  if(o.inbox){const mine=sug.filter(mayI);if(!mine.length)return null;box.classList.add("inbox");
+    box.append(el("header",null,el("h3",null,el("a",{href:"#p-"+m.id},m.title||"Reunião")),el("small",null,mine.length===1?"1 sugestão":mine.length+" sugestões")),
+      el("div",null,mine.map(it=>row(it,[B("Aprovar",()=>{if(revApply(m,it))dec(it,"aprovada");},true),B("Rejeitar",()=>dec(it,"rejeitada"))]))));return box;}
   box.append(el("header",null,el("h3",null,"O que o bot entendeu desta reunião"),
     el("small",null,(rv.lidas?rv.lidas+" tarefas abertas comparadas":"")+(rv.liderNome?" · decide: "+rv.liderNome:"")+(rv.ts?" · "+ago(rv.ts):""))));
   if(!I.length)box.append(el("p",{class:"none"},"Nenhuma tarefa aberta precisou de mudança a partir desta reunião."));
@@ -2593,8 +2597,18 @@ function homeView(){
       nRisk?el("div",{class:"chips","aria-label":"Metas em risco"},A0.risk.slice(0,3).map(m=>el("a",{href:"#p-"+m.r.id,title:m.r.title||""},m.r.title||"Sem título")),nRisk>3&&el("a",{href:"#painel",onclick:toPanel("metas")},"mais "+(nRisk-3))):null,
       el("div",{class:"bfoot"},
         el("div",{class:"bnum"},el("b",null,String(nLate||nRisk)),el("span",null,nLate?(nLate===1?"atrasada, ":"atrasadas, ")+Math.round(nLate/A0.open.length*100)+"% das "+pl(A0.open.length,"tarefa aberta","tarefas abertas"):nRisk===1?"meta em risco":"metas em risco")),
-        el("div",{class:"bact"},nLate?el("a",{class:"go",href:"#painel",onclick:toPanel("exec")},"Ver atrasadas"):el("a",{class:"go",href:"#painel",onclick:toPanel("metas")},"Ver metas"),el("a",{class:"alt",href:"#painel",onclick:toPanel("resumo")},"Abrir Painel"))));
+        el("div",{class:"bact"},nLate?el("button",{class:"go","aria-expanded":S.lateOpen?"true":"false",onclick:()=>{S.lateOpen=!S.lateOpen;renderMain(true);if(S.lateOpen)setTimeout(()=>$("#late-list")?.scrollIntoView({behavior:"smooth",block:"nearest"}),40);}},S.lateOpen?"Ocultar atrasadas":"Ver atrasadas"):el("a",{class:"go",href:"#painel",onclick:toPanel("metas")},"Ver metas"),el("a",{class:"alt",href:"#painel",onclick:toPanel("resumo")},"Abrir Painel"))));
   }else brief=el("section",{class:"brief-ok"},el("b",null,"Nada pendente hoje"),el("span",null,"Sem tarefas atrasadas nem metas em risco."));
+  /* atrasadas abertas aqui mesmo: cada linha abre a tarefa ao lado, sem sair do Hoje */
+  let secLate=null;
+  if(nLate&&S.lateOpen){const g=new Map();A0.late.slice().sort((x,y)=>x.due.localeCompare(y.due)).forEach(t=>{const k=A0.who(t);(g.get(k)||g.set(k,[]).get(k)).push(t);});
+    secLate=el("section",{class:"hcard",id:"late-list"},el("h2",{class:"h2row"},pl(nLate,"tarefa atrasada","tarefas atrasadas"),el("a",{class:"h2link",href:"#painel",onclick:toPanel("exec")},"Ver no Painel")),
+      [...g.entries()].sort((x,y)=>y[1].length-x[1].length).map(([k,list])=>el("div",{class:"tgroup"},el("h3",null,k,el("small",null,pl(list.length,"atrasada","atrasadas"))),
+        list.map(t=>el("div",{class:"hrow"},el("a",{href:"#p-"+t.r.id,onclick:e=>{e.preventDefault();openPeek(t.r.id);}},t.r.title||"Sem título"),el("small",{class:"due late",title:"Venceu em "+fmtDate(t.due)},lateTxt(t.due)))))));}
+  /* sugestões do bot de atas que esperam a sua decisão (líder da equipe da tarefa ou administrador) */
+  let secRev=null;
+  {const md=meetDb(),boxes=md?kids(md.id).filter(m=>m.rev&&(m.rev.itens||[]).some(i=>i.estado==="sugerida")).sort((x,y)=>(y.rev.ts||0)-(x.rev.ts||0)).map(m=>revPanel(m,{inbox:true})).filter(Boolean):[];
+    if(boxes.length){const n=boxes.reduce((a,b)=>a+b.querySelectorAll(".revi").length,0);secRev=el("section",{class:"hcard",id:"rev-inbox","aria-label":"Sugestões do bot para decidir"},el("h2",null,"Para você decidir: "+pl(n,"sugestão","sugestões")+" das reuniões"),boxes);}}
   /* robôs: última execução de cada um, só para administradores (como a página Robôs) */
   const rb=S.admin&&page("robos")&&alive(page("robos"))?page("robos").bots||{}:null;
   let secBots=null;
@@ -2636,7 +2650,7 @@ function homeView(){
   if(pick){pick.className="";pick.setAttribute("aria-label","Quem você é na lista de responsáveis");}
   if(pick)secTasks.append(el("div",{class:"sub pick"},el("span",null,"Nas tarefas você é"),pick));
   return el("div",{class:"home today"},el("header",null,el("div",{class:"over"},now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})),el("h1",null,hello+(first?", "+first:""))),
-    brief,el("div",{class:"hcols"},secTasks,secBots),secMen,secTeam,secMeet,secRec);
+    brief,secLate,secRev,el("div",{class:"hcols"},secTasks,secBots),secMen,secTeam,secMeet,secRec);
 }
 
 /* ============ Painel ============ */
@@ -3090,7 +3104,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796058769";let newer=false;
+const BUILD="1796065583";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
