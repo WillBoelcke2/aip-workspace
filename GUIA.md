@@ -212,10 +212,19 @@ Nos gráficos do Painel e nos blocos de gráfico das páginas, o título diz a c
 
 A aba **Marketing** do Painel lê a base **Conteúdos**, que tem uma linha por post (data, conta, formato, visualizações, alcance, curtidas, comentários, envios, salvamentos, cliques no link, seguidores ganhos e tempo médio assistido). Ela mostra os números do período, uma leitura automática com o que os números mostram e o que fazer, e os gráficos de retenção, formato, semana, envios e cliques.
 
-Para atualizar, qualquer pessoa com acesso de edição faz assim:
+Para atualizar, quem tem acesso à base Conteúdos tem dois caminhos.
 
-1. No Meta Business Suite, abra **Insights**, depois **Conteúdo**, escolha o período e clique em **Exportar dados**.
-2. No Workspace, abra o Painel, aba Marketing, e clique em **Atualizar métricas**. Escolha o arquivo exportado (ou cole os dados).
+**Sem arquivo (o mais rápido).** Uma vez só: no Painel, aba Marketing, clique em **Atualizar métricas** e arraste o botão **Coletar para o Workspace** para a barra de favoritos do navegador. Depois, sempre que quiser atualizar:
+
+1. No Meta Business Suite, abra **Insights**, depois **Conteúdo**, e escolha o período.
+2. Clique no favorito. Ele lê a tabela até o fim e abre o Workspace.
+3. No Workspace aparece o cartão **Conferir antes de gravar**. Marque o que entra e clique em **Importar**.
+
+**Com arquivo.** Na mesma tela do Business Suite, clique em **Exportar dados**. No Workspace, em **Atualizar métricas**, escolha o arquivo (ou cole os dados). O mesmo cartão de conferência aparece antes de gravar.
+
+Como a conferência decide: o que já está na base é atualizado. Posts novos entram marcados. Stories novos só entram marcados quando têm clique no link ou citam a empresa. O que você desmarcar, ou apagar da base depois, fica de fora das próximas coletas; para trazer de volta, abra **Mostrar os que ficam de fora** e marque.
+
+O favorito funciona na conta que estiver aberta no Business Suite, então serve tanto para o perfil de quem publica quanto para o da empresa. Ele depende do desenho da tela do Meta: se um dia ele avisar que não encontrou a tabela, use o caminho com arquivo e avise quem cuida do Workspace. Os números viajam no endereço da página só até o Workspace abrir e são retirados de lá em seguida.
 
 Posts que já estão na base são atualizados, não duplicados. A importação reconhece os cabeçalhos em português e em inglês. A leitura automática descreve o período; com poucos posts ela não prova causa. Alcance, tempo assistido e cliques só existem nos conteúdos que vieram dos Insights.
 

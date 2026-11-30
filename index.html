@@ -661,6 +661,9 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .rb ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.rb .lim{font-size:13px;color:var(--text-2)}
 .rb .sug{display:grid;gap:8px}.rb .sug>div{background:var(--bg);border-radius:12px;padding:12px 16px;display:grid;gap:2px}.rb .sug b{font-weight:600;font-size:14px}.rb .sug span{font-size:13px;color:var(--muted)}
 .dash .clc b{white-space:nowrap}
+.mklist{max-height:324px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}.mkpend{display:grid;gap:12px}.mkpend .dnote{margin:0;color:var(--muted);font-size:13px}.mkpend .more{justify-self:start}
+.mkpick{cursor:pointer}.mkpick .cb{margin:0;flex:none}.mkpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkpick b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:56px;text-align:right}
+.mkact{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.mkact small{color:var(--muted);font-size:13px}
 .mkrow{justify-content:space-between}.mkrow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrow small{color:var(--muted);white-space:nowrap}.mkrow b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 #dtip{position:fixed;z-index:90;background:var(--text);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.dgrid>.s3{grid-column:span 6}.dgrid>.s5,.dgrid>.s6,.dgrid>.s7{grid-column:span 12}}
@@ -1016,6 +1019,7 @@ function trash(id){const p=page(id);if(!p)return;p.trashed=true;save(p);if(S.pee
 /* ============ navegação ============ */
 function go(id){const h=id?"p-"+id:"";if(location.hash.slice(1)===h){route();}else location.hash=h;}
 function route(){
+  mkTake();
   const m=location.hash.match(/^#p-([a-z0-9_-]+)$/i);let id=m?m[1]:null;
   if(!id||!page(id)||!alive(page(id)))id=null;
   S.panel=!id&&location.hash==="#painel";S.home=!id&&!S.panel;S.cur=id;S.peek=null;
@@ -2665,7 +2669,7 @@ const mkDate=(v,mdy)=>{const x=String(v??"").trim(),z=n=>String(n).padStart(2,"0
   return"";};
 const mkFmt=v=>{const n=norm(v);return/reel|video/.test(n)?"Reel":/carro|carousel|album/.test(n)?"Carrossel":/stor/.test(n)?"Story":/foto|photo|imag/.test(n)?"Foto":String(v||"").trim();};
 // cabeçalhos aceitos: os nossos, os da tela de Insights e os da exportação do Meta Business Suite (em português ou inglês)
-const MK_HEAD=[["ext",/^(identificacao do post|id do post|post id|id de origem|ext)$/],["url",/^(link permanente|permalink|link|url)$/],["title",/^(descricao|description|legenda|caption|titulo|title|post)$/],["date",/^(horario de publicacao|publish time|data de publicacao|data da publicacao|data|date)$/],["account",/^(nome de usuario da conta|account username|nome da conta|account name|conta|account)$/],["format",/^(tipo de post|post type|tipo de conteudo|formato|format)$/],["views",/^(visualizacoes|views)$/],["reach",/^(alcance|reach)$/],["likes",/^(curtidas|likes|curtidas e reacoes|reactions)$/],["comments",/^(comentarios|comments)$/],["shares",/^(compartilhamentos|shares|envios)$/],["saves",/^(salvamentos|saves|salvos)$/],["clicks",/^(cliques no link|link clicks|cliques|clicks)$/],["follows",/^(seguidores|seguimentos|follows|seguidores ganhos)$/],["avg",/^(tempo medio de reproducao do video|tempo medio assistido( \(s\))?|average watch time|avg)$/],["watch",/^(tempo de visualizacao|tempo assistido( \(min\))?|watch time|watch)$/],["dur",/^(duracao( \((s|seg)\))?|duration( \(sec\))?|dur)$/],["source",/^(fonte|source)$/]];
+const MK_HEAD=[["ext",/^(identificacao do post|id do post|post id|id de origem|ext)$/],["url",/^(link permanente|permalink|link|url)$/],["title",/^(descricao|description|legenda|caption|titulo|title|post)$/],["date",/^(horario de publicacao|publish time|data de publicacao|data da publicacao|date published|publish date|data|date)$/],["account",/^(nome de usuario da conta|account username|nome da conta|account name|conta|account)$/],["format",/^(tipo de post|post type|tipo de conteudo|formato|format)$/],["views",/^(visualizacoes|views)$/],["reach",/^(alcance|reach)$/],["likes",/^(curtidas|likes|curtidas e reacoes|likes and reactions|reactions)$/],["comments",/^(comentarios|comments)$/],["shares",/^(compartilhamentos|shares|envios)$/],["saves",/^(salvamentos|saves|salvos)$/],["clicks",/^(cliques no link|link clicks|cliques|clicks)$/],["follows",/^(seguidores|seguimentos|follows|seguidores ganhos)$/],["avg",/^(tempo medio de reproducao do video|tempo medio assistido( \(s\))?|average watch time|average video play time|avg)$/],["watch",/^(tempo de visualizacao|tempo assistido( \(min\))?|watch time|watch)$/],["dur",/^(duracao( \((s|seg)\))?|duration( \(sec\))?|dur)$/],["source",/^(fonte|source)$/]];
 function metricsFrom(src){
   const rows=(Array.isArray(src)?src:src&&Array.isArray(src.items)?src.items:[]).filter(r=>r&&typeof r==="object");if(!rows.length)return[];
   const hn=h=>norm(h).replace(/[​]/g,"").replace(/\s+/g," ").trim(),heads=[...new Set(rows.flatMap(r=>Object.keys(r)))],map={};
@@ -2676,45 +2680,148 @@ function metricsFrom(src){
     const raw=String(g("date")??""),tm=raw.match(/(\d{1,2}):(\d{2})(?!\d)/),hm=tm?tm[1].padStart(2,"0")+":"+tm[2]:"";
     o.title=String(g("title")??"").replace(/\s+/g," ").trim();o.date=mkDate(raw,mdy);
     let acc=String(g("account")??"").trim();if(acc&&!/\s/.test(acc)&&acc[0]!=="@")acc="@"+acc;o.account=acc;
-    o.format=mkFmt(g("format"));o.url=String(g("url")??"").trim();o.source=String(g("source")??"").trim()||"Insights";o.ext=String(g("ext")??"").trim();
-    if(!o.ext&&o.date&&hm)o.ext="t:"+o.date+"T"+hm; // sem ID de origem, a data e a hora da publicação identificam o post
-    if(!o.title||/^(este (post|conteudo) nao tem texto|this (post|content) has no (text|caption))$/.test(norm(o.title)))o.title=(o.format||"Post")+" de "+fmtDate(o.date).slice(0,5)+(hm?", "+hm:"");
+    const u=String(g("url")??"").trim();o.format=mkFmt(g("format"));o.url=/^https?:\/\//i.test(u)?u:"";o.source=String(g("source")??"").trim()||"Insights";o.ext=String(g("ext")??"").trim();
+    if(o.date&&hm)o.tk="t:"+o.date+"T"+hm; // data e hora da publicação: identificam o post quando não há ID de origem e casam com linhas antigas, gravadas sem ID
+    if(!o.ext&&o.tk)o.ext=o.tk;
+    if(!o.title||/^(este (post|conteudo) nao tem texto|this (post|content) has no (text|caption))$/.test(norm(o.title))){o.title=(o.format||"Post")+" de "+fmtDate(o.date).slice(0,5)+(hm?", "+hm:"");o.gen=true;}
     ["views","reach","likes","comments","shares","saves","clicks","follows","dur"].forEach(k=>{const n=mkNum(g(k));if(n!=null)o[k]=n;});
     const a=mkSecs(g("avg"));if(a!=null)o.avg=Math.round(a*10)/10;
     const w=g("watch");if(w!=null&&w!==""){if(typeof w==="number"||/^[\d.,]+$/.test(String(w).trim())){if(/min|^watch$/.test(hn(map.watch))){const n=mkNum(w);if(n!=null)o.watch=n;}}else{const t=mkSecs(w);if(t!=null)o.watch=Math.round(t/6)/10;}}
     return o;}).filter(o=>o.title||o.ext);
 }
-// grava na base: quem já existe (mesmo ID de origem, mesmo link ou mesma data e legenda) é atualizado; o resto entra como linha nova
+// quem pode gravar métricas: precisa enxergar a base Conteúdos, ou ser quem pode criá-la
+const mkCan=()=>!S.ro&&!!(contentDb()||!S.roles||S.admin);
+const mkTk=(dt,t)=>(dt||"")+"|"+norm(t||"").replace(/[^a-z0-9]+/g," ").trim().slice(0,40);
+const mkTitle=m=>String(m.title||"").replace(/\s+/g," ").trim().slice(0,300)||"Sem legenda";
+const mkKey=m=>String(m.ext||m.url||mkTk(m.date,mkTitle(m)));
+// acha a linha de um conteúdo: pelo ID de origem, pelo link, pela data e hora (linhas antigas, gravadas sem ID) ou pela data e legenda.
+// Dois conteúdos com IDs diferentes nunca caem na mesma linha: stories sem texto publicados no mesmo minuto têm a mesma legenda gerada.
+function mkIndex(d){
+  const pid=k=>{const p=d&&keyProp(d,k);return p&&p.id;},fo=d&&keyProp(d,"format"),isSt=r=>{const o=fo&&(fo.options||[]).find(x=>x.id===(r.props||{})[fo.id]);return!!o&&o.name==="Story";};
+  const byExt=new Map(),byUrl=new Map(),byKey=new Map(),byT=new Map(),used=new Map();
+  const put=r=>{const pr=r.props||{},e=pr[pid("ext")];if(e){byExt.set(String(e),r);if(/^t:/.test(e))byT.set(e+(isSt(r)?"|s":"|p"),r);}if(pr[pid("url")])byUrl.set(pr[pid("url")],r);byKey.set(mkTk(pr[pid("date")],r.title),r);};
+  (d?kids(d.id):[]).forEach(put);
+  return{put,find(m){const e=m.ext?String(m.ext):"",free=r=>r&&(!used.has(r.id)||!e||used.get(r.id)===e)?r:null;
+    let r=(e&&byExt.get(e))||(m.url&&byUrl.get(String(m.url)))||null;
+    if(!r)r=free(m.tk&&byT.get(m.tk+(m.format==="Story"?"|s":"|p")));
+    if(!r){const c=free(byKey.get(mkTk(m.date,mkTitle(m)))),ce=c?String((c.props||{})[pid("ext")]||""):"";if(c&&!(m.gen&&e&&ce&&!/^t:/.test(ce)&&ce!==e))r=c;}
+    if(r&&!used.has(r.id))used.set(r.id,e);return r||null;}};
+}
+// grava na base: quem já existe é atualizado; o resto entra como linha nova
 function importMetrics(list){
-  const d=ensureContentDb(),P=k=>keyProp(d,k),pid=k=>P(k)&&P(k).id,tk=(dt,t)=>(dt||"")+"|"+norm(t||"").replace(/[^a-z0-9]+/g," ").trim().slice(0,40);
-  const rows=kids(d.id),byExt=new Map(),byUrl=new Map(),byKey=new Map();
-  rows.forEach(r=>{const pr=r.props||{};if(pr[pid("ext")])byExt.set(pr[pid("ext")],r);if(pr[pid("url")])byUrl.set(pr[pid("url")],r);byKey.set(tk(pr[pid("date")],r.title),r);});
-  let add=0,upd=0,schema=false,ord=rows.at(-1)?.order||0;
-  const optId=(pr,name)=>{name=String(name).trim();if(!name)return null;let o=(pr.options=pr.options||[]).find(x=>norm(x.name)===norm(name));if(!o){o={id:rid(),name,color:COLORS[pr.options.length%COLORS.length]};pr.options.push(o);schema=true;}return o.id;};
+  const d=ensureContentDb(),P=k=>keyProp(d,k),ix=mkIndex(d);
+  let add=0,upd=0,ord=kids(d.id).at(-1)?.order||0;
+  const optId=(pr,name)=>{name=String(name).trim();if(!name)return null;let o=(pr.options=pr.options||[]).find(x=>norm(x.name)===norm(name));if(!o){o={id:rid(),name,color:COLORS[pr.options.length%COLORS.length]};pr.options.push(o);}return o.id;};
   (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;
-    const title=String(m.title||"").replace(/\s+/g," ").trim().slice(0,300)||"Sem legenda";
-    let r=(m.ext&&byExt.get(String(m.ext)))||(m.url&&byUrl.get(String(m.url)))||byKey.get(tk(m.date,title));const isNew=!r;
+    const title=mkTitle(m);
+    let r=ix.find(m);const isNew=!r;
     if(isNew){r={id:rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};}
     else if(m.title&&(!r.title||/legenda nao coletada|^(story|post|reel|foto|carrossel) de \d\d\/\d\d|^sem legenda$/.test(norm(r.title))))r.title=title; // não troca uma legenda já revisada por outra cortada
     r.props=r.props||{};
     MKT_COLS.forEach(([k,,type])=>{const v=m[k],pr=P(k);if(!pr||v==null||v==="")return;
       if(type==="number"){const n=Number(v);if(isFinite(n))r.props[pr.id]=n;}else if(type==="select"){const id=optId(pr,v);if(id)r.props[pr.id]=id;}else r.props[pr.id]=String(v);});
-    save(r);if(r.props[pid("ext")])byExt.set(r.props[pid("ext")],r);if(r.props[pid("url")])byUrl.set(r.props[pid("url")],r);byKey.set(tk(r.props[pid("date")],r.title),r);isNew?add++:upd++;});
+    save(r);ix.put(r);isNew?add++:upd++;});
   d.mktAt=Date.now();save(d);
   return{add,upd,db:d.id};
 }
+// conferência antes de gravar. Separa o que já está na base (atualiza) do que ainda não está (entra marcado ou não).
+// Stories só entram marcados quando têm clique no link ou citam a empresa; o que foi desmarcado antes, ou apagado da base, volta desmarcado.
+const mkSkip=d=>new Map((d&&Array.isArray(d.mktSkip)?d.mktSkip:[]).map(x=>{const i=String(x).indexOf(" ");return[String(x).slice(i+1),String(x).slice(0,i)];}));
+function mkSort(list){
+  const d=contentDb(),ix=mkIndex(d),sk=mkSkip(d),ep=d&&keyProp(d,"ext");
+  const gone=new Set(d&&ep?[...S.pages.values()].filter(p=>p.parent===d.id&&p.trashed&&p.props&&p.props[ep.id]).map(p=>String(p.props[ep.id])):[]);
+  const upd=[],cand=[],seen=new Set();
+  (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;const k=mkKey(m);if(seen.has(k))return;seen.add(k);
+    if(ix.find(m))return upd.push(m);
+    const old=sk.has(k)||gone.has(k)||(!!m.tk&&gone.has(m.tk));
+    cand.push({m,k,old,on:!old&&(m.format!=="Story"||m.clicks>0||/aipathology|ai pathology|\bnevo\b/.test(norm(m.title)))});});
+  return{upd,cand};
+}
+function mktStage(list,from){
+  if(!mkCan())return toast("Você não tem acesso à base Conteúdos do Marketing. Peça a quem administra o workspace.");
+  S.mktPend={list,on:new Map(),all:false,from};S.panelTab="mkt";if(S.panel)renderMain();else location.hash="#painel";
+}
+function mktCommit(){
+  const P=S.mktPend;if(!P)return;if(!mkCan())return toast("Você não tem acesso à base Conteúdos do Marketing.");
+  const{upd,cand}=mkSort(P.list),isOn=c=>P.on.has(c.k)?P.on.get(c.k):c.on,d=ensureContentDb(),sk=mkSkip(d),lim=iso(new Date(Date.now()-400*864e5)),today=iso(new Date());
+  cand.forEach(c=>{if(isOn(c))sk.delete(c.k);else sk.set(c.k,c.m.date||today);});
+  d.mktSkip=[...sk].filter(([,dt])=>dt>=lim).map(([k,dt])=>dt+" "+k);
+  const r=importMetrics([...upd,...cand.filter(isOn).map(c=>c.m)]);
+  S.mktPend=null;S.panelTab="mkt";if(S.panel)renderMain();else location.hash="#painel";
+  toast(`Métricas atualizadas: ${r.add} ${r.add===1?"conteúdo novo":"conteúdos novos"}, ${r.upd} ${r.upd===1?"atualizado":"atualizados"}.`);
+}
+function mktPendView(){
+  const P=S.mktPend;if(!P)return null;
+  const{upd,cand}=mkSort(P.list),isOn=c=>P.on.has(c.k)?P.on.get(c.k):c.on,can=mkCan(),shown=cand.filter(c=>P.all||c.on||isOn(c)),hid=cand.length-shown.length,nOn=cand.filter(c=>c.on).length;
+  const num=n=>n>=1e4?(Math.round(n/100)/10).toLocaleString("pt-BR")+" mil":Math.round(n).toLocaleString("pt-BR"),cnt=(n,a,b)=>n+" "+(n===1?a:b);
+  const go=el("button",{class:"btn pri",onclick:mktCommit}),lbl=()=>{const n=upd.length+cand.filter(isOn).length;go.textContent=n?"Importar "+cnt(n,"conteúdo","conteúdos"):"Nada para importar";go.disabled=!can||!n;};lbl();
+  const row=c=>{const m=c.m;return el("label",{class:"hrow mkpick"},el("input",{type:"checkbox",class:"cb",checked:isOn(c),onchange:e=>{P.on.set(c.k,e.target.checked);lbl();}}),
+    el("span",{title:m.title},m.title),el("small",null,[m.format,fmtDate(m.date).slice(0,5),m.account].filter(Boolean).join(" · ")),el("b",null,m.views!=null?num(m.views):""));};
+  const body=el("div",{class:"mkpend"},
+    el("p",{class:"dnote"},cnt(P.list.length,"conteúdo lido","conteúdos lidos")+(P.from==="coletor"?" no Meta Business Suite. ":" no arquivo. ")+(upd.length?cnt(upd.length,"já está na base e será atualizado.","já estão na base e serão atualizados."):"Nenhum deles está na base ainda.")+(nOn?" "+cnt(nOn,"é novo e entra marcado.","são novos e entram marcados."):"")+(cand.length-nOn?" "+cnt(cand.length-nOn,"fica","ficam")+" de fora: stories sem clique no link nem menção à empresa, e o que foi desmarcado ou apagado antes.":"")),
+    shown.length?el("div",{class:"mklist"},shown.map(row)):null,
+    hid?el("button",{class:"more",onclick:()=>{P.all=true;renderMain(true);}},hid===1?"Mostrar o conteúdo que ficou de fora":"Mostrar os "+hid+" que ficam de fora"):null,
+    el("div",{class:"mkact"},go,el("button",{class:"btn line",onclick:()=>{S.mktPend=null;renderMain(true);}},"Descartar"),cand.length?el("small",null,"O que fica desmarcado não entra nas próximas coletas. Para trazer de volta, marque aqui."):null));
+  return{body,hl:nOn?[{t:cnt(nOn,"conteúdo novo","conteúdos novos")+" para conferir"},upd.length?" e "+cnt(upd.length,"atualização","atualizações"):""]:[{t:upd.length?cnt(upd.length,"atualização pronta","atualizações prontas")+" para gravar":"Nenhum conteúdo novo marcado"}]};
+}
+// métricas coletadas no Meta Business Suite chegam no endereço (#mk=...). Saem do endereço na hora e ficam esperando a conferência na aba Marketing.
+function mkTake(){
+  const h=location.hash.match(/^#mk=([\w-]+)$/);if(!h)return;let rows=null;
+  try{const bin=atob(h[1].replace(/-/g,"+").replace(/_/g,"/")),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+    if(j&&Array.isArray(j.h)&&Array.isArray(j.r)){const H=j.h.slice(0,40).map(x=>String(x).slice(0,80));rows=j.r.slice(0,3000).filter(Array.isArray).map(a=>Object.fromEntries(H.map((k,i)=>[k,a[i]==null?"":String(a[i]).slice(0,500)])));}}catch(_){}
+  history.replaceState(null,"",location.pathname+location.search+"#painel");
+  const list=rows?metricsFrom(rows):[];
+  if(!list.length)return toast("O endereço não trouxe métricas que o Workspace reconheça. Colete de novo no Meta Business Suite.");
+  if(!mkCan())return toast("Você não tem acesso à base Conteúdos do Marketing. Peça a quem administra o workspace.");
+  S.mktPend={list,on:new Map(),all:false,from:"coletor"};S.panelTab="mkt";
+}
+// Coletor: roda dentro do Meta Business Suite (como favorito do navegador), na tela Insights > Conteúdo. Lê a tabela até o fim e abre o Workspace com os números no endereço.
+// Precisa ser autossuficiente: nada do Workspace existe naquela página.
+async function mkCollector(W,same){
+  var D=document,box=D.getElementById("aip-mk")||D.body.appendChild(D.createElement("div"));
+  box.id="aip-mk";box.setAttribute("role","status");
+  box.style.cssText="position:fixed;z-index:2147483647;left:50%;top:16px;transform:translateX(-50%);background:#14161C;color:#FAFBFC;font:14px/1.4 Helvetica,Arial,sans-serif;padding:12px 16px;border-radius:10px;max-width:440px;box-shadow:0 8px 32px rgba(20,22,28,.3)";
+  var say=function(t,bye){box.textContent="AIP Workspace: "+t;if(bye)setTimeout(function(){box.remove();},bye);};
+  var flat=function(x){return String(x||"").replace(/[\u200b-\u200f\u2060\ufeff]/g,"").replace(/\s+/g," ").trim();};
+  var rowsNow=function(){return Array.from(D.querySelectorAll('[role="row"]')).filter(function(r){return r.querySelector('[role="gridcell"]');});};
+  var heads=Array.from(D.querySelectorAll('[role="columnheader"]')).map(function(x){return flat(x.innerText);});
+  if(heads.length<3||!rowsNow().length){say("abra Insights, depois Conteúdo, no Meta Business Suite e clique de novo.",8000);return"sem-tabela";}
+  var idOf=function(r){try{var k=Object.keys(r).filter(function(x){return x.indexOf("__reactFiber")===0;})[0],f=k&&r[k],n=0;while(f&&n++<10){var p=f.memoizedProps;if(p&&p.item&&p.item.id)return String(p.item.id);f=f.return;}}catch(e){}return"";};
+  var firstOf=function(c){var w=D.createTreeWalker(c,NodeFilter.SHOW_TEXT),n,out=[];while((n=w.nextNode())){var t=flat(n.nodeValue),b=n.parentElement&&n.parentElement.closest('[role="button"],button');if(t&&!(b&&c.contains(b)))out.push(t);}return out;};
+  var got=new Map(),read=function(){rowsNow().forEach(function(r){var c=Array.from(r.querySelectorAll('[role="gridcell"]')),f=firstOf(c[0]),acc=f.length>2?f.pop():"",typ=f.length>1?f.pop():"",a=[idOf(r),typ,acc,f.join(" ").slice(0,220)];
+    for(var i=1;i<heads.length;i++){var v=flat(c[i]&&c[i].innerText);a.push(/^[-\u2010-\u2015\u2212]+$/.test(v)?"":v);}
+    var k=a[0]||a.slice(1,5).join("|");if(!got.has(k))got.set(k,a);});};
+  var sc=rowsNow()[0];while(sc&&!(sc.scrollHeight>sc.clientHeight+40&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;
+  var still=0,last=-1,turns=0;
+  while(still<8&&turns++<600){read();say("lendo os conteúdos: "+got.size);
+    var rs=rowsNow(),end=rs[rs.length-1];if(sc)sc.scrollTop=sc.scrollHeight;if(end&&end.scrollIntoView)end.scrollIntoView({block:"end"});
+    await new Promise(function(ok){setTimeout(ok,450);});
+    if(got.size===last)still++;else{still=0;last=got.size;}}
+  if(rowsNow().length>=got.size){got.clear();read();}
+  var rows=Array.from(got.values());if(!rows.length){say("não encontrei conteúdos nesta tela.",8000);return"vazio";}
+  var json=JSON.stringify({v:1,h:["Identificação do post","Tipo de post","Conta",heads[0]||"Título"].concat(heads.slice(1)),r:rows});
+  var url=W+"#mk="+btoa(Array.from(new TextEncoder().encode(json),function(x){return String.fromCharCode(x);}).join("")).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  say(rows.length+" conteúdos lidos. Abrindo o Workspace.");
+  setTimeout(function(){var w=same?null:window.open(url,"_blank");if(w)say(rows.length+" conteúdos lidos. O Workspace abriu em outra aba.",6000);else location.href=url;},300);
+  return"ok:"+rows.length;
+}
+const mkBookmarklet=()=>"javascript:"+encodeURIComponent("void(("+mkCollector+")("+JSON.stringify(location.origin+location.pathname)+"))");
 function mktPop(anchor){
   const ta=el("textarea",{class:"inp",rows:5,placeholder:"Ou cole aqui os dados (CSV ou JSON)","aria-label":"Dados de métricas"}),fi=el("input",{type:"file",accept:".csv,.tsv,.json,text/csv,application/json",hidden:true});
   const run=txt=>{txt=String(txt||"").replace(/^﻿/,"").replace(/^sep=.\r?\n/i,"").trim();if(!txt)return toast("Escolha um arquivo ou cole os dados.");let src;
     try{src=JSON.parse(txt);}catch(_){const t=csvTables(txt,"metricas");src=t.length?t[0].rows:null;}
     const list=src?metricsFrom(src):[];if(!list.length)return toast("Não reconheci colunas de métricas neste arquivo. Ele precisa ter, no mínimo, a legenda do post.");
-    closePop();const r=importMetrics(list);S.panelTab="mkt";if(S.panel)renderMain();else location.hash="#painel";
-    toast(`Métricas atualizadas: ${r.add} ${r.add===1?"conteúdo novo":"conteúdos novos"}, ${r.upd} ${r.upd===1?"atualizado":"atualizados"}.`);};
+    closePop();mktStage(list,"arquivo");};
   fi.addEventListener("change",async e=>{const f=e.target.files[0];if(f)run(await f.text());});
+  if(!mkCan())return toast("Você não tem acesso à base Conteúdos do Marketing. Peça a quem administra o workspace.");
+  const hint=t=>el("span",{style:{color:"var(--muted)","font-size":"13px"}},t);
   pop(anchor||$(".side-foot"),[el("div",{class:"field",style:{"max-width":"360px"}},el("b",null,"Atualizar métricas de redes sociais"),
-      el("span",{style:{color:"var(--muted)","font-size":"13px"}},"No Meta Business Suite, abra Insights, depois Conteúdo, escolha o período e clique em Exportar dados. Traga o arquivo para cá. Posts que já estão na base são atualizados, não duplicados.")),
+      hint("Sem arquivo: arraste o botão abaixo para a barra de favoritos, uma vez só. Depois, no Meta Business Suite, abra Insights, depois Conteúdo, escolha o período e clique no favorito. Os números chegam aqui para você conferir.")),
+    el("div",{class:"field"},el("a",{class:"btn line",href:mkBookmarklet(),title:"Arraste para a barra de favoritos",style:{cursor:"grab"},onclick:e=>{e.preventDefault();toast("Arraste este botão para a barra de favoritos e clique nele dentro do Meta Business Suite.");}},"Coletar para o Workspace")),
+    el("hr"),
+    el("div",{class:"field",style:{"max-width":"360px"}},hint("Com arquivo: na mesma tela do Business Suite, clique em Exportar dados e traga o arquivo para cá. Posts que já estão na base são atualizados, não duplicados.")),
     el("div",{class:"field"},el("button",{class:"btn line",onclick:()=>fi.click()},"Escolher arquivo"),fi,ta),
-    el("div",{class:"field"},el("button",{class:"btn pri",onclick:()=>run(ta.value)},"Importar"))],{focus:"x-none"});
+    el("div",{class:"field"},el("button",{class:"btn pri",onclick:()=>run(ta.value)},"Conferir e importar"))],{focus:"x-none"});
 }
 function panelView(){
   const dbs=[...S.pages.values()].filter(d=>d.kind==="db"&&alive(d)),today=iso(new Date()),soon=iso(new Date(Date.now()+14*864e5));
@@ -2818,7 +2925,7 @@ function panelView(){
   /* ---- abas ---- */
   const cdb=dbs.find(d=>d.tpl==="conteudos"),CK=k=>cdb&&keyProp(cdb,k),cv=(r,k)=>{const q=CK(k);return q?r.props?.[q.id]:undefined;},cn=(r,k)=>{const v=cv(r,k);return typeof v==="number"&&isFinite(v)?v:null;},
     cname=(r,k)=>{const q=CK(k),o=q&&(q.options||[]).find(x=>x.id===r.props?.[q.id]);return o?o.name:"";};
-  const tabs=[["resumo","Resumo"],["exec","Execução"],["metas","Metas"],pipe&&["com","Comercial"],fd&&fst&&["cap","Captação"],cdb&&["mkt","Marketing"]].filter(Boolean);
+  const tabs=[["resumo","Resumo"],["exec","Execução"],["metas","Metas"],pipe&&["com","Comercial"],fd&&fst&&["cap","Captação"],(cdb||S.mktPend)&&["mkt","Marketing"]].filter(Boolean);
   const tab=tabs.some(t=>t[0]===S.panelTab)?S.panelTab:"resumo",grid=el("div",{class:"dgrid"});
   const metaRow=m=>{const pg=progress(m),o=opt(stOf(m.d),m.r),due=dueOf(m.d,m.r);return el("div",{class:"prog"},el("a",{href:"#p-"+m.r.id,title:m.r.title||""},m.r.title||"Sem título"),o?tag(o):el("span"),
     pg?el("div",{class:"track",title:Math.round(pg.pct*100)+"%"},el("i",{class:pg.pct>=1?"full":"",style:{width:Math.round(pg.pct*100)+"%"}})):el("small",null,"sem indicador"),el("small",null,pg?pg.label:due?fmtDate(due):""));};
@@ -2859,8 +2966,11 @@ function panelView(){
       vp&&pd?leadCard("Por produto",money(pd).sort((x,y)=>y.v-x.v),openVal,"do valor em aberto",{fmt:short,span:6}):null,
       vp&&ic?leadCard("Por ICP",money(ic).sort((x,y)=>y.v-x.v),openVal,"do valor em aberto",{fmt:short,span:6}):null,
       vp?card("Maiores negócios em aberto",el("div",null,top.map(r=>el("div",{class:"hrow"},el("a",{href:"#p-"+r.id},r.title||"Sem título"),el("small",null,(opt(stgp,r)||{}).name||""),el("small",null,brl(val(r)))))),{span:6}):null);
+  }else if(tab==="mkt"&&!cdb){
+    const pv=mktPendView();if(pv)grid.append(card("Conferir antes de gravar",pv.body,{span:12,hl:pv.hl}));
   }else if(tab==="mkt"){
     /* ---- Marketing: lê a base Conteúdos (uma linha por post) ---- */
+    const pv=mktPendView();if(pv)grid.append(card("Conferir antes de gravar",pv.body,{span:12,hl:pv.hl}));
     const rng=S.mktRange==null?90:S.mktRange,accP=CK("account"),acc=accP&&(accP.options||[]).some(o=>o.id===S.mktAcc)?S.mktAcc:"",since=rng?iso(new Date(Date.now()-rng*864e5)):"";
     const rows=kids(cdb.id).filter(r=>{const dt=cv(r,"date");return dt&&(!since||dt>=since)&&(!acc||r.props?.[accP.id]===acc);});
     const fmtOf=r=>cname(r,"format"),posts=rows.filter(r=>fmtOf(r)!=="Story"),stories=rows.filter(r=>fmtOf(r)==="Story"),reels=posts.filter(r=>fmtOf(r)==="Reel");
@@ -2879,7 +2989,7 @@ function panelView(){
     const bar=el("div",{class:"mkbar"},sel("mk-rng","Período",[[28,"Últimos 28 dias"],[90,"Últimos 90 dias"],[365,"Últimos 12 meses"],[0,"Tudo"]],rng,v=>{S.mktRange=+v;}),
       accP&&(accP.options||[]).length>1?sel("mk-acc","Conta",[["","Todas as contas"],...accP.options.map(o=>[o.id,o.name])],acc,v=>{S.mktAcc=v;}):null,
       el("small",null,cdb.mktAt?"Atualizado em "+new Date(cdb.mktAt).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""),
-      !S.ro?el("button",{class:"btn line",onclick:e=>mktPop(e.currentTarget)},"Atualizar métricas"):null,el("a",{class:"h2link",href:"#p-"+cdb.id},"Abrir base"));
+      mkCan()?el("button",{class:"btn line",onclick:e=>mktPop(e.currentTarget)},"Atualizar métricas"):null,el("a",{class:"h2link",href:"#p-"+cdb.id},"Abrir base"));
     if(!rows.length)grid.append(bar,card("Marketing",empty("Nenhum conteúdo com data neste período. Troque o período ou use Atualizar métricas para trazer os números do Meta Business Suite."),{span:12}));
     else{
       const L=[],Ac=[];
@@ -2935,7 +3045,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796052301";let newer=false;
+const BUILD="1796053569";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
@@ -2966,7 +3076,7 @@ function accountMenu(anchor){
     S.roles&&S.admin&&mi("Pessoas e acessos","lock",()=>peoplePop(anchor)),
     mi("Exportar backup (JSON)","page",exportData),
     mi("Importar arquivo (JSON, CSV ou Markdown)","plus",()=>$("#imp-file").click()),
-    !S.ro&&mi("Atualizar métricas de redes sociais","plus",()=>mktPop()),
+    mkCan()&&mi("Atualizar métricas de redes sociais","plus",()=>mktPop()),
     el("hr"),mi("Sair","x",()=>{G.token=null;G.exp=0;G.cal={};try{sessionStorage.removeItem("aip-g");}catch(_){}auth.signOut();})]);
 }
 async function peoplePop(anchor){
