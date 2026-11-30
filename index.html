@@ -681,7 +681,7 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .mksc .d.s,.mksc .d:hover{stroke:var(--text);stroke-width:2}
 .mkleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--text-2)}.mkleg span{display:inline-flex;align-items:center;gap:8px}
 .mkleg i{width:10px;height:10px;border-radius:50%;background:#8A909A;flex:none}.mkleg i.a{background:#0B7A4D}.mkleg i.o{background:#fff;box-shadow:inset 0 0 0 2px #8A909A}.mkleg i.s{background:#fff;box-shadow:inset 0 0 0 2px var(--text)}
-.mkleg i.sq{border-radius:4px;width:12px;height:12px;background:var(--active)}.mkleg i.sq.p{background:var(--text)}.mkleg i.sq.s{background:var(--line-2);box-shadow:none}
+.mkleg i.sq{border-radius:4px;width:12px;height:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}.mkleg i.sq.p{background:var(--emerald);box-shadow:inset 0 0 0 1px #0B7A4D}.mkleg i.sq.s{background:#8A909A;box-shadow:none}
 .mkcmp{display:grid;margin-top:8px;font-size:13px}.mkcmp>div{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:12px;padding:4px 8px;border-top:1px solid var(--line)}
 .mkcmp .h{border-top:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.mkcmp b,.mkcmp span+span{text-align:right;font-variant-numeric:tabular-nums}.mkcmp b{font-weight:600}.mkcmp b.up{color:#0B7A4D}
 .mkmd{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
@@ -706,8 +706,8 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .mkic small{font-size:12px;color:var(--muted)}.mkic p{margin:0;font-size:13px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .mkic .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:8px}.mkic .f .inp{width:auto;min-width:0;min-height:28px;padding:2px 28px 2px 8px;font-size:12px}.mkic .f .btn{min-height:28px;font-size:12px;padding:2px 12px}
 .mkcalw{display:grid;gap:12px}.mkcal{display:flex;gap:4px;align-items:flex-start}.mkcw,.mkcd{display:grid;gap:4px;grid-auto-rows:20px}.mkcw{grid-template-columns:20px;width:20px;flex:none}
-.mkcd{font-size:11px;line-height:20px;color:var(--muted);padding-right:4px}.mkcw i{display:block;border-radius:4px;background:var(--active)}.mkcw i.s{background:var(--line-2)}.mkcw i.p{background:var(--text)}
-.mkcw i.f{background:none;box-shadow:inset 0 0 0 1px var(--line)}.mkcw i.t{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--text)}.mkcw small{width:20px;overflow:visible;font-size:11px;line-height:20px;color:var(--muted);white-space:nowrap}
+.mkcd{font-size:11px;line-height:20px;color:var(--muted);padding-right:4px}.mkcw i{display:block;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}.mkcw i.s{background:#8A909A;box-shadow:none}.mkcw i.p{background:var(--emerald);box-shadow:inset 0 0 0 1px #0B7A4D}
+.mkcw i.f{background:none;box-shadow:none;border:1px dashed var(--line)}.mkcw i.t{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--text)}.mkcw small{width:20px;overflow:visible;font-size:11px;line-height:20px;color:var(--muted);white-space:nowrap}
 .mkwatch{position:fixed;inset:0;z-index:95;background:rgba(20,22,28,.6);display:grid;place-items:center;padding:16px}
 .mkwb{background:var(--bg);border-radius:16px;padding:16px;display:grid;gap:12px;width:min(420px,100%);max-height:100%}
 .mkwb header{display:flex;align-items:center;gap:12px}.mkwb header b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3305,7 +3305,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796072300";let newer=false;
+const BUILD="1796074540";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
