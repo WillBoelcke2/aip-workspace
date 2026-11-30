@@ -2694,7 +2694,8 @@ function importMetrics(list){
   (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;
     const title=String(m.title||"").replace(/\s+/g," ").trim().slice(0,300)||"Sem legenda";
     let r=(m.ext&&byExt.get(String(m.ext)))||(m.url&&byUrl.get(String(m.url)))||byKey.get(tk(m.date,title));const isNew=!r;
-    if(isNew){r={id:rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};}else if(m.title)r.title=title;
+    if(isNew){r={id:rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};}
+    else if(m.title&&(!r.title||/legenda nao coletada|^(story|post|reel|foto|carrossel) de \d\d\/\d\d|^sem legenda$/.test(norm(r.title))))r.title=title; // não troca uma legenda já revisada por outra cortada
     r.props=r.props||{};
     MKT_COLS.forEach(([k,,type])=>{const v=m[k],pr=P(k);if(!pr||v==null||v==="")return;
       if(type==="number"){const n=Number(v);if(isFinite(n))r.props[pr.id]=n;}else if(type==="select"){const id=optId(pr,v);if(id)r.props[pr.id]=id;}else r.props[pr.id]=String(v);});
@@ -2934,7 +2935,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796052285";let newer=false;
+const BUILD="1796052301";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
