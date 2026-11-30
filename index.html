@@ -2869,6 +2869,7 @@ function panelView(){
     const sh=posts.filter(r=>cn(r,"shares")>0).sort((a,b)=>cn(b,"shares")-cn(a,"shares")),top=[...posts].sort((a,b)=>(cn(b,"views")||0)-(cn(a,"views")||0));
     const byDate=[...posts].sort((a,b)=>String(cv(a,"date")).localeCompare(String(cv(b,"date"))));let gap=0,gA="",gB="";
     byDate.forEach((r,i)=>{if(!i)return;const a=cv(byDate[i-1],"date"),b=cv(r,"date"),g=Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);if(g>gap){gap=g;gA=a;gB=b;}});
+    const lastD=byDate.length?cv(byDate.at(-1),"date"):"",ago=lastD?Math.max(0,Math.round((new Date(today+"T12:00")-new Date(lastD+"T12:00"))/864e5)):null;
     const fm=[...new Set(posts.map(fmtOf).filter(Boolean))].map(f=>{const a=posts.filter(r=>fmtOf(r)===f);return{label:f,v:med(a.map(r=>cn(r,"views")))||0,n:a.length};}).sort((a,b)=>b.v-a.v);
     const sel=(id,label,opts,val,on)=>el("select",{class:"inp",id,"aria-label":label,onchange:e=>{on(e.target.value);renderMain(true);}},opts.map(([v,n])=>el("option",{value:String(v),selected:String(v)===String(val)},n)));
     const bar=el("div",{class:"mkbar"},sel("mk-rng","Período",[[28,"Últimos 28 dias"],[90,"Últimos 90 dias"],[365,"Últimos 12 meses"],[0,"Tudo"]],rng,v=>{S.mktRange=+v;}),
@@ -2881,12 +2882,13 @@ function panelView(){
       if(ret.length>=2)L.push(`“${tt(ret[0],60)}” segurou ${nf(cn(ret[0],"avg"))} s de tempo médio; a mediana dos reels é ${nf(retMed)} s.`);
       if(shareR!=null)L.push(`Envios por alcance: ${p1(shareR)}.`+(likeR!=null?` Curtidas por alcance: ${p1(likeR)}.`:"")+(shareR<.01?" O envio é o sinal mais fraco.":""));
       L.push(clk.length?`${plural(clkSum,"clique","cliques")} no link em ${plural(clk.length,"conteúdo","conteúdos")}`+(clk.every(r=>fmtOf(r)==="Story")?", todos em stories.":"."):"Nenhum conteúdo do período registrou clique no link.");
+      if(ago!=null&&ago>=7)L.push(`Último post há ${ago} dias, em ${fmtDate(lastD)}.`);
       if(gap>=10)L.push(`Maior intervalo sem post: ${gap} dias, de ${fmtDate(gA)} a ${fmtDate(gB)}.`);
       if(fm.length>1)L.push(`${fm[0].label} tem a maior mediana de visualizações: ${kn(fm[0].v)} por post.`);
       if(shareR!=null&&shareR<.01)Ac.push(["Terminar cada reel com um motivo para enviar a alguém","Envios por alcance em "+p1(shareR)+"."]);
       if(posts.length&&clk.length<posts.length*.5)Ac.push(["Publicar um story com link no mesmo dia de cada post",clk.length?"Só "+plural(clk.length,"conteúdo teve","conteúdos tiveram")+" clique medido, para "+plural(posts.length,"post","posts")+".":"Hoje nenhum conteúdo leva clique medido ao link."]);
       if(ret.length>=3&&cn(ret[0],"avg")>=retMed*1.3)Ac.push([`Repetir a abertura de “${tt(ret[0],48)}”`,"Foi o reel que mais segurou: "+nf(cn(ret[0],"avg"))+" s, contra "+nf(retMed)+" s na mediana."]);
-      if(gap>=14)Ac.push(["Manter ao menos um post por semana","Houve um intervalo de "+gap+" dias sem publicar."]);
+      if(gap>=14||ago>=10)Ac.push(["Manter ao menos um post por semana",ago>=10?"O último post foi há "+ago+" dias.":"Houve um intervalo de "+gap+" dias sem publicar."]);
       const read=el("section",{class:"rb"},el("div",{class:"rbh"},el("i",{class:"dot"}),"Leitura automática · "+plural(posts.length,"post","posts")+" e "+plural(stories.length,"story","stories")+" no período"),
         el("h3",null,"O que os números mostram"),el("ul",null,L.map(x=>el("li",null,x))),
         Ac.length?[el("h3",null,"O que fazer"),el("div",{class:"sug"},Ac.slice(0,3).map(([a,why])=>el("div",null,el("b",null,a),el("span",null,why))))]:null,
@@ -2894,7 +2896,7 @@ function panelView(){
       const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),nW=rng&&rng<=28?5:12,wkPts=[];
       for(let i=nW-1;i>=0;i--){const a=new Date(mon);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+6);const A=iso(a),B=iso(b);
         wkPts.push({label:A.slice(8)+"/"+A.slice(5,7),tip:"Semana de "+fmtDate(A),cls:i===0?"ink":"",v:posts.filter(r=>{const d=cv(r,"date");return d>=A&&d<=B;}).reduce((t,r)=>t+(cn(r,"views")||0),0)});}
-      const wC=wkPts[nW-1].v,wP=wkPts[nW-2].v,wkHl=wkPts.some(x=>x.v)?[wC?kn(wC)+" visualizações nesta semana":"Nenhum post nesta semana",", contra "+kn(wP)+" na anterior"]:null;
+      const wC=wkPts[nW-1].v,wP=wkPts[nW-2].v,wkHl=!wkPts.some(x=>x.v)?null:wC?[kn(wC)+" visualizações nesta semana",", contra "+kn(wP)+" na anterior"]:wP?["Nenhum post nesta semana",", contra "+kn(wP)+" visualizações na anterior"]:[ago>=14?{t:"Sem posts há "+ago+" dias",k:"bad"}:"Sem posts há "+ago+" dias","; o último foi em "+fmtDate(lastD)];
       grid.append(bar,kpis(kpi(posts.length,rng?"posts em "+rng+" dias":"posts",{hint:stories.length?plural(stories.length,"story","stories")+" no período":null}),
           kpi(kn(sum(posts,"views")),"visualizações nos posts"),
           wr.length?kpi(kn(med(wr.map(r=>cn(r,"reach")))),"alcance mediano por post",{hint:"em "+plural(wr.length,"post","posts")+" com alcance medido"}):null,
@@ -2929,7 +2931,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796051802";let newer=false;
+const BUILD="1796052211";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
