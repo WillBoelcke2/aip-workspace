@@ -713,6 +713,9 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .mkwb header{display:flex;align-items:center;gap:12px}.mkwb header b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mkwb iframe{width:100%;height:min(70vh,720px);border:0;border-radius:12px;background:var(--paper)}.mkwb small{font-size:12px;color:var(--muted)}
 @media (max-width:820px){.mkmd{grid-template-columns:minmax(0,1fr)}.mkal{grid-template-columns:repeat(2,minmax(0,1fr))}.mkvb{padding-left:4px}.mkins>div{grid-template-columns:64px minmax(0,1fr)}}
+.mkbub{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}@media (max-width:820px){.mkbub{grid-template-columns:minmax(0,1fr)}}
+.mksc .bb{cursor:pointer}.mksc .bb circle{stroke:#fff;stroke-width:2}.mksc .bb:hover circle{stroke:var(--text)}.mksc .bb text{fill:#fff;pointer-events:none}.mksc .bb text.n{font:600 14px var(--body)}.mksc .bb text.v{font:11px var(--body)}
+.mkbl{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}.mkbl .hrow{min-height:36px;padding:4px 8px}.mkbl .hrow a{font-size:14px}.mkrow .rk{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--body);color:#fff}
 .mkrow{justify-content:space-between}.mkrow a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkrow small{color:var(--muted);white-space:nowrap}.mkrow b{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
 #dtip{position:fixed;z-index:90;background:var(--text);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1000px){.dgrid>.s3{grid-column:span 6}.dgrid>.s5,.dgrid>.s6,.dgrid>.s7{grid-column:span 12}}
@@ -3141,6 +3144,7 @@ function panelView(){
     const rdb=dbs.find(d=>d.tpl==="referencias"),idb=dbs.find(d=>d.tpl==="ideias"),vdb=dbs.find(d=>d.tpl==="videos");
     const SD=d=>{const Q=k=>keyProp(d,k),g=(r,k)=>Q(k)?r.props?.[Q(k).id]:undefined;return{Q,g,on:(r,k)=>{const o=Q(k)&&(Q(k).options||[]).find(x=>x.id===g(r,k));return o?o.name:"";},rows:kids(d.id).filter(r=>(r.title||"").trim())};};
     const f1=x=>Number(x).toLocaleString("pt-BR",{maximumFractionDigits:x<1?2:1});
+    const NS="http://www.w3.org/2000/svg",sv=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const q in a)if(a[q]!=null&&a[q]!==false)n.setAttribute(q,a[q]);k.flat(3).forEach(c=>{if(c!=null&&c!==false)n.append(c);});return n;},nar=innerWidth<=820;
     const R=rdb&&SD(rdb),rf=R?R.rows.map(r=>{const f=+R.g(r,"followers")||0,v=+R.g(r,"hookViews")||0;return{r,name:r.title,f,v,p:R.on(r,"pattern"),who:String(R.g(r,"who")||""),ls:String(R.g(r,"lesson")||""),url:String(R.g(r,"url")||""),m:f&&v?v/f:0};}):[];
     const I=idb&&SD(idb),ideas=I?I.rows.map(r=>({r,st:I.on(r,"status"),fm:I.on(r,"format"),pat:I.on(r,"pattern"),ref:String(I.g(r,"ref")||""),why:String(I.g(r,"why")||""),o:+I.g(r,"prio")||999})).sort((a,b)=>a.o-b.o):[],todo=ideas.filter(x=>!/publicad/.test(norm(x.st)));
     const V=vdb&&SD(vdb),vs=V?V.rows.map(r=>({r,acc:V.on(r,"account"),pat:V.on(r,"pattern"),v:+V.g(r,"views")||0,l:V.g(r,"likes"),d:+V.g(r,"dur")||0,c:+V.g(r,"comments")||0,cta:String(V.g(r,"cta")||""),take:String(V.g(r,"take")||""),url:String(V.g(r,"url")||""),date:String(V.g(r,"date")||""),rank:+V.g(r,"rank")||99})).filter(x=>x.v>0):[];
@@ -3167,8 +3171,7 @@ function panelView(){
       const refOf=a=>rf.find(x=>norm(x.name)===norm(a)),accList=[...accs].sort((a,b)=>((refOf(b)||{}).m||0)-((refOf(a)||{}).m||0)),selA=accs.includes(S.mktAccSel)?S.mktAccSel:accList[0];
       const pick=x=>{S.mktAccSel=x.acc;S.mktVidSel=x.r.id;renderMain(true);setTimeout(()=>{const n=$("#mk-det details[open]")||$("#mk-det");if(n)n.scrollIntoView({behavior:"smooth",block:"center"});},40);};
       /* dispersão: duração no eixo x, visualizações em escala de 10× no eixo y */
-      const NS="http://www.w3.org/2000/svg",sv=(t,a,...k)=>{const n=document.createElementNS(NS,t);for(const q in a)if(a[q]!=null&&a[q]!==false)n.setAttribute(q,a[q]);k.flat(3).forEach(c=>{if(c!=null&&c!==false)n.append(c);});return n;};
-      const nar=innerWidth<=820,W=nar?360:680,H=nar?300:380,mL=nar?44:56,mR=16,mT=24,mB=36,xMax=Math.max(60,Math.ceil(Math.max(...ds)/30)*30),lo=Math.log10(Math.min(...vs.map(x=>x.v)))-.08,hi=Math.log10(Math.max(...vs.map(x=>x.v)))+.08;
+      const W=nar?360:680,H=nar?300:380,mL=nar?44:56,mR=16,mT=24,mB=36,xMax=Math.max(60,Math.ceil(Math.max(...ds)/30)*30),lo=Math.log10(Math.min(...vs.map(x=>x.v)))-.08,hi=Math.log10(Math.max(...vs.map(x=>x.v)))+.08;
       const X=d=>mL+d/xMax*(W-mL-mR),Y=v=>mT+(hi-Math.log10(v))/(hi-lo)*(H-mT-mB),yT=[],xT=[];for(let e=Math.ceil(lo);e<=Math.floor(hi);e++)yT.push(10**e);for(let t=0;t<=xMax;t+=nar?60:30)xT.push(t);
       const lab=new Set(tops.slice(0,3).map(x=>x.r.id)),order=x=>(x.acc===selA?2:0)+(x.ask?1:0);
       const plot=sv("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`Dispersão de ${vs.length} vídeos por duração e visualizações. Metade tem entre ${Math.round(q1)} e ${Math.round(q3)} segundos. A lista de contas abaixo traz os mesmos vídeos.`},
@@ -3250,6 +3253,20 @@ function panelView(){
         if(any)wkWith++;calCols.push(el("div",{class:"mkcw"},cells,el("small",null,w%3===0?first.slice(8)+"/"+first.slice(5,7):"")));}
       const cal=tipOn(el("div",{class:"mkcalw"},el("div",{class:"mkcal",role:"img","aria-label":wkWith+" de "+nW+" semanas com post"},el("div",{class:"mkcd"},["Seg","","Qua","","Sex","","Dom"].map(t=>el("span",null,t))),calCols),
         el("div",{class:"mkleg"},el("span",null,el("i",{class:"sq p"}),"Post"),el("span",null,el("i",{class:"sq s"}),"Só story"),el("span",null,el("i",{class:"sq"}),"Sem publicação"))));
+      /* mais vistos: uma bolha por conteúdo, na data em que saiu; a área é o número de visualizações e a cor, o formato */
+      const FCOL={reel:"#0B7A4D",carrossel:"#2D5BC9",foto:"#B14A16"},fCol=f=>FCOL[norm(f)]||"#6B727D",T10=top.filter(r=>cn(r,"views")>0).slice(0,10),vMax=T10.length?cn(T10[0],"views"):1,vAll=sum(posts,"views"),t3=T10.slice(0,3).reduce((t,r)=>t+cn(r,"views"),0);
+      const bW=nar?340:640,rMx=nar?40:56,dA=new Date((since||cv(byDate[0],"date")||today)+"T12:00"),dB=new Date(today+"T12:00"),bX=d=>rMx+8+(new Date(d+"T12:00")-dA)/Math.max(864e5,dB-dA)*(bW-2*rMx-16),bbs=[];
+      T10.forEach((r,i)=>{const b={r,i,v:cn(r,"views"),x:bX(cv(r,"date")),y:0,rad:Math.max(nar?11:13,rMx*Math.sqrt(cn(r,"views")/vMax))};let k=0;
+        while(bbs.some(q=>Math.hypot(q.x-b.x,q.y-b.y)<q.rad+b.rad+3)&&k<400){k++;b.y=(k%2?-1:1)*Math.ceil(k/2)*4;}bbs.push(b);});
+      const yLo=Math.min(0,...bbs.map(b=>b.y-b.rad))-8,bH=Math.max(0,...bbs.map(b=>b.y+b.rad))+8-yLo+28,fIn=[...new Set(T10.map(fmtOf))];
+      const bub=T10.length?sv("svg",{viewBox:`0 0 ${bW} ${bH}`,role:"img","aria-label":"Os "+T10.length+" conteúdos mais vistos do período, por data de publicação. A lista ao lado traz os mesmos conteúdos."},
+        sv("line",{x1:8,x2:bW-8,y1:bH-24,y2:bH-24,stroke:"#C8CCD2"}),[0,1,2,3,4].map(q=>{const t=iso(new Date(+dA+(dB-dA)*q/4));return sv("text",{x:rMx+8+(bW-2*rMx-16)*q/4,y:bH-8,"text-anchor":"middle"},t.slice(8)+"/"+t.slice(5,7));}),
+        [...bbs].reverse().map(b=>{const g=sv("g",{class:"bb","data-tip":`${b.i+1}º · ${tt(b.r,48)} · ${fmtOf(b.r)} · ${fmtDate(cv(b.r,"date"))} · ${kn(b.v)} visualizações`},
+          sv("circle",{cx:b.x,cy:b.y-yLo,r:b.rad,fill:fCol(fmtOf(b.r))}),sv("text",{x:b.x,y:b.y-yLo+(b.rad>=26?-1:5),"text-anchor":"middle",class:"n"},String(b.i+1)),b.rad>=26?sv("text",{x:b.x,y:b.y-yLo+14,"text-anchor":"middle",class:"v"},kn(b.v)):null);
+          g.addEventListener("click",()=>openPeek(b.r.id));return g;})):null;
+      const bubCard=card("Mais vistos no período",T10.length?el("div",{class:"mkbub"},el("div",{class:"mksc"},el("div",{class:"mkleg"},fIn.map(f=>el("span",null,el("i",{style:{background:fCol(f)}}),(f||"Sem formato")+" ("+T10.filter(r=>fmtOf(r)===f).length+")"))),tipOn(bub)),
+          el("div",{class:"mkbl"},T10.map((r,i)=>el("div",{class:"hrow mkrow"},el("i",{class:"rk",style:{background:fCol(fmtOf(r))}},String(i+1)),el("a",{href:"#p-"+r.id,title:r.title||"",onclick:e=>{e.preventDefault();openPeek(r.id);}},r.title||"Sem legenda"),el("small",null,fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)),el("b",null,kn(cn(r,"views")||0)))))):empty("Nenhum post com visualizações no período."),
+        {span:12,href:"#p-"+cdb.id,link:"Abrir base",note:"Cada bolha é um conteúdo, na data em que saiu. A área é o número de visualizações e a cor, o formato. Clique para abrir.",hl:T10.length>3&&vAll?[{t:"3 conteúdos somam "+pct(t3,vAll)+"%"}," das visualizações do período"]:null});
       grid.append(...bar,brief,kpis(kpi(posts.length,rng?"posts em "+rng+" dias":"posts",{hint:stories.length?plural(stories.length,"story","stories")+" no período":null}),
           kpi(kn(sum(posts,"views")),"visualizações nos posts"),
           wr.length?kpi(kn(med(wr.map(r=>cn(r,"reach")))),"alcance mediano por post",{hint:"em "+plural(wr.length,"post","posts")+" com alcance medido"}):null,
@@ -3263,7 +3280,7 @@ function panelView(){
         card("Calendário de publicações",cal,{span:5,hl:[{t:wkWith+" de "+nW+" semanas"}," tiveram post"],note:gap>=10?"Maior intervalo sem post no período: "+gap+" dias, de "+fmtDate(gA)+" a "+fmtDate(gB)+".":null}),
         card("Envios por post",hbars(sh.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"shares"),cls:i===0&&sh.length>1?"acc":""}],sub:"· "+fmtOf(r)})),{wide:1,empty:"Nenhum post com envio registrado no período."}),{span:6,hl:sh.length>1?[{t:plural(cn(sh[0],"shares"),"envio","envios")}," em “"+tt(sh[0],44)+"”"]:null}),
         card("Cliques no link por conteúdo",hbars(clk.slice(0,8).map((r,i)=>({label:tt(r,40),parts:[{v:cn(r,"clicks"),cls:i===0&&clk.length>1?"acc":""}],sub:"· "+fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)})),{wide:1,empty:"Nenhum conteúdo do período teve clique medido. Story com link é o formato que registra clique."}),{span:6,hl:clk.length?[{t:plural(clkSum,"clique","cliques")+" no link"}," em "+plural(clk.length,"conteúdo","conteúdos")]:null}),
-        card("Mais vistos no período",el("div",null,top.slice(0,8).map(r=>el("div",{class:"hrow mkrow"},el("a",{href:"#p-"+r.id,title:r.title||""},r.title||"Sem legenda"),el("small",null,fmtOf(r)+" · "+fmtDate(cv(r,"date")).slice(0,5)),el("b",null,kn(cn(r,"views")||0))))),{span:12,href:"#p-"+cdb.id,link:"Abrir base"}));
+        bubCard);
     }
   }else if(tab==="cap"){
     const tier=P(fd,p=>p.type==="select"&&/^tier/.test(norm(p.name))),onda=P(fd,p=>p.type==="select"&&/^onda/.test(norm(p.name))),os=(fst.options||[]);
@@ -3285,7 +3302,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796071455";let newer=false;
+const BUILD="1796072054";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}

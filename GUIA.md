@@ -213,7 +213,7 @@ Nos gráficos do Painel e nos blocos de gráfico das páginas, o título diz a c
 
 A aba **Marketing** do Painel tem três visões, no seletor do topo: **Nossos números**, **Referências** e **Ideias**.
 
-**Nossos números** lê a base **Conteúdos**, que tem uma linha por post (data, conta, formato, visualizações, alcance, curtidas, comentários, envios, salvamentos, cliques no link, seguidores ganhos e tempo médio assistido). Abre com o bloco **Marketing nesta semana**: há quantos dias não sai post, a próxima ideia da fila e até três ações tiradas dos números. Abaixo vêm os números do período, a leitura automática, e os gráficos de retenção, formato, semana, envios e cliques. O **Calendário de publicações** mostra um quadrado por dia: preto quando houve post, cinza quando houve só story.
+**Nossos números** lê a base **Conteúdos**, que tem uma linha por post (data, conta, formato, visualizações, alcance, curtidas, comentários, envios, salvamentos, cliques no link, seguidores ganhos e tempo médio assistido). Abre com o bloco **Marketing nesta semana**: há quantos dias não sai post, a próxima ideia da fila e até três ações tiradas dos números. Abaixo vêm os números do período, a leitura automática, e os gráficos de retenção, formato, semana, envios e cliques. O **Calendário de publicações** mostra um quadrado por dia: preto quando houve post, cinza quando houve só story. **Mais vistos no período** é um gráfico de bolhas com os 10 conteúdos mais vistos: cada bolha fica na data em que o conteúdo saiu, a área é o número de visualizações e a cor é o formato; o número dentro da bolha é a posição na lista ao lado, e clicar abre o conteúdo.
 
 Para atualizar, quem tem acesso à base Conteúdos tem dois caminhos.
 
