@@ -669,7 +669,7 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .dgrid>.s4{grid-column:span 4}.dgrid>.s8{grid-column:span 8}@media (max-width:1000px){.dgrid>.s4,.dgrid>.s8{grid-column:span 12}}
 .mkseg{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:var(--active)}
 .mkseg button{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;min-height:32px;border-radius:999px;font-size:13px;color:var(--text-2)}
-.mkseg button.on{background:var(--bg);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(20,22,28,.08)}.mkseg small{font:11px var(--mono);color:var(--muted)}
+.mkseg button.on{background:var(--bg);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(20,22,28,.08)}.mkseg small{font:11px var(--mono);color:var(--text-2)}
 .brief .bl{display:grid;gap:8px}.brief .bl>div{display:grid;gap:4px;align-content:start;padding:12px 16px;border:1px solid rgba(250,251,252,.16);border-radius:12px}
 .brief .bl b{font-weight:600;font-size:14px;color:var(--paper)}.brief .bl span{font-size:13px;color:#A7ADB6}
 @media (min-width:821px){.brief .bl{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
@@ -701,11 +701,11 @@ h3.hl em{font-style:normal;color:#0B7A4D}h3.hl em.bad{color:#C22848}
 .mkvb{display:grid;gap:12px;padding:4px 4px 16px 36px}.mkvb p{margin:0;font-size:14px;max-width:72ch}.mkvb .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mkboard{display:grid;gap:24px}.mkboard .none{margin:0;font-size:13px;color:var(--muted)}
 .mkcol{display:grid;gap:8px}.mkcol h4{margin:0;font:600 14px var(--body);display:flex;gap:8px;align-items:baseline}.mkcol h4 small{font:12px var(--mono);color:var(--muted)}
-.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;align-items:start}
-.mkic{display:grid;gap:4px;align-content:start;border:1px solid var(--line);border-radius:12px;padding:12px 16px 16px}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.mkic{display:flex;flex-direction:column;gap:4px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 16px 16px}
 .mkic .t{font-weight:600;font-size:14px;line-height:1.35;text-wrap:balance}.mkic .t:hover{text-decoration:underline}
 .mkic small{font-size:12px;color:var(--muted)}.mkic p{margin:0;font-size:13px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.mkic .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.mkic .f .inp{width:auto;min-width:0;min-height:28px;padding:2px 28px 2px 8px;font-size:12px}.mkic .f .btn{min-height:28px;font-size:12px;padding:2px 12px}
+.mkic .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:8px}.mkic .f .inp{width:auto;min-width:0;min-height:28px;padding:2px 28px 2px 8px;font-size:12px}.mkic .f .btn{min-height:28px;font-size:12px;padding:2px 12px}
 .mkcalw{display:grid;gap:12px}.mkcal{display:flex;gap:4px;align-items:flex-start}.mkcw,.mkcd{display:grid;gap:4px;grid-auto-rows:20px}.mkcw{grid-template-columns:20px;width:20px;flex:none}
 .mkcd{font-size:11px;line-height:20px;color:var(--muted);padding-right:4px}.mkcw i{display:block;border-radius:4px;background:var(--active)}.mkcw i.s{background:var(--line-2)}.mkcw i.p{background:var(--text)}
 .mkcw i.f{background:none;box-shadow:inset 0 0 0 1px var(--line)}.mkcw i.t{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--text)}.mkcw small{width:20px;overflow:visible;font-size:11px;line-height:20px;color:var(--muted);white-space:nowrap}
@@ -905,6 +905,9 @@ function clean(html){ // os dados são compartilhados: só formatação inline p
 }
 const plain=html=>{const t=document.createElement("template");t.innerHTML=html||"";return t.content.textContent||"";};
 let toastT;function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200);}
+// erro não tratado em uma tela: avisa em vez de falhar em silêncio (um aviso a cada 30 s, só para erros do próprio app)
+let errAt=0;window.addEventListener("error",e=>{if(!e.error||!String(e.filename||"").startsWith(location.origin))return;console.error("[AIP Workspace]",e.error);const n=Date.now();if(n-errAt<3e4)return;errAt=n;
+  try{if($("#toast"))toast("Algo falhou nesta tela. Recarregue a página; se repetir, registre em Sugestões e erros.");}catch(_){}});
 
 /* ============ estado e persistência ============ */
 const S={pages:new Map(),mode:"loading",ro:false,sid:rid(),cur:null,peek:null,open:new Set(),view:{},q:{},cal:{},slow:false,err:""};
@@ -1839,7 +1842,7 @@ function control(row,pr,d,inTable){
     const c=el("div",{class:"cell rel"},ids.map(relTag),!ro&&el("button",{class:"reladd",title:"Vincular "+pr.name,"aria-label":"Vincular "+pr.name,onclick:e=>{e.stopPropagation();relPop(e.currentTarget,row,pr,d);}},icon("plus")),
       !ids.length&&!inTable&&ro&&el("span",{style:{color:"var(--faint)"}},"Vazio"));
     if(!ro)c.addEventListener("click",e=>{if(e.target===c)relPop(c,row,pr,d);});return c;}
-  if(OPT(pr.type)){const b=el("button",{class:"cell",disabled:ro,"aria-label":pr.name,onclick:e=>optPop(e.currentTarget,row,pr,d)},showVal(row,pr)||(!inTable&&el("span",{style:{color:"var(--faint)"}},"Vazio")));return b;}
+  if(OPT(pr.type)){const b=el("button",{class:"cell",disabled:ro,onclick:e=>optPop(e.currentTarget,row,pr,d)},showVal(row,pr)||(!inTable&&el("span",{style:{color:"var(--faint)"}},"Vazio")));b.setAttribute("aria-label",pr.name+": "+(b.textContent.trim()||"vazio"));return b;}
   if(pr.type==="text"&&(pr.long||(typeof v==="string"&&(v.length>48||v.includes("\n")))))return longText(row,pr,inTable);
   const i=el("input",{class:"cell"+(pr.type==="number"?" num":"")+(pr.type==="title"?" ttl":""),value:v??"",readOnly:ro,"aria-label":pr.name,placeholder:pr.type==="title"?"Sem título":inTable?"":pr.format==="brl"?"Valor em reais":"Vazio",inputMode:pr.type==="number"?"decimal":pr.type==="url"?"url":"text"});
   if(pr.type==="title")i.addEventListener("input",()=>{row.title=i.value;save(row);liveTitle(row);});
@@ -1861,7 +1864,7 @@ function linkify(s){
 function longText(row,pr,inTable){
   const get=()=>{const x=row.props?.[pr.id];return x==null?"":String(x);};
   if(inTable){const first=get().split("\n").find(x=>x.trim())||"";
-    return el("button",{class:"cell lt1","aria-label":pr.name,onclick:e=>longPop(e.currentTarget,row,pr)},first&&el("span",null,first));}
+    return el("button",{class:"cell lt1","aria-label":pr.name+": "+(first.trim().slice(0,80)||"vazio"),onclick:e=>longPop(e.currentTarget,row,pr)},first&&el("span",null,first));}
   const box=el("div",{class:"lt"});
   const show=()=>{box.textContent="";const s=get();
     if(!s){box.append(el("button",{class:"lt0",disabled:S.ro,onclick:()=>edit()},"Vazio"));return;}
@@ -3276,7 +3279,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796070522";let newer=false;
+const BUILD="1796070784";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
@@ -3429,7 +3432,7 @@ function importTables(tabs){
 // ---- documento de fora (página do Notion em JSON, Markdown) vira página, e as tabelas dele viram bases em linha ----
 const unEnt=t=>{const d=document.createElement("textarea");d.innerHTML=t;return d.value;};
 const mdInline=t=>esc(unEnt(t).replace(/\\([\\`*_{}\[\]()#+\-.!|])/g,"$1")).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/__(.+?)__/g,"<b>$1</b>").replace(/(^|[\s(])\*(?!\s)([^*]+?)\*(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
-const plainOf=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.trim();};
+const plainOf=h=>plain(h).trim();
 function mdDoc(txt,name){
   const L=txt.replace(/\r/g,"").split("\n"),items=[];let title="",para=[],i=0;
   const flush=()=>{if(para.length){items.push({t:"p",h:mdInline(para.join(" "))});para=[];}},cells=l=>l.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>plainOf(mdInline(c.trim())));
