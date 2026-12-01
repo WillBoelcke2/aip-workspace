@@ -9,6 +9,7 @@ const DEFS = [
     (b.certas || b.erradas) ? "Acerto do bot até aqui: " + Math.round(b.certas / (b.certas + b.erradas) * 100) + "% (" + b.certas + " mantidas, " + b.erradas + " rejeitadas ou desfeitas)" + (b.pendentes ? ", " + b.pendentes + " aguardando o líder" : "") : (b.pendentes ? b.pendentes + " sugestões aguardando o líder" : ""),
     b.revErro ? "Problema na revisão: " + b.revErro : ""]],
   ["seed", "Radar Seed", "todo dia às 6h20", b => [b.conversas + " conversas lidas, " + b.atualizados + (b.atualizados === 1 ? " fundo atualizado" : " fundos atualizados") + ", " + b.novos + (b.novos === 1 ? " novo" : " novos"), b.modelo ? "Modelo: " + b.modelo : ""]],
+  ["metas", "Metas", "toda segunda às 13h00", b => [b.fontes + (b.fontes === 1 ? " fonte lida" : " fontes lidas") + " (report semanal e notas da reunião), " + b.sugestoes + (b.sugestoes === 1 ? " sugestão nova" : " sugestões novas") + (b.acumuladas ? ", " + b.acumuladas + " pela regra das tranches" : ""), b.pendentes ? b.pendentes + " aguardando aprovação no Hoje" : "Nada aguardando aprovação", b.aviso ? "Aviso: " + b.aviso : "", b.modelo ? "Modelo: " + b.modelo : ""]],
   ["agenda", "Agenda", "de hora em hora, das 6h às 21h", b => [b.pessoas + " pessoas atualizadas, " + b.eventos + " eventos no período"]],
   ["backup", "Backup", "todo dia às 3h10", b => [b.docs + " documentos guardados (" + b.kb + " KB)", "Cópias guardadas: " + b.guardados + " (últimos 30 dias)"]]
 ];

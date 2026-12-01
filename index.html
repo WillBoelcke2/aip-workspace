@@ -1841,7 +1841,37 @@ function drawBody(d){
   if(d.tpl==="crm"&&!total&&!S.ro){const src=[...S.pages.values()].find(x=>x.kind==="db"&&x!==d&&alive(x)&&/pipeline|funil/.test(norm(x.title))&&kids(x.id).length);
     if(src)b.prepend(el("div",{class:"gnote"},`A base ${src.title} tem ${kids(src.id).length} contas.`,el("button",{class:"btn line",onclick:()=>{importDeals(d,src);drawBody(d);toast("Contas trazidas. A base original continua como estava.");}},"Trazer para este CRM")));}
   if(Array.isArray(d.sla)&&d.sla.length&&total)b.prepend(slaStrip(d));
+  if(d.tpl==="metas"){const mb=metaRevPanel(d);if(mb)b.prepend(mb);}
   b.append(el("div",{class:"foot"},rows.length===total?`${total} ${total===1?"item":"itens"}`:`${rows.length} de ${total} itens`,sums));
+}
+/* Robô das metas: sugestões gravadas na base Metas (d.rev). Só administradores aprovam; nada muda na meta antes disso */
+function metaRevApply(d,it){
+  const r=page(it.meta);if(!r||r.trashed){it.estado="rejeitada";return;}const ps=props(d),st=ps.find(p=>p.type==="status"),per=ps.find(p=>p.type==="select"&&(p.options||[]).some(o=>/^t\d+\b/i.test(o.name))),due=ps.find(p=>p.type==="date"&&/prazo/.test(norm(p.name)))||ps.find(p=>p.type==="date"),cur=ps.find(p=>p.type==="number"&&/atual/.test(norm(p.name))),dp=it.depois||{};
+  r.props=r.props||{};
+  if(dp.status&&st){let o=(st.options||[]).find(x=>norm(x.name)===norm(dp.status));if(!o){o={id:rid(),name:dp.status,color:"gray"};st.options=(st.options||[]).concat(o);}r.props[st.id]=o.id;}
+  if(dp.periodo&&per&&(per.options||[]).some(o=>o.id===dp.periodo))r.props[per.id]=dp.periodo;
+  if(dp.prazo&&due)r.props[due.id]=dp.prazo;
+  if(typeof dp.atual==="number"&&cur)r.props[cur.id]=dp.atual;
+  const src=d.rev&&d.rev.fonte&&d.rev.fonte.titulo;
+  r.blocks=(r.blocks||[]).concat([{id:rid(),t:"h3",h:"Revisão de "+fmtDate(slaS(new Date()))},it.nota?{id:rid(),t:"p",h:esc(it.nota)}:null,it.trecho?{id:rid(),t:"quote",h:esc(it.trecho)}:null,src&&it.tipo==="atualizar"?{id:rid(),t:"p",h:esc(src)}:null].filter(Boolean));
+  it.estado="aplicada";it.por=me?me.email:"";it.em=Date.now();save(r);
+}
+function metaRevPanel(d,o={}){
+  const pl=(n,one,many)=>n+" "+(n===1?one:many);
+  const rv=d&&d.rev;if(!rv||!Array.isArray(rv.itens)||!S.admin||S.ro)return null;const open=rv.itens.filter(i=>i.estado==="sugerida");if(!open.length)return null;
+  const box=el("section",{class:"revp"+(o.inbox?" inbox":""),"aria-label":"Sugestões do robô das metas"}),redraw=()=>{save(d);if(o.inbox){renderMain(true);renderSide();}else renderMain(true);};
+  const lk=(id,t)=>{const p=page(id);return p&&!p.trashed?el("a",{href:"#p-"+id,onclick:e=>{e.preventDefault();openPeek(id);}},t||p.title||"Sem título"):el("span",{class:"gone"},t||"meta removida");};
+  const what=it=>{const a=lk(it.meta,it.titulo),dp=it.depois||{};
+    if(it.tipo==="acumular")return[el("b",null,"Acumular: "),a," passa a contar em ",lk(it.alvo,it.alvoTitulo)];
+    if(it.tipo==="mover")return[el("b",null,"Cair para "+String(dp.periodoNome||"a próxima tranche").split("·")[0].trim()+": "),a,dp.prazo?" (novo prazo "+fmtDate(dp.prazo)+")":""];
+    const ch=[dp.status&&"status "+(it.antes&&it.antes.status?it.antes.status+" → ":"")+dp.status,typeof dp.atual==="number"&&"atual "+(it.antes&&it.antes.atual!=null?it.antes.atual+" → ":"")+dp.atual].filter(Boolean).join(", ");
+    return[el("b",null,ch?"Atualizar ("+ch+"): ":"Anotar: "),a];};
+  box.append(el("header",null,el("h3",null,o.inbox?el("a",{href:"#p-"+d.id},"Metas"):"Sugestões do robô das metas"),el("small",null,[pl(open.length,"sugestão","sugestões"),rv.fonte&&rv.fonte.titulo?"fonte: "+rv.fonte.titulo:"",rv.dia?"de "+fmtDate(rv.dia):""].filter(Boolean).join(" · "))));
+  open.forEach(it=>box.append(el("div",{class:"revi s-sugerida"},el("div",null,what(it)),it.nota?el("div",{class:"rm"},it.nota):null,it.trecho?el("blockquote",null,"“"+it.trecho+"”"+(it.conferido?"":" (trecho não localizado na fonte)")):null,
+    el("div",{class:"rf"},el("span",null,it.tipo==="atualizar"?"certeza "+Math.round((it.certeza||0)*100)+"%":"regra das tranches"),
+      el("button",{class:"btn",onclick:()=>{it.estado="rejeitada";it.por=me?me.email:"";redraw();}},"Recusar"),el("button",{class:"btn pri",onclick:()=>{metaRevApply(d,it);redraw();}},"Aceitar")))));
+  if(open.length>1)box.append(el("div",{class:"rf"},el("span",null,""),el("button",{class:"btn line",onclick:()=>{open.forEach(it=>metaRevApply(d,it));redraw();toast(pl(open.length,"meta atualizada","metas atualizadas")+".");}},"Aceitar todas")));
+  return box;
 }
 /* SLA: as regras ficam na própria base (d.sla). O prazo é a data de início mais n dias (úteis ou corridos); n pode variar pela combinação de opções do item */
 const slaD=s=>{const a=String(s).slice(0,10).split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12);};
@@ -2718,6 +2748,8 @@ function homeView(){
   {const md=meetDb(),boxes=md?kids(md.id).filter(m=>m.rev&&(m.rev.itens||[]).some(i=>["sugerida","aplicada","aviso"].includes(i.estado))).sort((x,y)=>(y.rev.ts||0)-(x.rev.ts||0)).map(m=>revPanel(m,{inbox:true})).filter(Boolean):[];
     if(boxes.length){const n=boxes.reduce((a,b)=>a+b.querySelectorAll(".revi.s-sugerida").length,0),k=boxes.reduce((a,b)=>a+b.querySelectorAll(".revi").length,0)-n;
       secRev=el("section",{class:"hcard",id:"rev-inbox","aria-label":"Reuniões: o que o bot propôs e fez"},el("h2",null,"Das reuniões: "+[n&&pl(n,"sugestão para decidir","sugestões para decidir"),k&&pl(k,"item para conferir","itens para conferir")].filter(Boolean).join(" e ")),boxes);}}
+  {const mdb=[...S.pages.values()].find(x=>x.kind==="db"&&x.tpl==="metas"&&alive(x)),mb=mdb&&metaRevPanel(mdb,{inbox:true});
+    if(mb){if(secRev)secRev.append(mb);else secRev=el("section",{class:"hcard",id:"rev-inbox","aria-label":"Metas: o que o robô propôs"},el("h2",null,"Das metas: "+pl(mb.querySelectorAll(".revi").length,"sugestão para decidir","sugestões para decidir")),mb);}}
   /* robôs: última execução de cada um, só para administradores (como a página Robôs) */
   const rb=S.admin&&page("robos")&&alive(page("robos"))?page("robos").bots||{}:null;
   let secBots=null;

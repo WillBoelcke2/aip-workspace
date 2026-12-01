@@ -9,6 +9,7 @@ const { workspace } = require("./core");
 const seed = require("./seed");
 const { report } = require("./status");
 const { reviewer, SCHEMA: REV_SCHEMA } = require("./review");
+const metas = require("./metas");
 const zlib = require("zlib");
 
 admin.initializeApp();
@@ -222,4 +223,45 @@ exports.calSync = onSchedule({ schedule: "10 6-21 * * *", timeZone: "America/Sao
   }
   await report(db, "agenda", stat);
   logger.info("calSync", stat);
+});
+
+// ---------- Robô das metas: toda segunda lê o report semanal e as notas da reunião e deixa sugestões para aprovar ----------
+exports.metasBot = onSchedule({ schedule: "0 13 * * 1", timeZone: "America/Sao_Paulo", region: "southamerica-east1", timeoutSeconds: 540, memory: "512MiB" }, async () => {
+  const db = admin.firestore(), stat = { ts: Date.now(), fontes: 0, sugestoes: 0, acumuladas: 0, pendentes: 0, modelo: "", erro: "" };
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+  try {
+    const [ps, ow] = await Promise.all([db.collection("pages").get(), db.collection("settings").doc("owner").get()]);
+    const pages = new Map(ps.docs.map(d => [d.id, Object.assign({ id: d.id }, d.data())]));
+    const owner = ow.exists && ow.data().email; if (!owner) throw new Error("dono do workspace não definido");
+    const sh = metas.shape(pages); if (!sh || !sh.st) throw new Error("base de Metas não encontrada");
+    const sa = (await auth.getCredentials()).client_email, tk = await userToken(sa, owner, READ), H = { Authorization: "Bearer " + tk }, fontes = []; let fonte = null;
+    const exp = async (id, h) => { const r = await gfetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id) + "/export?mimeType=text/plain", { headers: h }); return r.ok ? (await r.text()) : ""; };
+    try { // apresentação mais recente do report semanal (últimos 9 dias)
+      const q = "mimeType='application/vnd.google-apps.presentation' and trashed=false and name contains 'Report Semanal' and modifiedTime>'" + new Date(Date.now() - 9 * 864e5).toISOString() + "'";
+      const lr = await gfetch("https://www.googleapis.com/drive/v3/files?pageSize=5&orderBy=modifiedTime%20desc&corpora=allDrives&supportsAllDrives=true&includeItemsFromAllDrives=true&fields=" + encodeURIComponent("files(id,name,modifiedTime,webViewLink)") + "&q=" + encodeURIComponent(q), { headers: H });
+      const lj = await lr.json(); if (!lr.ok) throw new Error((lj.error && lj.error.message) || "drive " + lr.status);
+      const f = (lj.files || [])[0];
+      if (f) { const t = await exp(f.id, H); if (t.trim()) { fontes.push({ titulo: "Report semanal: " + f.name, texto: t.slice(0, 60000) }); fonte = { titulo: f.name, url: f.webViewLink || "" }; } }
+    } catch (e) { stat.aviso = "report: " + String(e.message || e).slice(0, 160); }
+    // notas do Gemini das reuniões de report da última semana, já importadas pelo robô das atas
+    const md = [...pages.values()].find(p => p.kind === "db" && !p.trashed && /^reunioes$/.test(String(p.title || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")));
+    if (md) {
+      const dp = ((md.schema && md.schema.props) || []).find(p => p.type === "date"), lim = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10);
+      const ms = [...pages.values()].filter(m => m.parent === md.id && !m.trashed && /report semanal/i.test(m.title || "") && dp && (m.props || {})[dp.id] >= lim && (m.gdoc || (m.gdocs || [])[0])).slice(0, 4);
+      for (const m of ms) {
+        try { const h = m.gowner && m.gowner !== owner ? { Authorization: "Bearer " + await userToken(sa, m.gowner, READ) } : H, t = await exp(m.gdoc || m.gdocs[0], h);
+          if (t.trim()) fontes.push({ titulo: "Notas da reunião: " + m.title, texto: t.slice(0, 30000) }); } catch (_) {}
+      }
+    }
+    stat.fontes = fontes.length;
+    const roll = metas.rollover(sh, today), rolled = new Set(roll.map(i => i.meta)); let upd = [];
+    if (fontes.length) { const g = await gemini(metas.prompt(sh, fontes, today), metas.SCHEMA); stat.modelo = g.model; upd = metas.fromModel(sh, (g.items && g.items.itens) || [], fontes, rolled); }
+    const ref = db.collection("pages").doc(sh.d.id);
+    await db.runTransaction(async tx => {
+      const s = await tx.get(ref), cur = s.data() || {}, mg = metas.merge(cur.rev, roll.concat(upd), { ts: Date.now(), modelo: stat.modelo, fonte, dia: today });
+      stat.sugestoes = mg.novas; stat.acumuladas = roll.length; stat.pendentes = mg.rev.itens.filter(i => i.estado === "sugerida").length;
+      tx.update(ref, { rev: mg.rev, ts: Date.now(), sid: "bot" });
+    });
+  } catch (e) { stat.erro = String(e.message || e).slice(0, 300); }
+  await report(db, "metas", stat); logger.info("metasBot", stat);
 });

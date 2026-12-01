@@ -333,3 +333,13 @@ Uma base pode ter regras de SLA. Cada regra diz de qual data o prazo conta, quan
 - No topo da base aparece um cartão por regra: percentual entregue no prazo, tempo médio, quantos estão estourados, correndo, entregues fora do prazo e sem data de início. Clicar num número abre a lista dos itens.
 - Dias úteis contam de segunda a sexta; feriados não são descontados.
 - As regras ficam guardadas na própria base (campo `sla`) e hoje são configuradas pelo administrador.
+
+## Robô das metas
+
+Toda segunda às 13h o robô lê a apresentação mais recente do report semanal e as notas do Gemini da reunião de report, compara com a base Metas e deixa sugestões para os administradores aprovarem. Nada muda nas metas sem aprovação.
+
+- As sugestões aparecem no Hoje ("Das metas") e no topo da base Metas, com a nota, o trecho da fonte e os botões Aceitar e Recusar.
+- Regra das tranches: meta de tranche (T1, T2...) não validada no prazo não fica atrasada. Se a tranche seguinte já tem uma meta equivalente, a original vira "Acumulada" e aponta para ela; se não tem, o cartão cai para a tranche seguinte com o novo prazo.
+- Número novo no campo Atual só é sugerido quando o trecho citado foi encontrado na fonte.
+- Ao aceitar, a meta ganha uma seção "Revisão de (data)" com a nota e o trecho.
+- Para rodar fora de hora: `./tools/deploy-bot.sh run metas`.

@@ -5,6 +5,7 @@
 #   ./tools/deploy-bot.sh run seed   roda o Radar Seed agora
 #   ./tools/deploy-bot.sh run backup roda o backup agora
 #   ./tools/deploy-bot.sh run agenda atualiza as agendas agora
+#   ./tools/deploy-bot.sh run metas  roda o robô das metas agora
 #   ./tools/deploy-bot.sh backups    lista os backups guardados
 #   ./tools/deploy-bot.sh restore AAAA-MM-DD [id-da-pagina]   restaura uma página (e o que está dentro dela) ou, sem id, tudo
 set -euo pipefail
@@ -23,6 +24,7 @@ if [ "${1:-}" = "run" ]; then
   FN="atasBot"; SVC="atasbot"; [ "${2:-}" = "seed" ] && FN="seedRadar" && SVC="seedradar"
   [ "${2:-}" = "backup" ] && FN="backup" && SVC="backup"
   [ "${2:-}" = "agenda" ] && FN="calSync" && SVC="calsync"
+  [ "${2:-}" = "metas" ] && FN="metasBot" && SVC="metasbot"
   gcloud scheduler jobs run "firebase-schedule-$FN-$REGION" --location="$REGION"
   echo "Disparado ($FN). Aguardando 90s pelo resultado..."; sleep 90
   gcloud logging read "resource.labels.service_name=\"$SVC\" AND jsonPayload.message=\"$FN\"" --limit=1 --freshness=10m --format='json(jsonPayload)'
@@ -52,4 +54,5 @@ cat <<MSG
 Depois, teste com:  ./tools/deploy-bot.sh run        (atas)
                     ./tools/deploy-bot.sh run seed   (Radar Seed)
                     ./tools/deploy-bot.sh run agenda (agendas)
+                    ./tools/deploy-bot.sh run metas  (metas)
 MSG
