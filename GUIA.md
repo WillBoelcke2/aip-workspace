@@ -324,3 +324,12 @@ Na página de cada reunião aparece o bloco **O que o bot entendeu desta reuniã
 Na véspera de uma reunião recorrente que esteja na agenda, o robô cria a linha da reunião com as **pendências** das anteriores, por pessoa; quando a ata chega, ela preenche essa mesma linha. Tarefas de reunião sem alteração há mais de três semanas geram uma pergunta ao dono em Avisos.
 
 A página **Robôs** mostra quantas reuniões foram comparadas, quantas mudanças e sugestões saíram e a taxa de acerto (mudanças mantidas contra rejeitadas ou desfeitas). As rejeições entram como exemplo nas revisões seguintes. Para o bot só sugerir, sem aplicar nada sozinho, peça para desligar a aplicação automática.
+
+## SLA nas bases
+
+Uma base pode ter regras de SLA. Cada regra diz de qual data o prazo conta, quantos dias (úteis ou corridos) e qual data encerra a contagem; o número de dias pode variar pela combinação de opções do item, como categoria e urgência.
+
+- O prazo e o texto do SLA são preenchidos sozinhos quando a data de início ou a classificação mudam.
+- No topo da base aparece um cartão por regra: percentual entregue no prazo, tempo médio, quantos estão estourados, correndo, entregues fora do prazo e sem data de início. Clicar num número abre a lista dos itens.
+- Dias úteis contam de segunda a sexta; feriados não são descontados.
+- As regras ficam guardadas na própria base (campo `sla`) e hoje são configuradas pelo administrador.

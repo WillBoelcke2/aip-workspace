@@ -461,6 +461,12 @@ td:hover .reladd,.pval .reladd,.reladd:focus-visible{opacity:1}
 .ev.g{border-style:dashed;border-color:var(--line-2);color:var(--muted);background:none;display:flex;gap:6px}
 .ev.g b{font-weight:400;color:var(--faint);font-variant-numeric:tabular-nums;flex:none}
 .ev.g span{overflow:hidden;text-overflow:ellipsis}
+.sla{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin-bottom:14px}
+.sla>div{border:1px solid var(--line);border-radius:var(--r-s);padding:11px 13px;background:var(--paper);display:grid;gap:6px;align-content:start}
+.sla h4{font-size:12.5px;font-weight:600;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.sla h4 span{font-weight:400;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.sla .big{font:600 22px var(--display);line-height:1.1}.sla .big small{font:400 12px/1.3 inherit;font-family:inherit;color:var(--muted);margin-left:7px;font-size:12px;font-weight:400}
+.sla .ch{display:flex;flex-wrap:wrap;gap:5px}.sla .ch button{font:inherit;font-size:12px;border:1px solid var(--line-2);background:#fff;border-radius:99px;padding:2px 9px;cursor:pointer;color:var(--text-2)}.sla .ch button.bad{border-color:var(--danger);color:#B3122F;font-weight:600}.sla .ch button.on{background:var(--text);color:#fff;border-color:var(--text)}.sla .ch button:disabled{cursor:default;color:var(--faint);border-color:var(--line)}
+.sla>.sla-l{grid-column:1/-1;background:#fff;gap:0;padding:4px 13px}.sla-l a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:var(--text);text-decoration:none;cursor:pointer}.sla-l a:first-child{border-top:0}.sla-l a span{color:var(--muted);font-size:12px;white-space:nowrap}.sla-l a span.bad{color:#B3122F}
 .gnote{color:var(--muted);font-size:13px;padding:0 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .gnote a{color:var(--text)}
 .btn{text-decoration:none}
@@ -951,7 +957,7 @@ function undoStep(from,to,msg){
   toast(msg);
 }
 const undo=()=>undoStep(UNDO,REDO,"Alteração desfeita."),redo=()=>undoStep(REDO,UNDO,"Alteração refeita.");
-function save(p){record(p);p.ts=Date.now();p.sid=S.sid;if(me)p.by=me.email;if(typeof p.lock!=="boolean"){const par=p.parent&&page(p.parent);p.lock=!!(par&&par.lock);p.acl=par&&par.lock&&Array.isArray(par.acl)?par.acl.slice():[];}if(!Array.isArray(p.acl))p.acl=[];S.pages.set(p.id,p);queue(p.id);}
+function save(p){record(p);if(p.kind==="page"&&p.parent)slaFill(p);p.ts=Date.now();p.sid=S.sid;if(me)p.by=me.email;if(typeof p.lock!=="boolean"){const par=p.parent&&page(p.parent);p.lock=!!(par&&par.lock);p.acl=par&&par.lock&&Array.isArray(par.acl)?par.acl.slice():[];}if(!Array.isArray(p.acl))p.acl=[];S.pages.set(p.id,p);queue(p.id);}
 function queue(id,now){dirty.add(id);status();clearTimeout(timers.get(id));timers.set(id,setTimeout(()=>flush(id),now?0:650));}
 function flush(id){
   timers.delete(id);
@@ -1834,7 +1840,45 @@ function drawBody(d){
   const total=rowsOf(d).length,sums=props(d).filter(p=>p.type==="number").map(p=>{const xs=rows.map(r=>r.props?.[p.id]).filter(x=>typeof x==="number");return xs.length&&p.format!=="pct"?el("span",null,p.name+": "+(p.format==="brl"?brl(xs.reduce((a,c)=>a+c,0)):xs.reduce((a,c)=>a+c,0).toLocaleString("pt-BR"))):null;}).filter(Boolean);
   if(d.tpl==="crm"&&!total&&!S.ro){const src=[...S.pages.values()].find(x=>x.kind==="db"&&x!==d&&alive(x)&&/pipeline|funil/.test(norm(x.title))&&kids(x.id).length);
     if(src)b.prepend(el("div",{class:"gnote"},`A base ${src.title} tem ${kids(src.id).length} contas.`,el("button",{class:"btn line",onclick:()=>{importDeals(d,src);drawBody(d);toast("Contas trazidas. A base original continua como estava.");}},"Trazer para este CRM")));}
+  if(Array.isArray(d.sla)&&d.sla.length&&total)b.prepend(slaStrip(d));
   b.append(el("div",{class:"foot"},rows.length===total?`${total} ${total===1?"item":"itens"}`:`${rows.length} de ${total} itens`,sums));
+}
+/* SLA: as regras ficam na própria base (d.sla). O prazo é a data de início mais n dias (úteis ou corridos); n pode variar pela combinação de opções do item */
+const slaD=s=>{const a=String(s).slice(0,10).split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12);};
+const slaS=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+function slaAdd(s,n,biz){const x=slaD(s);if(!biz){x.setDate(x.getDate()+n);return slaS(x);}let k=n;while(k>0){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w<6)k--;}return slaS(x);}
+function slaSpan(a,b,biz){const x=slaD(a),y=slaD(b);if(!biz)return Math.round((y-x)/864e5);let n=0,i=0;const sg=y>=x?1:-1;while(slaS(x)!==slaS(y)&&i++<4000){x.setDate(x.getDate()+sg);const w=x.getDay();if(w&&w<6)n+=sg;}return n;}
+function slaN(rule,row){if(Array.isArray(rule.by)&&rule.table){const k=rule.by.map(p=>{const x=row.props?.[p];return Array.isArray(x)?x[0]||"":x||"";}).join("|");return typeof rule.table[k]==="number"?rule.table[k]:null;}return typeof rule.n==="number"?rule.n:null;}
+function slaOf(rule,row){
+  const pp=row.props||{},biz=rule.unit==="du";
+  if(rule.skip&&(rule.skip.values||[]).includes(pp[rule.skip.prop]))return {state:"fora"};
+  const st=pp[rule.start],n=slaN(rule,row);
+  if(n==null)return {state:"semregra"};if(!st)return {state:"semdata",n};
+  const due=slaAdd(st,n,biz),end=rule.end&&pp[rule.end],td=slaS(new Date());
+  if(end)return {state:end<=due?"ok":"tarde",due,n,took:slaSpan(st,end,biz),over:end>due?slaSpan(due,end,biz):0};
+  return td>due?{state:"estourado",due,n,over:slaSpan(due,td,biz)}:{state:"correndo",due,n,left:slaSpan(td,due,biz)};
+}
+const slaTxt=(n,biz)=>n===0?"mesmo dia":n+(biz?(n===1?" dia útil":" dias úteis"):(n===1?" dia":" dias"));
+function slaFill(row){
+  const d=row&&row.parent&&page(row.parent);if(!d||d.kind!=="db"||!Array.isArray(d.sla)||!d.sla.length)return;row.props=row.props||{};
+  d.sla.forEach(rule=>{const r=slaOf(rule,row);if(r.state==="fora")return;
+    if(rule.due){if(r.due)row.props[rule.due]=r.due;else delete row.props[rule.due];}
+    if(rule.txt){if(r.n!=null)row.props[rule.txt]=slaTxt(r.n,rule.unit==="du");else if(rule.none)row.props[rule.txt]=rule.none;else delete row.props[rule.txt];}});
+}
+function slaStrip(d){
+  const rows=rowsOf(d),w=el("div",{class:"sla"});S.slaOpen=S.slaOpen||{};const open=S.slaOpen[d.id];
+  d.sla.forEach(rule=>{const biz=rule.unit==="du",rs=rows.map(r=>[r,slaOf(rule,r)]),g=k=>rs.filter(x=>x[1].state===k);
+    const ok=g("ok"),late=g("tarde"),run=g("correndo"),bad=g("estourado"),nod=g("semdata"),nor=g("semregra"),done=ok.length+late.length;
+    const avg=done?Math.round([...ok,...late].reduce((a,x)=>a+x[1].took,0)/done*10)/10:null;
+    const chip=(k,list,label,cls)=>{const key=rule.id+"|"+k;return el("button",{class:(cls&&list.length?cls:"")+(open===key?" on":""),disabled:!list.length,onclick:()=>{S.slaOpen[d.id]=open===key?null:key;drawBody(d);}},list.length+" "+label);};
+    w.append(el("div",null,el("h4",null,rule.name,el("span",null,rule.goal||"")),
+      el("div",{class:"big"},done?Math.round(ok.length/done*100)+"%":"—",el("small",null,done?`no prazo, ${ok.length} de ${done} ${done===1?"concluído":"concluídos"}`+(avg!=null?`, média de ${String(avg).replace(".",",")} ${biz?"dias úteis":"dias"}`:""):"nenhum concluído ainda")),
+      el("div",{class:"ch"},chip("estourado",bad,bad.length===1?"estourado":"estourados","bad"),chip("correndo",run,"no prazo, em aberto"),chip("tarde",late,late.length===1?"entregue fora do prazo":"entregues fora do prazo"),chip("semdata",nod,"sem data de início"),nor.length?chip("semregra",nor,"sem SLA definido"):null)));
+    if(open&&open.split("|")[0]===rule.id){const k=open.split("|")[1],list=g(k).sort((a,b)=>String(a[1].due||"").localeCompare(String(b[1].due||"")));
+      if(list.length)w.append(el("div",{class:"sla-l"},list.map(([r,x])=>el("a",{onclick:()=>openPeek(r.id)},r.title||"Sem título",
+        el("span",{class:k==="estourado"||k==="tarde"?"bad":""},k==="semdata"?"preencher "+((props(d).find(p=>p.id===rule.start)||{}).name||"data de início"):k==="semregra"?"classificar para o SLA valer":k==="correndo"?"vence em "+fmtDate(x.due)+(x.left?`, faltam ${slaTxt(x.left,biz)}`:", hoje"):"prazo era "+fmtDate(x.due)+`, ${slaTxt(x.over,biz)} além`)))));}
+  });
+  return w;
 }
 /* controles de valor (tabela e painel de propriedades) */
 function control(row,pr,d,inTable){
@@ -3305,7 +3349,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796074540";let newer=false;
+const BUILD="1796148068";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
