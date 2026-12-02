@@ -272,9 +272,8 @@ exports.redesBot = onSchedule({ schedule: "0 7,13,19 * * *", timeZone: "America/
   const db = admin.firestore(), stat = { ts: Date.now(), contas: 0, posts: 0, erros: {}, erro: "" };
   try {
     const client = await auth.getClient(), project = process.env.GCLOUD_PROJECT || process.env.GOOGLE_CLOUD_PROJECT, SEC = "https://secretmanager.googleapis.com/v1/projects/" + project + "/secrets/IG_TOKENS";
-    let toks;
-    try { const r = await client.request({ url: SEC + "/versions/latest:access" }); toks = JSON.parse(Buffer.from(r.data.payload.data, "base64").toString("utf8")); }
-    catch (e) { throw new Error("tokens do Instagram ainda não configurados (./tools/deploy-bot.sh token)"); }
+    let toks = {};
+    try { const r = await client.request({ url: SEC + "/versions/latest:access" }); toks = JSON.parse(Buffer.from(r.data.payload.data, "base64").toString("utf8")); } catch (e) { toks = {}; }
     const ps = await db.collection("pages").where("tpl", "==", "conteudos").get(), cd = ps.docs.map(d => d).find(d => d.data().kind === "db" && !d.data().trashed);
     if (!cd) throw new Error("base Conteúdos não encontrada");
     const get = async url => { const r = await gfetch(url), j = await r.json().catch(() => ({})); if (!r.ok && !j.error) j.error = { message: "instagram " + r.status }; return j; };
@@ -290,9 +289,25 @@ exports.redesBot = onSchedule({ schedule: "0 7,13,19 * * *", timeZone: "America/
       } catch (e) { stat.erros[name] = String(e.message || e).slice(0, 160); }
     }
     if (changed) { try { await client.request({ url: SEC + ":addVersion", method: "POST", data: { payload: { data: Buffer.from(JSON.stringify(toks)).toString("base64") } } }); } catch (e) { stat.erros.token = "não gravou o token renovado: " + String(e.message || e).slice(0, 120); } }
+    // planilha que o Windsor.ai atualiza sozinho no Drive do dono do workspace (nome contendo "WSP Instagram")
+    try {
+      const ow = await db.collection("settings").doc("owner").get(), owner = ow.exists && ow.data().email;
+      if (owner) {
+        const sa = (await auth.getCredentials()).client_email, H = { Authorization: "Bearer " + await userToken(sa, owner, READ) };
+        const q = "mimeType='application/vnd.google-apps.spreadsheet' and trashed=false and name contains 'WSP Instagram'";
+        const lr = await gfetch("https://www.googleapis.com/drive/v3/files?pageSize=5&orderBy=modifiedTime%20desc&fields=" + encodeURIComponent("files(id,name,modifiedTime)") + "&q=" + encodeURIComponent(q), { headers: H });
+        const lj = await lr.json(); if (!lr.ok) throw new Error((lj.error && lj.error.message) || "drive " + lr.status);
+        const have = new Set(list.map(x => x.ext)); stat.planilhas = 0;
+        for (const f of lj.files || []) {
+          const er = await gfetch("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(f.id) + "/export?mimeType=text/csv", { headers: H }); if (!er.ok) continue;
+          const rows = redes.fromSheet(await er.text()); stat.planilhas++; stat.planilhaEm = f.modifiedTime;
+          rows.forEach(x => { if (!have.has(x.ext)) { have.add(x.ext); list.push(x); } });
+        }
+      }
+    } catch (e) { stat.erros.planilha = String(e.message || e).slice(0, 160); }
     stat.posts = list.length;
     if (list.length) await cd.ref.update({ mktAuto: { ts: Date.now(), list }, ts: Date.now(), sid: "bot" });
-    if (!stat.contas && !Object.keys(stat.erros).length) throw new Error("nenhuma conta configurada");
+    if (!stat.contas && !stat.planilhas && !Object.keys(stat.erros).length) throw new Error("nenhuma fonte configurada: falta a planilha do Windsor (nome com \"WSP Instagram\") ou um token (./tools/deploy-bot.sh token)");
   } catch (e) { stat.erro = String(e.message || e).slice(0, 300); }
   await report(db, "redes", stat); logger.info("redesBot", stat);
 });

@@ -47,4 +47,33 @@ async function account(get, token, days, stat) {
   return { user: me.username, list: out };
 }
 
-module.exports = { account, record, G };
+// ---- planilha exportada pelo Windsor.ai (uma linha por post, cabeçalhos com os ids dos campos do Windsor) ----
+function csv(text) {
+  const rows = []; let row = [], cur = "", q = false; const t = String(text || "").replace(/^\uFEFF/, "");
+  for (let i = 0; i < t.length; i++) { const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cur); cur = ""; if (row.some(x => x !== "")) rows.push(row); row = []; }
+    else cur += c; }
+  row.push(cur); if (row.some(x => x !== "")) rows.push(row);
+  return rows;
+}
+const num = v => { if (v == null || v === "") return null; const n = Number(String(v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : null; };
+function fromSheet(text) {
+  const rows = csv(text); if (rows.length < 2) return [];
+  const key = h => String(h || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const ALIAS = { media_id: ["media_id"], ts: ["timestamp", "media_created"], caption: ["media_caption"], url: ["media_permalink"], type: ["media_type"], product: ["media_product_type"], views: ["media_views"], reach: ["media_reach"],
+    likes: ["media_like_count", "media_total_like_count"], comments: ["media_comments_count", "comments_count", "media_total_comments_count"], shares: ["media_shares"], saved: ["media_saved"], follows: ["media_follows"],
+    avg: ["media_reel_avg_watch_time", "media_reel_average_watch_time"], total: ["media_reel_total_watch_time"], user: ["username", "instagram_user_name", "user_name", "account_name"] };
+  const head = rows[0].map(key), col = {}; Object.entries(ALIAS).forEach(([k, names]) => { const i = head.findIndex(h => names.includes(h)); if (i >= 0) col[k] = i; });
+  if (col.media_id == null || col.ts == null) return [];
+  const seen = new Set(), out = [];
+  rows.slice(1).forEach(r => { const g = k => col[k] == null ? "" : String(r[col[k]] ?? "").trim(), id = g("media_id"), ts = Date.parse(g("ts").replace(/\+0000$/, "Z"));
+    if (!id || !isFinite(ts) || seen.has(id)) return; seen.add(id);
+    const ins = {}; [["views", "views"], ["reach", "reach"], ["likes", "likes"], ["comments", "comments"], ["shares", "shares"], ["saved", "saved"], ["follows", "follows"], ["avg", "ig_reels_avg_watch_time"], ["total", "ig_reels_video_view_total_time"]].forEach(([k, n]) => { const v = num(g(k)); if (v != null) ins[n] = v; });
+    const type = g("type").toUpperCase(), product = g("product").toUpperCase();
+    out.push(record(g("user").replace(/^@/, "") || "aipathology", { id, caption: g("caption"), permalink: g("url"), timestamp: new Date(ts).toISOString(), media_type: type === "REELS" ? "VIDEO" : type, media_product_type: type === "REELS" ? "REELS" : product }, ins)); });
+  return out;
+}
+
+module.exports = { account, record, fromSheet, csv, G };

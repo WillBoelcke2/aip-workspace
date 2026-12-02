@@ -352,3 +352,4 @@ Toda segunda às 13h o robô lê a apresentação mais recente do report semanal
 - Os tokens ficam no Secret Manager do Google Cloud (segredo `IG_TOKENS`). Para guardar ou trocar o token de uma conta: `./tools/deploy-bot.sh token`. O token vale 60 dias e o robô renova sozinho toda semana.
 - Para rodar fora de hora: `./tools/deploy-bot.sh run redes`.
 - Contas de terceiros (fonte "Público") continuam pela importação manual.
+- Sem token da Meta, o robô lê a planilha que o Windsor.ai atualiza todo dia no Drive do dono do workspace. A planilha precisa ter "WSP Instagram" no nome e as colunas media_id e timestamp; as demais (legenda, link, tipo, visualizações, alcance, curtidas, comentários, envios, salvamentos, seguidores, tempos do reel, usuário) são aproveitadas quando existem.
