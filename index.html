@@ -1089,7 +1089,7 @@ function route(){
   $("#app").classList.remove("nav");
   renderAll();
 }
-function renderAll(){renderSide();renderMain();drawPeek();}
+function renderAll(){renderSide();renderMain();drawPeek();if(S.mode!=="loading"&&!S.ro)setTimeout(mktAutoApply,0);}
 
 /* ============ barra lateral ============ */
 function monogram(p){const c=el("span",{class:"chip-ic c-"+(p.color||"gray")});if(p.kind==="db")c.append(icon("db"));else c.textContent=(p.title||"·").trim().charAt(0).toUpperCase()||"·";return c;}
@@ -2945,7 +2945,7 @@ function importMetrics(list){
   (list||[]).forEach(m=>{if(!m||!(m.title||m.ext))return;
     const title=mkTitle(m);
     let r=ix.find(m);const isNew=!r;
-    if(isNew){r={id:rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};}
+    if(isNew){r={id:m.auto&&m.ext&&!/^t:/.test(m.ext)?"ig-"+String(m.ext).replace(/[^\w]/g,""):rid(),kind:"page",title,parent:d.id,order:++ord,props:{},blocks:[]};}
     else if(m.title&&(!r.title||/legenda nao coletada|^(story|post|reel|foto|carrossel) de \d\d\/\d\d|^sem legenda$/.test(norm(r.title))))r.title=title; // não troca uma legenda já revisada por outra cortada
     r.props=r.props||{};
     MKT_COLS.forEach(([k,,type])=>{const v=m[k],pr=P(k);if(!pr||v==null||v==="")return;
@@ -2967,6 +2967,18 @@ function mkSort(list){
     const old=sk.has(k)||gone.has(k)||(!!m.tk&&gone.has(m.tk)),known=!accs.size||!m.account||accs.has(norm(m.account));
     cand.push({m,k,old,on:!old&&known&&(m.format!=="Story"||m.clicks>0||/aipathology|ai pathology|\bnevo\b/.test(norm(m.title)))});});
   return{upd,cand};
+}
+// lista que o robô das redes deixou na base (d.mktAuto): entra sozinha, com a mesma conferência da importação manual
+// (o que foi desmarcado ou apagado antes não volta; story só entra com clique no link ou citando a empresa)
+function mktAutoApply(){
+  const d=contentDb(),a=d&&d.mktAuto;if(!a||!Array.isArray(a.list)||!a.ts||a.ts<=(d.mktAutoAt||0)||!mkCan()||S.mktAutoBusy)return;
+  S.mktAutoBusy=true;
+  try{const raw=a.list,byExt=new Map(raw.map(x=>[String(x.ext),x])),list=metricsFrom(raw).map(o=>Object.assign(o,{auto:true})),{upd,cand}=mkSort(list);
+    d.mktAutoAt=a.ts;d.mktAuto={ts:a.ts,n:raw.length};
+    const r=importMetrics([...upd,...cand.filter(c=>c.on).map(c=>c.m)]);
+    if(r.add)toast(`Instagram: ${r.add} ${r.add===1?"conteúdo novo entrou":"conteúdos novos entraram"} no Painel de Marketing.`);
+    if(S.panel)renderMain(true);
+  }finally{S.mktAutoBusy=false;}
 }
 function mktStage(list,from){
   if(!mkCan())return toast("Você não tem acesso à base Conteúdos do Marketing. Peça a quem administra o workspace.");
@@ -3381,7 +3393,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796218562";let newer=false;
+const BUILD="1796220478";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}

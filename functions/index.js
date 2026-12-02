@@ -10,6 +10,7 @@ const seed = require("./seed");
 const { report } = require("./status");
 const { reviewer, SCHEMA: REV_SCHEMA } = require("./review");
 const metas = require("./metas");
+const redes = require("./redes");
 const zlib = require("zlib");
 
 admin.initializeApp();
@@ -264,4 +265,34 @@ exports.metasBot = onSchedule({ schedule: "0 13 * * 1", timeZone: "America/Sao_P
     });
   } catch (e) { stat.erro = String(e.message || e).slice(0, 300); }
   await report(db, "metas", stat); logger.info("metasBot", stat);
+});
+
+// ---------- Robô das redes: três vezes ao dia lê posts e métricas do Instagram das contas da empresa ----------
+exports.redesBot = onSchedule({ schedule: "0 7,13,19 * * *", timeZone: "America/Sao_Paulo", region: "southamerica-east1", timeoutSeconds: 540, memory: "512MiB" }, async () => {
+  const db = admin.firestore(), stat = { ts: Date.now(), contas: 0, posts: 0, erros: {}, erro: "" };
+  try {
+    const client = await auth.getClient(), project = process.env.GCLOUD_PROJECT || process.env.GOOGLE_CLOUD_PROJECT, SEC = "https://secretmanager.googleapis.com/v1/projects/" + project + "/secrets/IG_TOKENS";
+    let toks;
+    try { const r = await client.request({ url: SEC + "/versions/latest:access" }); toks = JSON.parse(Buffer.from(r.data.payload.data, "base64").toString("utf8")); }
+    catch (e) { throw new Error("tokens do Instagram ainda não configurados (./tools/deploy-bot.sh token)"); }
+    const ps = await db.collection("pages").where("tpl", "==", "conteudos").get(), cd = ps.docs.map(d => d).find(d => d.data().kind === "db" && !d.data().trashed);
+    if (!cd) throw new Error("base Conteúdos não encontrada");
+    const get = async url => { const r = await gfetch(url), j = await r.json().catch(() => ({})); if (!r.ok && !j.error) j.error = { message: "instagram " + r.status }; return j; };
+    const list = []; let changed = false;
+    for (const [name, v] of Object.entries(toks)) {
+      const t = v && v.t; if (!t) continue;
+      try {
+        const a = await redes.account(get, t, 45, stat); list.push(...a.list); stat.contas++;
+        if (!v.at || Date.now() - v.at > 7 * 864e5) { // o token vale 60 dias; renova toda semana
+          const rj = await get(redes.G + "refresh_access_token?grant_type=ig_refresh_token&access_token=" + encodeURIComponent(t));
+          if (rj.access_token) { toks[name] = { t: rj.access_token, at: Date.now() }; changed = true; } else stat.erros[name] = "não renovou o token: " + String((rj.error && rj.error.message) || "sem resposta").slice(0, 120);
+        }
+      } catch (e) { stat.erros[name] = String(e.message || e).slice(0, 160); }
+    }
+    if (changed) { try { await client.request({ url: SEC + ":addVersion", method: "POST", data: { payload: { data: Buffer.from(JSON.stringify(toks)).toString("base64") } } }); } catch (e) { stat.erros.token = "não gravou o token renovado: " + String(e.message || e).slice(0, 120); } }
+    stat.posts = list.length;
+    if (list.length) await cd.ref.update({ mktAuto: { ts: Date.now(), list }, ts: Date.now(), sid: "bot" });
+    if (!stat.contas && !Object.keys(stat.erros).length) throw new Error("nenhuma conta configurada");
+  } catch (e) { stat.erro = String(e.message || e).slice(0, 300); }
+  await report(db, "redes", stat); logger.info("redesBot", stat);
 });
