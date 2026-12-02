@@ -1026,6 +1026,7 @@ function newPage(parent,kind,title){
   const sib=kids(parent);
   const p={id:rid(),kind:kind||"page",title:title||"",parent:parent||null,order:(sib.at(-1)?.order||0)+1,color:COLORS[Math.floor(Math.random()*6)],blocks:[]};
   if(kind==="db")Object.assign(p,dbDefaults());
+  else{const pp=parent&&page(parent),at=pp&&pp.kind!=="db"&&pp.autoTpl&&(pp.templates||[]).find(t=>t.id===pp.autoTpl);if(at)p.blocks=mkBlocks(at.blocks||[]);}
   save(p);
   const par=page(parent);
   if(par&&par.kind!=="db"){S.open.add(par.id);if(!(par.blocks||[]).some(b=>b.ref===p.id)){(par.blocks=par.blocks||[]).push({id:rid(),t:"page",ref:p.id});save(par);}}
@@ -1174,6 +1175,18 @@ function movePop(rect,p){
   q.addEventListener("input",draw);draw();
   pop(rect,[el("h6",null,"Mover “"+(p.title||"Sem título")+"” para"),q,list]);setTimeout(()=>q.focus(),30);
 }
+// modelos ficam guardados em quem contém a página: a base (para itens) ou a página-mãe (para subpáginas)
+function saveTpl(p,asDefault){
+  const c=page(p.parent);if(!c)return;c.templates=(c.templates||[]).filter(t=>t.from!==p.id);
+  const t={id:rid(),name:p.title||"Modelo",from:p.id,blocks:JSON.parse(JSON.stringify(p.blocks||[])).map(b=>Object.assign(b,{id:rid()}))};
+  c.templates.push(t);if(asDefault)c.autoTpl=t.id;else if(c.autoTpl&&!c.templates.some(x=>x.id===c.autoTpl))delete c.autoTpl;save(c);
+}
+function dupPage(p){
+  const sib=isRow(p)?rowsOf(page(p.parent)):kids(p.parent||null),i=sib.indexOf(p),nx=sib[i+1];
+  const c=JSON.parse(JSON.stringify(p));Object.assign(c,{id:rid(),title:(p.title||"Sem título")+" (cópia)",order:nx?((p.order||0)+(nx.order||0))/2:(p.order||0)+1,blocks:(c.blocks||[]).map(b=>Object.assign(b,{id:rid()}))});
+  ["fav","rev","botlog","ask","gdoc","gdocs","gowner","sid","src","hist","fupOut"].forEach(k=>delete c[k]);if(me)c.by=me.email;
+  save(c);toast("Página duplicada."+(kids(p.id).length?" As subpáginas não foram copiadas.":""));return c;
+}
 function pageMenu(anchor,p){
   pop(anchor,[
     mi(p.fav?"Remover dos favoritos":"Adicionar aos favoritos","star",()=>{p.fav=!p.fav;save(p);renderAll();}),
@@ -1181,7 +1194,10 @@ function pageMenu(anchor,p){
     p.kind!=="db"&&mi("Nova base de dados aqui","db",()=>go(newPage(p.id,"db").id)),
     p.kind==="db"&&!p.desc&&!S.ro&&mi("Adicionar descrição","page",()=>{S.descEdit=p.id;if(S.cur===p.id)renderMain(true);else go(p.id);}),
     S.roles&&mi("Histórico de versões","sort",()=>historyPop(anchor.getBoundingClientRect(),p)),
-    isRow(p)&&!S.ro&&mi("Salvar como modelo desta base","page",()=>{const d=page(p.parent);d.templates=d.templates||[];d.templates.push({id:rid(),name:p.title||"Modelo",blocks:JSON.parse(JSON.stringify(p.blocks||[])).map(b=>Object.assign(b,{id:rid()}))});save(d);toast("Modelo salvo. Ele aparece ao abrir um item vazio desta base.");}),
+    p.kind!=="db"&&!S.ro&&mi("Duplicar","plus",()=>go(dupPage(p).id)),
+    p.kind!=="db"&&p.parent&&!S.ro&&mi(isRow(p)?"Salvar como modelo desta base":"Salvar como modelo das subpáginas","page",()=>{saveTpl(p,false);toast(isRow(p)?"Modelo salvo. Ele aparece ao abrir um item vazio desta base.":"Modelo salvo. Ele aparece ao abrir uma subpágina vazia de “"+(page(p.parent).title||"Sem título")+"”.");}),
+    p.kind!=="db"&&p.parent&&!S.ro&&mi("Usar como modelo padrão","page",()=>{saveTpl(p,true);toast(isRow(p)?"Pronto. Todo item novo desta base já nasce com este conteúdo.":"Pronto. Toda subpágina nova de “"+(page(p.parent).title||"Sem título")+"” já nasce com este conteúdo.");}),
+    !S.ro&&p.autoTpl&&(p.templates||[]).some(t=>t.id===p.autoTpl)&&mi("Remover modelo padrão ("+((p.templates.find(t=>t.id===p.autoTpl).name||"Modelo").slice(0,24))+")","page",()=>{delete p.autoTpl;save(p);toast("Modelo padrão removido. O modelo continua disponível para escolher.");}),
     !isRow(p)&&!S.ro&&kids(p.parent||null).indexOf(p)>0&&mi("Mover para cima","sort",()=>nudgePage(p,-1)),
     !isRow(p)&&!S.ro&&kids(p.parent||null).indexOf(p)<kids(p.parent||null).length-1&&mi("Mover para baixo","sort",()=>nudgePage(p,1)),
     !isRow(p)&&!S.ro&&mi("Mover para…","chev",()=>movePop(anchor.getBoundingClientRect(),p)),
@@ -1355,10 +1371,10 @@ const TPLS=[
 const mkBlocks=list=>list.map(x=>Array.isArray(x)?{id:rid(),t:x[0],h:x[1]}:Object.assign(JSON.parse(JSON.stringify(x)),{id:rid()}));
 const isBlank=p=>!(p.blocks||[]).some(b=>b.t!=="p"||b.h);
 function tplBar(p,host){
-  if(S.ro||!isBlank(p))return null;const d=isRow(p)?page(p.parent):null,own=d&&d.templates||[];
+  if(S.ro||!isBlank(p))return null;const d=p.parent?page(p.parent):null,own=d&&d.templates||[];
   const use=list=>{p.blocks=mkBlocks(list);if(p.blocks.at(-1)?.t!=="p")p.blocks.push({id:rid(),t:"p",h:""});save(p);bar.remove();renderBlocks(host);const f=host.querySelector(".ce");if(f)setCaret(f,"end");};
   const bar=el("div",{class:"tpl"},"Começar com um modelo:",
-    own.map(t=>el("button",{class:"btn",title:"Modelo desta base",onclick:()=>use(t.blocks||[])},t.name,el("i",{title:"Excluir este modelo",role:"button","aria-label":"Excluir modelo "+t.name,onclick:e=>{e.stopPropagation();d.templates=own.filter(x=>x!==t);save(d);bar.replaceWith(tplBar(p,host)||"");}},"×"))),
+    own.map(t=>el("button",{class:"btn",title:d&&d.kind==="db"?"Modelo desta base":"Modelo desta página",onclick:()=>use(t.blocks||[])},t.name,el("i",{title:"Excluir este modelo",role:"button","aria-label":"Excluir modelo "+t.name,onclick:e=>{e.stopPropagation();d.templates=own.filter(x=>x!==t);if(d.autoTpl===t.id)delete d.autoTpl;save(d);bar.replaceWith(tplBar(p,host)||"");}},"×"))),
     TPLS.map(t=>el("button",{class:"btn",onclick:()=>use(t.b)},t.name)));
   return bar;
 }
@@ -3393,7 +3409,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796220478";let newer=false;
+const BUILD="1796244862";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}

@@ -129,6 +129,8 @@ Menu `...` de uma página, **Histórico de versões**. O app guarda o estado ant
 ## Modelos e comentários
 
 - Ao abrir uma página ou item vazio aparecem os modelos (ata, 1:1, conselho, ficha de conta). Em um item de base, `...` → **Salvar como modelo desta base** cria um modelo próprio daquela base.
+- **Duplicar**: `...` → **Duplicar** cria uma cópia da página ou do item ao lado do original (as subpáginas não são copiadas).
+- **Modelo padrão**: `...` → **Usar como modelo padrão** faz todo item novo daquela base (ou toda subpágina nova daquela página-mãe) já nascer com o conteúdo da página escolhida. **Salvar como modelo** só deixa o modelo disponível para escolher numa página vazia. Para desfazer, abra o `...` da base ou da página-mãe → **Remover modelo padrão**.
 - Toda página e item tem comentários no fim. Use `@` para citar alguém; a pessoa vê a citação na página Hoje.
 
 ## CRM comercial
