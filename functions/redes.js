@@ -68,7 +68,7 @@ function fromSheet(text) {
   const head = rows[0].map(key), col = {}; Object.entries(ALIAS).forEach(([k, names]) => { const i = head.findIndex(h => names.includes(h)); if (i >= 0) col[k] = i; });
   if (col.media_id == null || col.ts == null) return [];
   const seen = new Set(), out = [];
-  rows.slice(1).forEach(r => { const g = k => col[k] == null ? "" : String(r[col[k]] ?? "").trim(), id = g("media_id"), ts = Date.parse(g("ts").replace(/\+0000$/, "Z"));
+  rows.slice(1).forEach(r => { const g = k => col[k] == null ? "" : String(r[col[k]] ?? "").trim(), id = g("media_id"), tr = g("ts").replace(/\+0000$/, "Z").replace(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)$/, "$1T$2Z"), ts = Date.parse(tr); // sem fuso, o Windsor grava em UTC
     if (!id || !isFinite(ts) || seen.has(id)) return; seen.add(id);
     const ins = {}; [["views", "views"], ["reach", "reach"], ["likes", "likes"], ["comments", "comments"], ["shares", "shares"], ["saved", "saved"], ["follows", "follows"], ["avg", "ig_reels_avg_watch_time"], ["total", "ig_reels_video_view_total_time"]].forEach(([k, n]) => { const v = num(g(k)); if (v != null) ins[n] = v; });
     const type = g("type").toUpperCase(), product = g("product").toUpperCase();
