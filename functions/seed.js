@@ -36,7 +36,8 @@ function ensureFup(d) {
   if (st && !(st.options || []).some(o => /^sem resposta/.test(norm(o.name)))) { st.options = (st.options || []).concat([{ id: "st-semresp", name: "Sem resposta", color: "gray" }]); ch = true; }
   return { tent, ch };
 }
-function apply(pages, items, today) {
+function apply(pages, items, today, opt0) {
+  const back = !!(opt0 && opt0.backfill); // releitura de dias antigos: não conta tentativas de novo nem repete nota do mesmo dia
   const d = fundDb(pages), rep = { up: [], novo: [], voce: [], amb: [] }, out = new Map();
   if (!d) return { docs: [], rep, why: "no-db" };
   const { tent, ch: schemaChanged } = ensureFup(d);
@@ -56,7 +57,9 @@ function apply(pages, items, today) {
   const stamp = r => Object.assign(r, { ts: now, sid: "bot", by: "bot", lock: !!d.lock, acl: d.lock && Array.isArray(d.acl) ? d.acl.slice() : [] });
   const opt = re => s.st && (s.st.options || []).find(o => re.test(norm(o.name)));
   const SIG = { meeting_scheduled: /^em conversa/, materials_requested: /^em conversa/, due_diligence: /^due diligence/, term_sheet: /^term sheet/, passed: /^passou/ };
-  for (const it of (Array.isArray(items) ? items : []).slice(0, 15)) {
+  // o modelo devolve um item por conversa, inclusive as que não são de investidor: filtra antes de limitar,
+  // senão as conversas de fundo que vêm depois das primeiras ficam de fora
+  for (const it of (Array.isArray(items) ? items : []).filter(x => x && (x.investor || x.ambiguous)).slice(0, 80)) {
     const name = String(it.fund || "").trim().slice(0, 120), date = isDate(it.date) && it.date <= today ? it.date : today;
     const sum = String(it.summary || "").replace(/\s+/g, " ").trim().slice(0, 280), who = String(it.contact || "").trim().slice(0, 80), mail = String(it.email || "").trim().toLowerCase().slice(0, 120);
     const subj = String(it.subject || "").replace(/\s+/g, " ").trim().slice(0, 90);
@@ -67,12 +70,12 @@ function apply(pages, items, today) {
     const line = "[" + date + "] " + sum + (who ? " (" + who + ")" : "");
     if (r) {
       r.props = r.props || {}; const ch = [];
-      if (s.notas) { const cur = String(r.props[s.notas.id] || ""); if (!cur.includes(sum.slice(0, 40))) { r.props[s.notas.id] = (cur ? cur + "\n" : "") + line; ch.push("nota"); } }
+      if (s.notas) { const cur = String(r.props[s.notas.id] || ""); if (!cur.includes(sum.slice(0, 40)) && !(back && cur.includes("[" + date + "]"))) { r.props[s.notas.id] = (cur ? cur + "\n" : "") + line; ch.push("nota"); } }
       if (s.ult && (!isDate(r.props[s.ult.id]) || r.props[s.ult.id] < date)) { r.props[s.ult.id] = date; ch.push("última conversa"); }
       if (s.fup && isDate(it.followup) && it.followup >= today && r.props[s.fup.id] !== it.followup) { r.props[s.fup.id] = it.followup; ch.push("follow-up " + fmt(it.followup)); }
       if (s.st && SIG[it.signal]) { const os = s.st.options || [], ci = os.findIndex(o => o.id === r.props[s.st.id]), tg = opt(SIG[it.signal]), ti = tg ? os.indexOf(tg) : -1, fin = ci >= 0 && /^investiu/.test(norm(os[ci].name));
         if (tg && !fin && ti !== ci && (it.signal === "passed" || ti > ci)) { r.props[s.st.id] = tg.id; ch.push("status → " + tg.name); } }
-      touch(r, it, ch);
+      if (!back) touch(r, it, ch);
       if (ch.length) { out.set(r.id, stamp(r)); rep.up.push((r.title || name) + ": " + ch.join(", ") + (subj ? " — " + subj : "")); }
     } else {
       const n = { id: "nfb-" + rid() + rid(), kind: "page", title: name, parent: d.id, order: (Math.max(0, ...all.map(x => x.order || 0))) + 1, props: {}, blocks: [], src: "radar-seed" };
@@ -80,7 +83,7 @@ function apply(pages, items, today) {
       if (s.ult) n.props[s.ult.id] = date; if (s.notas) n.props[s.notas.id] = line.replace("] ", "] primeiro contato: ");
       if (s.fup && isDate(it.followup) && it.followup >= today) n.props[s.fup.id] = it.followup;
       const st0 = (SIG[it.signal] && opt(SIG[it.signal])) || opt(/^a conversar/) || (s.st && (s.st.options || [])[0]); if (s.st && st0) n.props[s.st.id] = st0.id;
-      touch(n, it, []);
+      if (!back) touch(n, it, []);
       stamp(n); pages.set(n.id, n); all.push(n); out.set(n.id, n); rep.novo.push(name + (subj ? " — " + subj : ""));
     }
     if (it.needs_reply) rep.voce.push("Responder " + name + (subj ? " — " + subj : ""));

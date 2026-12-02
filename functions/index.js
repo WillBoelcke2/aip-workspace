@@ -146,33 +146,35 @@ exports.seedRadar = onSchedule({ schedule: "20 6 * * *", timeZone: "America/Sao_
     const ownerName = ((ms.docs.find(d => d.id === owner) || { data: () => ({}) }).data().name) || "";
     const seen = new Set((prev.exists && prev.data().seen) || []);
     const sa = (await auth.getCredentials()).client_email, H = { Authorization: "Bearer " + await userToken(sa, owner, GMAIL) };
-    const days = new Date(today + "T12:00:00Z").getUTCDay() === 1 ? 3 : 2;
+    // uma vez só, depois da correção do limite de 15 itens: relê os últimos 14 dias, inclusive conversas já vistas
+    const back = !(prev.exists && prev.data().releitura1);
+    const days = back ? 14 : new Date(today + "T12:00:00Z").getUTCDay() === 1 ? 3 : 2;
     const G = "https://gmail.googleapis.com/gmail/v1/users/me/";
-    const lr = await gfetch(G + "threads?maxResults=60&q=" + encodeURIComponent("newer_than:" + days + "d -category:promotions -category:social -category:forums"), { headers: H });
+    const lr = await gfetch(G + "threads?maxResults=" + (back ? 200 : 60) + "&q=" + encodeURIComponent("newer_than:" + days + "d -category:promotions -category:social -category:forums"), { headers: H });
     const lj = await lr.json(); if (!lr.ok) throw new Error((lj.error && lj.error.message) || "gmail " + lr.status);
     const threads = [], marks = [];
     for (const t of lj.threads || []) {
       const tr = await gfetch(G + "threads/" + t.id + "?format=full", { headers: H }); if (!tr.ok) continue;
       const tj = await tr.json(), msgs = tj.messages || [], lastM = msgs[msgs.length - 1]; if (!lastM) continue;
-      const key = t.id + ":" + lastM.id; if (seen.has(key)) continue; marks.push(key);
+      const key = t.id + ":" + lastM.id; if (seen.has(key) && !back) continue; if (!seen.has(key)) marks.push(key);
       const hd = (m, n) => ((m.payload && m.payload.headers) || []).find(h => h.name.toLowerCase() === n) || { value: "" };
       const people = msgs.map(m => hd(m, "from").value + " " + hd(m, "to").value + " " + hd(m, "cc").value).join(" ").toLowerCase();
       const ext = (people.match(/[\w.+-]+@[\w.-]+/g) || []).filter(e => !e.endsWith("@" + DOMAIN) && !/no-?reply|notification|mailer-daemon|calendar-notification|@google\.com|@docs\.google\.com/.test(e));
       if (!ext.length) continue;
       const lastFrom = hd(lastM, "from").value.toLowerCase();
       threads.push({ dir: lastFrom.includes(owner.toLowerCase()) ? "out" : "in", lastDate: new Date(+lastM.internalDate || Date.now()).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }), id: t.id, subject: hd(msgs[0], "subject").value.slice(0, 140), msgs: msgs.slice(-2).map(m => ({ date: new Date(+m.internalDate || Date.now()).toISOString().slice(0, 10), from: hd(m, "from").value.slice(0, 120), to: hd(m, "to").value.slice(0, 160), text: clean(bodyText(m.payload) || m.snippet).slice(0, 1400) })) });
-      if (threads.length >= 40) break;
+      if (threads.length >= (back ? 140 : 40)) break;
     }
     stat.conversas = threads.length;
     let items = [];
     for (let i = 0; i < threads.length; i += 20) { const g = await gemini(seed.prompt(threads.slice(i, i + 20), seed.fundList(pages), today, ownerName)); stat.modelo = g.model; items = items.concat(Array.isArray(g.items) ? g.items : []); }
     const tmeta = new Map(threads.map(t => [t.id, t]));
     items.forEach(it => { const m = tmeta.get(String(it.thread || "").replace(/^thread\s+/, "")); if (m) { it.dir = m.dir; it.lastDate = m.lastDate; } });
-    const res = seed.apply(pages, items, today);
+    const res = seed.apply(pages, items, today, { backfill: back }); if (back) stat.releitura = days + " dias";
     stat.atualizados = res.rep.up.length; stat.novos = res.rep.novo.length;
     const docs = res.docs.concat([seed.reportPage(pages, res, today, threads.length + (threads.length === 1 ? " conversa externa lida." : " conversas externas lidas."))]);
     const batch = db.batch(); docs.forEach(d => batch.set(db.collection("pages").doc(d.id), d)); await batch.commit();
-    await stRef.set(Object.assign({}, stat, { seen: [...seen, ...marks].slice(-800) }));
+    await stRef.set(Object.assign({}, stat, { releitura1: true, seen: [...seen, ...marks].slice(-800) }));
   } catch (e) { stat.erro = String(e.message || e).slice(0, 300); await stRef.set(stat, { merge: true }); }
   await report(db, "seed", stat);
   logger.info("seedRadar", stat);
