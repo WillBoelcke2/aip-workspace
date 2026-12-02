@@ -355,3 +355,7 @@ Toda segunda às 13h o robô lê a apresentação mais recente do report semanal
 - Para rodar fora de hora: `./tools/deploy-bot.sh run redes`.
 - Contas de terceiros (fonte "Público") continuam pela importação manual.
 - Sem token da Meta, o robô lê a planilha que o Windsor.ai atualiza todo dia no Drive do dono do workspace. A planilha precisa ter "WSP Instagram" no nome e as colunas media_id e timestamp; as demais (legenda, link, tipo, visualizações, alcance, curtidas, comentários, envios, salvamentos, seguidores, tempos do reel, usuário) são aproveitadas quando existem.
+
+## Página compartilhada dentro de uma área restrita
+
+Quando alguém recebe acesso a uma página (ou base) que fica dentro de uma área que essa pessoa não vê, a página aparece para ela na barra lateral, na seção **Compartilhadas com você**, com as subpáginas a que ela também tem acesso. A página-mãe continua invisível. Também aparece na busca e abre por link.

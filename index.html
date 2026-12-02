@@ -928,7 +928,11 @@ const COLORS=["mint","mist","yellow","orange","pink","purple","gray"];
 const page=id=>S.pages.get(id);
 const kids=id=>[...S.pages.values()].filter(p=>(p.parent||null)===(id||null)&&!p.trashed).sort((a,b)=>(a.order||0)-(b.order||0));
 const isRow=p=>!!(p&&p.parent&&page(p.parent)?.kind==="db");
-function alive(p){let n=p,i=0;while(n&&i++<40){if(n.trashed)return false;if(!n.parent)return true;n=page(n.parent);}return false;}
+// página compartilhada diretamente com a pessoa (restrita e com o e-mail dela na lista)
+const sharedWithMe=p=>!!(p&&me&&p.lock&&(p.acl||[]).some(x=>String(x).toLowerCase()===String(me.email).toLowerCase()));
+// a página-mãe pode existir e não ser legível para quem não tem acesso a ela: nesse caso a página compartilhada continua valendo
+function alive(p){let n=p,i=0;while(n&&i++<40){if(n.trashed)return false;if(!n.parent)return true;const q=page(n.parent);if(!q)return !S.admin&&sharedWithMe(n);n=q;}return false;}
+const sharedRoots=()=>S.admin||!me?[]:[...S.pages.values()].filter(p=>p.parent&&!p.trashed&&!page(p.parent)&&sharedWithMe(p)).sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"pt-BR"));
 function path(p){const out=[];let n=p,i=0;while(n&&i++<40){out.unshift(n);n=n.parent?page(n.parent):null;}return out;}
 
 // desfazer / refazer: guarda o estado anterior de cada documento a cada gravação
@@ -1122,6 +1126,9 @@ function renderSide(){
   if(quick.length){wrap.append(el("div",{class:"sec"},"Atalhos"));quick.forEach(x=>wrap.append(x));}
   const favs=[...S.pages.values()].filter(p=>p.fav&&alive(p));
   if(favs.length){wrap.append(el("div",{class:"sec"},"Favoritos"));favs.forEach(p=>wrap.append(node(p,0,true)));}
+  const shared=sharedRoots();
+  if(shared.length){wrap.append(el("div",{class:"sec",title:"Páginas restritas a que você recebeu acesso, dentro de áreas que você não vê"},"Compartilhadas com você"));
+    (function walk(list,d){list.forEach(p=>{wrap.append(node(p,d));if(S.open.has(p.id)&&p.kind!=="db")walk(kids(p.id),d+1);});})(shared,0);}
   wrap.append(el("div",{class:"sec"},"Páginas"));
   const roots=kids(null);
   if(!roots.length)wrap.append(el("div",{class:"none"},S.mode==="loading"?"Carregando…":"Nenhuma página ainda."));
@@ -3409,7 +3416,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796244862";let newer=false;
+const BUILD="1796245050";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
