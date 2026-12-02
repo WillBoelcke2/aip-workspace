@@ -45,13 +45,16 @@ function apply(pages, items, today, opt0) {
   const stNow = r => norm(((s.st && (s.st.options || []).find(o => o.id === (r.props || {})[s.st.id])) || {}).name || ""), closed = r => /^(passou|sem fit|investiu|sem resposta)/.test(stNow(r));
   const touch = (r, it, ch) => { // direção da última mensagem da conversa: "out" = enviada pelo dono, "in" = recebida
     if (!isDate(it.lastDate) || closed(r)) return;
-    if (it.dir === "out" && r.fupOut !== it.lastDate) {
-      const n = (+r.props[tent.id] || 0) + 1; r.props[tent.id] = n; r.fupOut = it.lastDate;
+    // hadIn = o fundo respondeu nessa conversa antes das últimas mensagens enviadas: a contagem recomeça dali (outRun = dias com envio depois da resposta)
+    const fresh = it.hadIn && it.outRun > 0, prev = +r.props[tent.id] || 0;
+    if (back && !(it.dir === "out" && fresh && prev !== it.outRun) && !(it.dir === "in" && prev > 0)) return;
+    if (it.dir === "out" && (r.fupOut !== it.lastDate || (fresh && prev !== it.outRun))) {
+      const n = fresh ? it.outRun : Math.max(prev + 1, it.outRun || 0); r.props[tent.id] = n; r.fupOut = it.lastDate;
       if (s.fup && !(isDate(it.followup) && it.followup >= today)) r.props[s.fup.id] = addDays(it.lastDate, 7);
       ch.push("tentativa " + n + " de " + STRIKES + (s.fup ? ", próximo follow-up " + fmt(r.props[s.fup.id]) : ""));
     } else if (it.dir === "in") {
       if ((+r.props[tent.id] || 0) > 0) { r.props[tent.id] = 0; ch.push("respondeu, tentativas zeradas"); }
-      if (s.fup && isDate(r.props[s.fup.id]) && !(isDate(it.followup) && it.followup >= today)) { delete r.props[s.fup.id]; ch.push("follow-up concluído"); }
+      if (!back && s.fup && isDate(r.props[s.fup.id]) && !(isDate(it.followup) && it.followup >= today)) { delete r.props[s.fup.id]; ch.push("follow-up concluído"); }
     }
   };
   const stamp = r => Object.assign(r, { ts: now, sid: "bot", by: "bot", lock: !!d.lock, acl: d.lock && Array.isArray(d.acl) ? d.acl.slice() : [] });
@@ -75,7 +78,7 @@ function apply(pages, items, today, opt0) {
       if (s.fup && isDate(it.followup) && it.followup >= today && r.props[s.fup.id] !== it.followup) { r.props[s.fup.id] = it.followup; ch.push("follow-up " + fmt(it.followup)); }
       if (s.st && SIG[it.signal]) { const os = s.st.options || [], ci = os.findIndex(o => o.id === r.props[s.st.id]), tg = opt(SIG[it.signal]), ti = tg ? os.indexOf(tg) : -1, fin = ci >= 0 && /^investiu/.test(norm(os[ci].name));
         if (tg && !fin && ti !== ci && (it.signal === "passed" || ti > ci)) { r.props[s.st.id] = tg.id; ch.push("status → " + tg.name); } }
-      if (!back) touch(r, it, ch);
+      touch(r, it, ch);
       if (ch.length) { out.set(r.id, stamp(r)); rep.up.push((r.title || name) + ": " + ch.join(", ") + (subj ? " — " + subj : "")); }
     } else {
       const n = { id: "nfb-" + rid() + rid(), kind: "page", title: name, parent: d.id, order: (Math.max(0, ...all.map(x => x.order || 0))) + 1, props: {}, blocks: [], src: "radar-seed" };
@@ -88,6 +91,10 @@ function apply(pages, items, today, opt0) {
     }
     if (it.needs_reply) rep.voce.push("Responder " + name + (subj ? " — " + subj : ""));
   }
+  // fundo encerrado (passou, sem fit, investiu, sem resposta) não tem próximo follow-up nem tentativas em aberto
+  if (s.fup) all.forEach(r => { if (!closed(r)) return; const pp = r.props || {}; let ch = false;
+    if (pp[s.fup.id]) { delete pp[s.fup.id]; ch = true; } if (+pp[tent.id] > 0) { pp[tent.id] = 0; ch = true; }
+    if (ch) { const was = out.has(r.id); out.set(r.id, stamp(r)); if (!was) rep.up.push((r.title || "") + ": fundo encerrado, follow-up removido"); } });
   // 3 tentativas sem retorno e mais uma semana de espera: sai do funil (só nas fases iniciais; fase avançada vira alerta)
   const lost = s.st && (s.st.options || []).find(o => /^sem resposta/.test(norm(o.name)));
   if (s.fup && s.st) all.forEach(r => { const n = +((r.props || {})[tent.id]) || 0, f = (r.props || {})[s.fup.id];
