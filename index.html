@@ -1912,6 +1912,8 @@ function normRow(p){
   if(d!==taskDb()){
     // fora de Tarefas: quem cria é o dono. Responsável vazio recebe quem criou; a área (d.areaByTeam) vem da equipe do responsável
     const rp=ps.find(x=>x.type==="person"&&/^respons[aá]vel$/i.test(String(x.name||"").trim()));
+    // dono fixo por área (d.ownerByOption): quando a opção escolhida tem um responsável definido, ele vale antes de quem criou
+    const ob=d.ownerByOption;if(ob&&rp&&empty(p.props[rp.id])&&ob.map&&ob.map[p.props[ob.prop]])p.props[rp.id]=ob.map[p.props[ob.prop]];
     if(rp&&empty(p.props[rp.id])&&p.by){const mk=(S.members||[]).find(m=>m&&String(m.email||m.id||"").toLowerCase()===String(p.by).toLowerCase()),o=mk&&(rp.options||[]).find(z=>norm(z.name)===norm(mk.name));if(o)p.props[rp.id]=o.id;}
     const ab=d.areaByTeam;if(ab&&ab.prop&&rp&&p.props[rp.id]&&empty(p.props[ab.prop])){const t=teamOfName(((rp.options||[]).find(z=>z.id===p.props[rp.id])||{}).name),v=t&&ab.map&&ab.map[t.id];if(v)p.props[ab.prop]=v;}
     return;
@@ -3445,7 +3447,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796389219";let newer=false;
+const BUILD="1796389824";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
