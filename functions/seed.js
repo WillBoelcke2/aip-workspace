@@ -76,7 +76,7 @@ function apply(pages, items, today, opt0) {
       if (s.notas) { const cur = String(r.props[s.notas.id] || ""); if (!cur.includes(sum.slice(0, 40)) && !(back && cur.includes("[" + date + "]"))) { r.props[s.notas.id] = (cur ? cur + "\n" : "") + line; ch.push("nota"); } }
       if (s.ult && (!isDate(r.props[s.ult.id]) || r.props[s.ult.id] < date)) { r.props[s.ult.id] = date; ch.push("última conversa"); }
       if (s.fup && isDate(it.followup) && it.followup >= today && r.props[s.fup.id] !== it.followup) { r.props[s.fup.id] = it.followup; ch.push("follow-up " + fmt(it.followup)); }
-      if (s.st && SIG[it.signal]) { const os = s.st.options || [], ci = os.findIndex(o => o.id === r.props[s.st.id]), tg = opt(SIG[it.signal]), ti = tg ? os.indexOf(tg) : -1, fin = ci >= 0 && /^investiu/.test(norm(os[ci].name));
+      if (s.st && SIG[it.signal]) { const os = s.st.options || [], ci = os.findIndex(o => o.id === r.props[s.st.id]), tg = opt(SIG[it.signal]), ti = tg ? os.indexOf(tg) : -1, fin = ci >= 0 && /^(investiu|passou|sem fit)/.test(norm(os[ci].name)); // quem disse não fica fora desta rodada: o robô não reabre
         if (tg && !fin && ti !== ci && (it.signal === "passed" || ti > ci)) { r.props[s.st.id] = tg.id; ch.push("status → " + tg.name); } }
       touch(r, it, ch);
       if (ch.length) { out.set(r.id, stamp(r)); rep.up.push((r.title || name) + ": " + ch.join(", ") + (subj ? " — " + subj : "")); }
