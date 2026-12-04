@@ -961,7 +961,7 @@ function undoStep(from,to,msg){
   toast(msg);
 }
 const undo=()=>undoStep(UNDO,REDO,"Alteração desfeita."),redo=()=>undoStep(REDO,UNDO,"Alteração refeita.");
-function save(p){record(p);if(p.kind==="page"&&p.parent)slaFill(p);p.ts=Date.now();p.sid=S.sid;if(me)p.by=me.email;if(typeof p.lock!=="boolean"){const par=p.parent&&page(p.parent);p.lock=!!(par&&par.lock);p.acl=par&&par.lock&&Array.isArray(par.acl)?par.acl.slice():[];}if(!Array.isArray(p.acl))p.acl=[];S.pages.set(p.id,p);queue(p.id);}
+function save(p){record(p);if(p.kind==="page"&&p.parent){normRow(p);slaFill(p);}p.ts=Date.now();p.sid=S.sid;if(me)p.by=me.email;if(typeof p.lock!=="boolean"){const par=p.parent&&page(p.parent);p.lock=!!(par&&par.lock);p.acl=par&&par.lock&&Array.isArray(par.acl)?par.acl.slice():[];}if(!Array.isArray(p.acl))p.acl=[];S.pages.set(p.id,p);queue(p.id);}
 function queue(id,now){dirty.add(id);status();clearTimeout(timers.get(id));timers.set(id,setTimeout(()=>flush(id),now?0:650));}
 function flush(id){
   timers.delete(id);
@@ -1895,6 +1895,26 @@ function metaRevPanel(d,o={}){
       el("button",{class:"btn",onclick:()=>{it.estado="rejeitada";it.por=me?me.email:"";redraw();}},"Recusar"),el("button",{class:"btn pri",onclick:()=>{metaRevApply(d,it);redraw();}},"Aceitar")))));
   if(open.length>1)box.append(el("div",{class:"rf"},el("span",null,""),el("button",{class:"btn line",onclick:()=>{open.forEach(it=>metaRevApply(d,it));redraw();toast(pl(open.length,"meta atualizada","metas atualizadas")+".");}},"Aceitar todas")));
   return box;
+}
+/* regras de integridade: item de base nunca fica sem status; tarefa nunca fica sem responsável, equipe e prazo.
+   Rodam em todo salvamento feito no app, então o que nasce incompleto é completado na hora e nada some dos quadros. */
+function teamOfName(name){
+  const t=teamDb();if(!t||!name)return null;const ps=props(t),mp=ps.find(p=>p.key==="members")||ps.find(p=>p.type==="multi"),lp=ps.find(p=>p.type==="person"),n=norm(name),rows=kids(t.id).filter(x=>x.title);
+  const nm=(p,id)=>norm(((p&&p.options||[]).find(o=>o.id===id)||{}).name||""),leads=r=>!!lp&&nm(lp,r.props?.[lp.id])===n,isIn=r=>!!mp&&(r.props?.[mp.id]||[]).some(id=>nm(mp,id)===n),top=r=>norm(r.title)==="lideranca";
+  return rows.find(r=>leads(r)&&!top(r))||rows.find(r=>isIn(r)&&!top(r))||rows.find(r=>leads(r)||isIn(r))||null;
+}
+function normRow(p){
+  const d=p&&p.parent&&page(p.parent);if(!d||d.kind!=="db"||p.trashed)return;p.props=p.props||{};const ps=props(d);
+  ps.forEach(x=>{if(x.type==="status"&&(x.options||[]).length&&!p.props[x.id])p.props[x.id]=x.options[0].id;});
+  if(d!==taskDb())return;
+  const who=ps.find(x=>x.type==="person"),tr=teamRel(d),due=dueProp(d),st=ps.find(x=>x.type==="status"),byName=n=>n&&(who.options||[]).find(o=>norm(o.name)===norm(n));
+  if(who&&!p.props[who.id]){ // líder da equipe da tarefa; sem equipe, quem criou; por fim, quem está mexendo
+    const team=tr&&page((p.props[tr.id]||[])[0]),tp=team?props(teamDb()).find(x=>x.type==="person"):null,lead=tp&&byName(((tp.options||[]).find(o=>o.id===team.props?.[tp.id])||{}).name);
+    const mk=(S.members||[]).find(m=>m&&p.by&&String(m.email||m.id||"").toLowerCase()===String(p.by).toLowerCase()),o=lead||byName(mk&&mk.name)||whoAmI(who.options||[]);
+    if(o){p.props[who.id]=o.id;p.asg=Object.assign({},p.asg,{[who.id]:{by:"regra",name:"Regra do workspace",ts:Date.now()}});}
+  }
+  if(tr&&!(p.props[tr.id]||[]).length&&who&&p.props[who.id]){const t=teamOfName(((who.options||[]).find(o=>o.id===p.props[who.id])||{}).name);if(t)p.props[tr.id]=[t.id];}
+  if(due&&!p.props[due.id]&&!/conclu|cancel/.test(norm(((st&&st.options||[]).find(o=>o.id===p.props[st.id])||{}).name||"")))p.props[due.id]=slaAdd(slaS(new Date()),7,false);
 }
 /* SLA: as regras ficam na própria base (d.sla). O prazo é a data de início mais n dias (úteis ou corridos); n pode variar pela combinação de opções do item */
 const slaD=s=>{const a=String(s).slice(0,10).split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12);};
@@ -3416,7 +3436,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796245050";let newer=false;
+const BUILD="1796387972";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}

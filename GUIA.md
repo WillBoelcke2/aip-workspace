@@ -359,3 +359,15 @@ Toda segunda às 13h o robô lê a apresentação mais recente do report semanal
 ## Página compartilhada dentro de uma área restrita
 
 Quando alguém recebe acesso a uma página (ou base) que fica dentro de uma área que essa pessoa não vê, a página aparece para ela na barra lateral, na seção **Compartilhadas com você**, com as subpáginas a que ela também tem acesso. A página-mãe continua invisível. Também aparece na busca e abre por link.
+
+## Regras de integridade
+
+O workspace completa sozinho o que não pode ficar em branco, para nada sumir dos quadros e das listas:
+
+- **Status**: em qualquer base com campo de status, item sem status recebe a primeira opção (em Tarefas, "A fazer").
+- **Tarefas, responsável**: tarefa sem responsável vai para o líder da equipe da tarefa; sem equipe, para quem criou.
+- **Tarefas, equipe**: tarefa sem equipe recebe a equipe do responsável (a que ele lidera; senão, a primeira de que faz parte).
+- **Tarefas, prazo**: tarefa aberta sem prazo recebe prazo de 7 dias.
+- **Robô de atas**: a tarefa vai para a equipe de quem faz. A equipe do título da reunião só vale quando o responsável faz parte dela.
+
+As regras valem a cada salvamento. Se alguém apagar o status ou o responsável de uma tarefa, o valor padrão volta.

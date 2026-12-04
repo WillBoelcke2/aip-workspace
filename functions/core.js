@@ -111,7 +111,11 @@ function workspace(pages, members) {
         if (ap && help.length) r.props[ap.id] = help.join(", ");
         if (du) r.props[du.id] = due(x.title + " " + x.desc, a.date);
         if (st && st.options && st.options[0]) r.props[st.id] = st.options[0].id;
-        const tm2 = tm || (tdb && o ? pickTeam(kids(tdb.id), props(tdb).find(p => p.key === "members") || props(tdb).find(p => p.type === "multi"), o.name, a.guests.map(g => (who(g.name, a.guests, opts) || {}).name || g.name)) : null);
+        // a tarefa vai para a equipe de quem faz: a equipe do título da reunião só vale quando o responsável faz parte dela
+        const mprop = tdb && (props(tdb).find(p => p.key === "members") || props(tdb).find(p => p.type === "multi"));
+        const ot = tdb && o ? pickTeam(kids(tdb.id), mprop, o.name, a.guests.map(g => (who(g.name, a.guests, opts) || {}).name || g.name)) : null;
+        const inTm = tm && o && mprop && ((tm.props || {})[mprop.id] || []).some(id => norm(((mprop.options || []).find(z => z.id === id) || {}).name || "") === norm(o.name));
+        const tm2 = tm && (inTm || !ot) ? tm : (ot || tm);
         if (rel) r.props[rel.id] = [mid]; if (tr && tm2) r.props[tr.id] = [tm2.id];
         out.push(r); novas++;
       });
