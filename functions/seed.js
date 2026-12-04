@@ -81,7 +81,7 @@ function apply(pages, items, today, opt0) {
       touch(r, it, ch);
       if (ch.length) { out.set(r.id, stamp(r)); rep.up.push((r.title || name) + ": " + ch.join(", ") + (subj ? " — " + subj : "")); }
     } else {
-      const n = { id: "nfb-" + rid() + rid(), kind: "page", title: name, parent: d.id, order: (Math.max(0, ...all.map(x => x.order || 0))) + 1, props: {}, blocks: [], src: "radar-seed" };
+      const n = { id: "nfb-" + rid() + rid(), kind: "page", title: name, parent: d.id, order: (Math.max(0, ...all.map(x => x.order || 0))) + 1, props: JSON.parse(JSON.stringify(d.defaults || {})), blocks: [], src: "radar-seed" }; // padrões da base, como o responsável fixo
       if (s.contato && who) n.props[s.contato.id] = who; if (s.email && mail) n.props[s.email.id] = mail;
       if (s.ult) n.props[s.ult.id] = date; if (s.notas) n.props[s.notas.id] = line.replace("] ", "] primeiro contato: ");
       if (s.fup && isDate(it.followup) && it.followup >= today) n.props[s.fup.id] = it.followup;

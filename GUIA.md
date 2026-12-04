@@ -370,4 +370,6 @@ O workspace completa sozinho o que não pode ficar em branco, para nada sumir do
 - **Tarefas, prazo**: tarefa aberta sem prazo recebe prazo de 7 dias.
 - **Robô de atas**: a tarefa vai para a equipe de quem faz. A equipe do título da reunião só vale quando o responsável faz parte dela.
 
+- **Outras bases**: quem cria é o dono. Se a base tem o campo Responsável e ele fica vazio, recebe quem criou o item. Uma base pode ter padrões fixos (por exemplo, todo fundo do CRM de Fundos tem o mesmo responsável) e uma regra de área pela equipe do responsável; hoje quem configura isso é o administrador.
+
 As regras valem a cada salvamento. Se alguém apagar o status ou o responsável de uma tarefa, o valor padrão volta.
