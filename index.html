@@ -2053,7 +2053,17 @@ function slaStrip(d){
 function control(row,pr,d,inTable){
   const v=val(row,pr),ro=S.ro;
   if(pr.type==="checkbox")return el("input",{type:"checkbox",class:"cb",checked:!!v,disabled:ro,"aria-label":pr.name,onchange:e=>{setVal(row,pr,e.target.checked||null);refreshDb();}});
-  if(pr.type==="date")return el("input",{type:"date",class:"cell"+(v?"":" nodate"),value:v||"",disabled:ro,"aria-label":pr.name,onchange:e=>{setVal(row,pr,e.target.value);refreshDb();}});
+  // data: a cada tecla o navegador já entrega uma data inteira (ano 0002, 0020, 0202; ou o mês trocado antes do dia).
+  // Digitando, só grava ao sair do campo ou no Enter, e nunca com o ano pela metade. Pelo calendário, grava na hora, como antes.
+  if(pr.type==="date"){let typed=false;const half=x=>!!x&&+x.slice(0,4)<1900;
+    const i=el("input",{type:"date",class:"cell"+(v?"":" nodate"),value:v||"",disabled:ro,"aria-label":pr.name});
+    i.addEventListener("keydown",e=>{if(e.key==="Enter"){i.blur();return;}if(/^\d$/.test(e.key)||e.key==="Backspace"||e.key==="Delete"||e.key==="ArrowUp"||e.key==="ArrowDown")typed=true;});
+    i.addEventListener("change",()=>{const x=i.value;if(typed||half(x))return;setVal(row,pr,x);refreshDb();});
+    i.addEventListener("blur",()=>{if(!i.isConnected)return;let x=i.value;if(half(x))x=i.value=val(row,pr)||"";if(!typed)return;typed=false;
+      if(x===(val(row,pr)||""))return;setVal(row,pr,x);i.classList.toggle("nodate",!x);
+      // redesenha depois do clique, e só se o foco não foi para outro campo ou botão
+      setTimeout(()=>{const a=document.activeElement;if(!a||a===document.body)refreshDb();},250);});
+    return i;}
   if(pr.type==="relation"){const ids=relIds(row,pr);
     const c=el("div",{class:"cell rel"},ids.map(relTag),!ro&&el("button",{class:"reladd",title:"Vincular "+pr.name,"aria-label":"Vincular "+pr.name,onclick:e=>{e.stopPropagation();relPop(e.currentTarget,row,pr,d);}},icon("plus")),
       !ids.length&&!inTable&&ro&&el("span",{style:{color:"var(--faint)"}},"Vazio"));
@@ -3532,7 +3542,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1797529365";let newer=false;
+const BUILD="1797540474";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
