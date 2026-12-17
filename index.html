@@ -455,6 +455,7 @@ td:hover .reladd,.pval .reladd,.reladd:focus-visible{opacity:1}
 .gres .mi{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .gres .mi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gres .mi small{margin:0;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;font-size:13px;margin-bottom:8px}.play>span{flex:1;min-width:220px}.play .late{font-style:normal;color:#C22848;font-weight:600}.play .btn{text-decoration:none}
 .missing{color:#96600A;background:#FFF6E5;border-radius:var(--r-s);padding:8px 12px;font-size:13px;margin-bottom:8px}
 .card .pend{color:#96600A;font-size:12px}
 .col-h em{font-style:normal;color:var(--muted);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
@@ -1185,14 +1186,25 @@ function movePop(rect,p){
 // modelos ficam guardados em quem contém a página: a base (para itens) ou a página-mãe (para subpáginas)
 function saveTpl(p,asDefault){
   const c=page(p.parent);if(!c)return;c.templates=(c.templates||[]).filter(t=>t.from!==p.id);
-  const t={id:rid(),name:p.title||"Modelo",from:p.id,blocks:JSON.parse(JSON.stringify(p.blocks||[])).map(b=>Object.assign(b,{id:rid()}))};
+  const t={id:rid(),name:p.title||"Modelo",from:p.id,blocks:selfOut(JSON.parse(JSON.stringify(p.blocks||[])).map(b=>Object.assign(b,{id:rid()})),p.id)};
   c.templates.push(t);if(asDefault)c.autoTpl=t.id;else if(c.autoTpl&&!c.templates.some(x=>x.id===c.autoTpl))delete c.autoTpl;save(c);
 }
 function dupPage(p){
-  const sib=isRow(p)?rowsOf(page(p.parent)):kids(p.parent||null),i=sib.indexOf(p),nx=sib[i+1];
-  const c=JSON.parse(JSON.stringify(p));Object.assign(c,{id:rid(),title:(p.title||"Sem título")+" (cópia)",order:nx?((p.order||0)+(nx.order||0))/2:(p.order||0)+1,blocks:(c.blocks||[]).map(b=>Object.assign(b,{id:rid()}))});
-  ["fav","rev","botlog","ask","gdoc","gdocs","gowner","sid","src","hist","fupOut"].forEach(k=>delete c[k]);if(me)c.by=me.email;
-  save(c);toast("Página duplicada."+(kids(p.id).length?" As subpáginas não foram copiadas.":""));return c;
+  // a cópia leva tudo que está dentro da página (subpáginas, bases em linha e seus itens). Cada peça ganha um id novo e as referências
+  // internas (tabelas embutidas, links, relações, filtros) passam a apontar para a cópia. Antes, a cópia mostrava as tabelas do original
+  const sib=isRow(p)?rowsOf(page(p.parent)):kids(p.parent||null),i=sib.indexOf(p),nx=sib[i+1],map=new Map();
+  (function walk(x){map.set(x.id,rid());kids(x.id).forEach(walk);})(p);
+  if(map.size>800){toast("Esta página tem "+(map.size-1)+" itens dentro. É muita coisa para duplicar de uma vez: duplique as partes de que precisa.");return p;}
+  const fix=v=>typeof v==="string"?(map.get(v)||v):Array.isArray(v)?v.map(fix):v;let top=null;
+  map.forEach((nid,oid)=>{const x=page(oid),c=JSON.parse(JSON.stringify(x)),root=x===p;
+    c.id=nid;if(root){c.title=(p.title||"Sem título")+" (cópia)";c.order=nx?((p.order||0)+(nx.order||0))/2:(p.order||0)+1;}else c.parent=map.get(x.parent);
+    c.blocks=(c.blocks||[]).map(b=>{b.id=rid();if(b.ref)b.ref=fix(b.ref);(b.v&&b.v.filters||[]).forEach(f=>{f.value=fix(f.value);});return b;});
+    if(c.props)Object.keys(c.props).forEach(k=>{c.props[k]=fix(c.props[k]);});
+    if(c.schema)(c.schema.props||[]).forEach(pr=>{if(pr.db)pr.db=fix(pr.db);});
+    ["fav","rev","botlog","ask","gdoc","gdocs","gowner","sid","src","hist","fupOut","pk","pauto"].forEach(k=>delete c[k]);
+    if(!root)["tpl","play","bots","mktAt","mktSkip","mktAuto","mktAutoAt"].forEach(k=>delete c[k]); // a cópia de uma base especial é uma base comum
+    if(me)c.by=me.email;save(c);if(root)top=c;});
+  const n=map.size-1;toast(n?"Página duplicada com tudo que havia dentro ("+n+(n===1?" item":" itens")+").":"Página duplicada.");return top;
 }
 function pageMenu(anchor,p){
   pop(anchor,[
@@ -1376,10 +1388,14 @@ const TPLS=[
   {name:"Reunião de conselho",b:[["h2","Resumo executivo"],["p",""],["h2","Indicadores"],["ul","Receita e pipeline"],["ul","Caixa e runway"],["ul","Produto e regulatório"],["h2","Temas para deliberação"],["ol",""],["h2","Decisões e encaminhamentos"],["todo",""]]},
   {name:"Ficha de conta",b:[["h2","Contexto"],["p",""],["h2","Contatos"],["ul",""],["h2","Proposta e condições"],["p",""],["h2","Histórico"],["ul",""],["h2","Próximo passo"],["todo",""]]}];
 const mkBlocks=list=>list.map(x=>Array.isArray(x)?{id:rid(),t:x[0],h:x[1]}:Object.assign(JSON.parse(JSON.stringify(x)),{id:rid()}));
+// visão embutida "deste item": no modelo o filtro guarda SELF; ao criar o item, SELF vira o id dele (ex.: as tarefas de implantação do próprio cliente)
+const SELF="$self";
+const selfIn=(blocks,id)=>{blocks.forEach(b=>(b.v&&b.v.filters||[]).forEach(f=>{if(f.value===SELF)f.value=id;}));return blocks;};
+const selfOut=(blocks,id)=>{blocks.forEach(b=>(b.v&&b.v.filters||[]).forEach(f=>{if(f.value===id)f.value=SELF;}));return blocks;};
 const isBlank=p=>!(p.blocks||[]).some(b=>b.t!=="p"||b.h);
 function tplBar(p,host){
   if(S.ro||!isBlank(p))return null;const d=p.parent?page(p.parent):null,own=d&&d.templates||[];
-  const use=list=>{p.blocks=mkBlocks(list);if(p.blocks.at(-1)?.t!=="p")p.blocks.push({id:rid(),t:"p",h:""});save(p);bar.remove();renderBlocks(host);const f=host.querySelector(".ce");if(f)setCaret(f,"end");};
+  const use=list=>{p.blocks=selfIn(mkBlocks(list),p.id);if(p.blocks.at(-1)?.t!=="p")p.blocks.push({id:rid(),t:"p",h:""});save(p);bar.remove();renderBlocks(host);const f=host.querySelector(".ce");if(f)setCaret(f,"end");};
   const bar=el("div",{class:"tpl"},"Começar com um modelo:",
     own.map(t=>el("button",{class:"btn",title:d&&d.kind==="db"?"Modelo desta base":"Modelo desta página",onclick:()=>use(t.blocks||[])},t.name,el("i",{title:"Excluir este modelo",role:"button","aria-label":"Excluir modelo "+t.name,onclick:e=>{e.stopPropagation();d.templates=own.filter(x=>x!==t);if(d.autoTpl===t.id)delete d.autoTpl;save(d);bar.replaceWith(tplBar(p,host)||"");}},"×"))),
     TPLS.map(t=>el("button",{class:"btn",onclick:()=>use(t.b)},t.name)));
@@ -1692,7 +1708,75 @@ const rowsOf=d=>kids(d.id);
 const curView=d=>S.ev&&S.ev.d===d.id?S.ev.v:(d.views.find(v=>v.id===S.view[d.id])||d.views[0]);
 const fmtDate=v=>v&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split("-").reverse().join("/"):"";
 const val=(row,pr)=>pr.type==="title"?row.title:row.props?.[pr.id];
-function setVal(row,pr,v){if(pr.type==="title"){row.title=v||"";}else{row.props=row.props||{};if(pr.type==="person"&&v&&row.props[pr.id]!==v)stamp(row,pr.id);if(pr.type==="relation"&&Array.isArray(v)&&v.length&&page(pr.db)?.tpl==="equipes"&&String(v)!==String(row.props[pr.id]||""))stamp(row,pr.id);if(v==null||v===""||(Array.isArray(v)&&!v.length))delete row.props[pr.id];else row.props[pr.id]=v;}save(row);}
+function setVal(row,pr,v){if(pr.type==="title"){row.title=v||"";}else{row.props=row.props||{};if(pr.type==="person"&&v&&row.props[pr.id]!==v)stamp(row,pr.id);if(pr.type==="relation"&&Array.isArray(v)&&v.length&&page(pr.db)?.tpl==="equipes"&&String(v)!==String(row.props[pr.id]||""))stamp(row,pr.id);if(v==null||v===""||(Array.isArray(v)&&!v.length))delete row.props[pr.id];else row.props[pr.id]=v;}playPre(row,pr);save(row);playPost(row,pr,v);}
+/* Plano de implantação. A base de clientes guarda o roteiro (d.play: base das tarefas, semanas até o go-live e a lista de itens).
+   As tarefas de todos os clientes ficam em uma base só, ligadas ao cliente. O prazo de cada uma é uma data do cliente
+   (D0 assinatura, GL go-live, VC vencimento do contrato) mais n dias. Prazo ajustado à mão não é recalculado */
+const playTasks=d=>{const t=d&&d.kind==="db"&&d.play&&page(d.play.db);return t&&t.kind==="db"&&alive(t)?t:null;};
+const playOwner=t=>t&&t.kind==="db"?[...S.pages.values()].find(d=>d.kind==="db"&&d.play&&d.play.db===t.id&&alive(d)):null;
+const PLAY_KEYS=["d0","gl","glr","venc"];
+function playBase(d,row,ref){
+  const g=k=>{const p=keyProp(d,k);return(p&&row.props?.[p.id])||"";},d0=g("d0");
+  if(ref==="D0")return d0;if(ref==="VC")return g("venc");
+  return g("glr")||g("gl")||(d0?slaAdd(d0,d.play.gl||56,false):"");
+}
+function playWho(d,t,row,role){ // papel do roteiro vira pessoa: CSM e Comercial vêm do cliente; as outras áreas, do líder da equipe
+  const wp=keyProp(t,"who");if(!wp)return null;const opts=wp.options||[],first=norm(String(role||"").split("+")[0]).trim();
+  const from=k=>{const p=keyProp(d,k),o=p&&(p.options||[]).find(x=>x.id===row.props?.[p.id]);return o?opts.find(x=>norm(x.name)===norm(o.name))||null:null;};
+  const lead=name=>{const td=teamDb(),tm=td&&kids(td.id).find(r=>norm(r.title)===name);return tm?ataLeader(tm,opts):null;};
+  const team={juridico:"legal","ti aip":"ti",ti:"ti","produto aip":"produto",produto:"produto",financeiro:"financeiro",comercial:"comercial"}[first];
+  const o=first==="csm"?from("csm"):first==="comercial"?from("vend")||lead("comercial"):team?lead(team):null;
+  return o||from("csm");
+}
+const playIdx=(d,it)=>Math.max(0,(d.play.fases||[]).indexOf(it.f));
+function playFrom(d,row){const sg=d.play.stage,v=sg&&row.props?.[sg.prop],n=sg&&sg.map?sg.map[v]:0;return typeof n==="number"?n:0;}
+function playMine(t,row){const cli=keyProp(t,"cli");return cli?[...S.pages.values()].filter(r=>r.parent===t.id&&Array.isArray(r.props?.[cli.id])&&r.props[cli.id].includes(row.id)):[];}
+function playSync(row,make){
+  const d=row&&row.parent&&page(row.parent),t=playTasks(d);if(!t||row.trashed)return null;
+  const K=k=>keyProp(t,k),cli=K("cli"),due=K("due");if(!cli||!due)return null;
+  const items=d.play.items||[],all=playMine(t,row),have=new Set(all.map(r=>r.pk)),st=props(t).find(p=>p.type==="status");
+  const done=r=>{const o=st&&(st.options||[]).find(x=>x.id===r.props?.[st.id]);return!!(o&&DONE.test(norm(o.name)));};
+  const optOf=(p,name)=>p&&(p.options||[]).find(o=>norm(o.name)===norm(name));let made=0,moved=0;
+  if(make){let ord=rowsOf(t).at(-1)?.order||0;
+    // cliente que já está adiante (ex.: em Customer Success) recebe só as tarefas da fase atual em diante; o corte fica guardado no cliente (pskip)
+    if(!all.length&&row.pskip==null){const from=playFrom(d,row);if(from>0){row.pskip=from;save(row);}}
+    items.forEach(it=>{if(have.has(it.n)||playIdx(d,it)<(row.pskip||0))return;const pp={[cli.id]:[row.id]},set=(k,v)=>{const p=K(k);if(p&&v!=null&&v!=="")pp[p.id]=v;};
+      set("num",it.n);set("marco",it.m?true:null);set("respcli",it.c);set("regra",it.r);set("obs",it.o);
+      const f=optOf(K("fase"),it.f);if(f)set("fase",f.id);const w=optOf(K("resp"),it.w);if(w)set("resp",w.id);
+      const who=playWho(d,t,row,it.w);if(who)set("who",who.id);
+      const base=playBase(d,row,it.ref),nd=base?slaAdd(base,it.d||0,false):"";if(nd)pp[due.id]=nd;
+      save({id:rid(),kind:"page",title:it.t,parent:t.id,order:++ord,props:pp,blocks:[],pk:it.n,pauto:nd});made++;});}
+  all.filter(r=>!r.trashed&&r.pk!=null&&!done(r)).forEach(r=>{const it=items.find(x=>x.n===r.pk);if(!it)return;
+    const base=playBase(d,row,it.ref),nd=base?slaAdd(base,it.d||0,false):"",cur=r.props?.[due.id]||"";
+    if(cur!==nd&&(!cur||cur===(r.pauto||""))){r.props=r.props||{};if(nd)r.props[due.id]=nd;else delete r.props[due.id];r.pauto=nd;save(r);moved++;}});
+  return {made,moved};
+}
+function playPre(row,pr){ // concluir uma tarefa do plano preenche a data real, se estiver vazia
+  if(pr.type!=="status")return;const t=row.parent&&page(row.parent);if(!playOwner(t))return;
+  const rp=keyProp(t,"real"),o=(pr.options||[]).find(x=>x.id===row.props?.[pr.id]);if(rp&&o&&DONE.test(norm(o.name))&&!row.props[rp.id])row.props[rp.id]=iso(new Date());
+}
+function playPost(row,pr,v){
+  const d=row.parent&&page(row.parent);if(!playTasks(d)||!PLAY_KEYS.includes(pr.key))return;
+  const r=playSync(row,pr.key==="d0"&&!!v);if(!r)return;
+  if(r.made)toast("Plano de implantação criado: "+r.made+(r.made===1?" tarefa":" tarefas")+(row.pskip?", da fase atual em diante":v?", com prazos contados a partir de "+fmtDate(v):"")+".");
+  else if(r.moved)toast(r.moved===1?"1 prazo do plano de implantação foi recalculado.":r.moved+" prazos do plano de implantação foram recalculados.");
+}
+function playInfo(row,d){ // linha de situação do plano, no topo das propriedades do cliente
+  const t=playTasks(d);if(!t)return null;const due=keyProp(t,"due"),st=props(t).find(p=>p.type==="status"),td=iso(new Date());
+  const mine=playMine(t,row).filter(r=>!r.trashed);
+  const done=r=>{const o=st&&(st.options||[]).find(x=>x.id===r.props?.[st.id]);return!!(o&&DONE.test(norm(o.name)));};
+  const mk=()=>{const r=playSync(row,true);toast(r&&r.made?"Plano de implantação criado: "+r.made+(r.made===1?" tarefa":" tarefas")+(row.pskip?", da fase atual em diante.":"."):"O plano já estava completo.");renderAll();};
+  const d0=keyProp(d,"d0"),has0=!!(d0&&row.props?.[d0.id]),from=row.pskip!=null?row.pskip:playFrom(d,row),left=(d.play.items||[]).filter(it=>playIdx(d,it)>=from).length;
+  if(!mine.length)return el("div",{class:"play"},el("span",null,has0?"Plano de implantação ainda não criado para este cliente.":"Plano de implantação ainda não criado. Ele nasce sozinho quando a assinatura do contrato é preenchida."),
+    S.ro||!left?null:el("button",{class:"btn",onclick:mk},from>0?"Criar da fase atual em diante ("+left+")":has0?"Criar o plano ("+left+")":"Criar agora, sem datas"));
+  const open=mine.filter(r=>!done(r)),late=open.filter(r=>due&&r.props?.[due.id]&&r.props[due.id]<td),
+    nx=open.filter(r=>due&&r.props?.[due.id]).sort((a,b)=>a.props[due.id].localeCompare(b.props[due.id]))[0],got=new Set(playMine(t,row).map(r=>r.pk).filter(x=>x!=null)),miss=(d.play.items||[]).filter(it=>playIdx(d,it)>=(row.pskip||0)&&!got.has(it.n)).length;
+  return el("div",{class:"play"},el("span",null,el("b",null,"Plano de implantação: "),(mine.length-open.length)+" de "+mine.length+" tarefas concluídas",
+      late.length?el("em",{class:"late"}," · "+late.length+(late.length===1?" atrasada":" atrasadas")):null,
+      nx?" · próxima: "+(nx.title||"Sem título")+" ("+fmtDate(nx.props[due.id])+")":""),
+    !S.ro&&miss>0?el("button",{class:"btn",onclick:mk},"Completar o plano ("+miss+")"):null,
+    el("a",{class:"btn",href:"#p-"+t.id},"Ver todas"));
+}
 const tag=o=>el("span",{class:"tag c-"+(o.color||"gray")},o.name);
 function showVal(row,pr){
   const v=val(row,pr);if(v==null||v==="")return null;
@@ -1739,14 +1823,15 @@ function importDeals(d,src){
 }
 function addRow(d,preset){
   const v=curView(d),pp={};
-  (v.filters||[]).forEach(f=>{const pr=props(d).find(p=>p.id===f.prop);if(pr&&OPT(pr.type)&&f.value)pp[pr.id]=pr.type==="multi"?[f.value]:f.value;});
+  (v.filters||[]).forEach(f=>{const pr=props(d).find(p=>p.id===f.prop);if(pr&&OPT(pr.type)&&f.value)pp[pr.id]=pr.type==="multi"?[f.value]:f.value;
+    else if(pr&&pr.type==="relation"&&f.value&&page(f.value)&&alive(page(f.value)))pp[pr.id]=[f.value];});
   if(d.tpl==="tarefas"&&!S.ev){const sc=getScope("tasks"),tms=scopeTeams(sc),tr=teamRel(d),per=props(d).find(p=>p.type==="person");
     if(tms&&tr&&tms.length===1)pp[tr.id]=[tms[0]];
     if(sc==="mine"&&per&&!pp[per.id]){const mine=whoAmI(per.options||[]);if(mine)pp[per.id]=mine.id;}}
   Object.assign(pp,preset||{});
   const stg=keyProp(d,"stage");if(stg&&!pp[stg.id]&&stg.options&&stg.options[0])pp[stg.id]=stg.options[0].id;
   const r={id:rid(),kind:"page",title:"",parent:d.id,order:(rowsOf(d).at(-1)?.order||0)+1,props:pp,blocks:[]};
-  const at=d.autoTpl&&(d.templates||[]).find(t=>t.id===d.autoTpl);if(at)r.blocks=mkBlocks(at.blocks||[]);
+  const at=d.autoTpl&&(d.templates||[]).find(t=>t.id===d.autoTpl);if(at)r.blocks=selfIn(mkBlocks(at.blocks||[]),r.id);
   save(r);return r;
 }
 function renderDb(m,d){
@@ -2066,7 +2151,7 @@ function drawTable(b,d,v,rows){
   const mk=r=>el("tr",{"data-row":r.id},ps.map(pr=>el("td",null,pr.type==="title"
     ?el("div",{class:"tcell"},control(r,pr,d,true),el("button",{class:"open-btn",onclick:()=>openPeek(r.id)},"Abrir"))
     :control(r,pr,d,true))),el("td",{style:{"min-width":"44px"}}));
-  const gp=v.group&&ps.find(p=>p.id===v.group&&OPT(p.type)&&p.type!=="multi");let trs;
+  const gp=v.group&&props(d).find(p=>p.id===v.group&&OPT(p.type)&&p.type!=="multi");let trs;
   if(gp){trs=[];const ids=new Set((gp.options||[]).map(o=>o.id));S.fold=S.fold||{};
     [...(gp.options||[]),{id:null,name:"Sem "+gp.name.toLowerCase(),color:"gray"}].forEach(o=>{
       const items=rows.filter(r=>o.id===null?!ids.has(r.props?.[gp.id]):r.props?.[gp.id]===o.id);if(!items.length)return;
@@ -2305,7 +2390,7 @@ function drawForm(b,d,v,rows){
   b.append(form);
 }
 function propsPanel(row,d){
-  const box=el("div",{class:"props"}),ms=missing(row,d);
+  const box=el("div",{class:"props"}),ms=missing(row,d),pl=playInfo(row,d);if(pl)box.append(pl);
   if(ms.length){const st=keyProp(d,"stage"),o=(st.options||[]).find(x=>x.id===row.props?.[st.id]);box.append(el("div",{class:"missing"},"Para a fase "+(o?o.name:"atual")+" faltam: "+ms.map(x=>x.name).join(", ")+"."));}
   props(d).filter(p=>p.type!=="title").forEach(pr=>box.append(el("div",{class:"prow"},el("div",{class:"pname",title:pr.name},pr.name),el("div",{class:"pval"},control(row,pr,d,false)))));
   backlinks(row).forEach(g=>box.append(el("div",{class:"prow"},el("div",{class:"pname",title:"Itens de "+(g.d.title||"base")+" que apontam para este, pela propriedade "+g.pr.name},(g.d.title||"Base")+" vinculadas"),el("div",{class:"pval"},el("div",{class:"cell rel",style:{cursor:"default"}},g.rows.map(r=>relTag(r.id)))))));
@@ -3447,7 +3532,7 @@ function dashTip(text,e){let t=$("#dtip");if(!text){if(t)t.hidden=true;return;}
   t.textContent=text;t.hidden=false;const w=t.offsetWidth,x=Math.min(window.innerWidth-w-8,Math.max(8,e.clientX+12));t.style.left=x+"px";t.style.top=Math.max(8,e.clientY-34)+"px";}
 
 /* ============ aviso de versão nova ============ */
-const BUILD="1796389824";let newer=false;
+const BUILD="1797529365";let newer=false;
 async function checkBuild(){if(newer||!/^https?:/.test(location.protocol))return;
   try{const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
     if(v&&v!==BUILD){newer=true;const t=$("#toast");clearTimeout(toastT);t.textContent="";t.append("Há uma versão nova do workspace. ",el("button",{style:{color:"var(--mint)","font-weight":"600","margin-left":"8px"},onclick:()=>location.reload()},"Atualizar"));t.hidden=false;}}catch(_){}}
