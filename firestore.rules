@@ -58,5 +58,23 @@ service cloud.firestore {
       allow create: if membro() && request.resource.data.email == email();
       allow update, delete: if dono();
     }
+
+    // ---- Awards 2026 (awards.html): votação interna de fim de ano ----
+    // Configuração (time, votação aberta ou encerrada): todo o time lê, administradores mudam.
+    match /awards_config/{d} {
+      allow read: if membro();
+      allow write: if admin();
+    }
+    // Um voto por conta: o documento leva o e-mail de quem vota. Só a própria pessoa e os administradores leem.
+    match /awards_votes/{m} {
+      allow read: if admin() || (membro() && m == email());
+      allow create, update: if membro() && m == email()
+        && get(/databases/$(database)/documents/awards_config/main).data.open == true;
+      allow delete: if dono();
+    }
+    // Respostas importadas de formulário: só administradores.
+    match /awards_secure/{d} {
+      allow read, write: if admin();
+    }
   }
 }

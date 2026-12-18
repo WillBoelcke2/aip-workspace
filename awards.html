@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Pathology Awards 2026</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plano: mundo único escuro da marca (Ink + Mint). Palco 1920x1080 em escala; votação em coluna única para celular.
+   O gesto forte fica na revelação ("inferência do modelo"); o resto é quieto. Régua de 4 px. */
+:root{--ink:#14161C;--ink-2:#1B1E26;--ink-3:#232733;--mint:#1EFFA3;--emerald:#1ADB8C;--mist:#CCFFFE;--paper:#F3F6F5;--stone:#98A0AE;--slate:#5E6675;--hair:rgba(204,255,254,.12);--warn:#FFBD0F;
+--display:"Funnel Display","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--paper);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.logo{height:20px;width:auto;display:block;color:var(--paper)}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--hair);background:var(--ink-3);font-weight:600}
+.btn:hover{border-color:rgba(204,255,254,.3)}.btn.primary{background:var(--mint);color:var(--ink);border-color:var(--mint)}.btn.primary:hover{background:#5BFFBC}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.danger{color:#FF8A8A}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<template id="logo-tpl"><svg class="logo" viewBox="1063.61 -498.16 814 135.38" role="img" aria-label="AI pathology"><path d="M1240.2-364.12v-77.23h-8.27v-16.65h17.1v10.73h4.69c2.31-3.87,5.44-6.85,9.39-8.94,3.95-2.08,8.72-3.13,14.31-3.13,6.85,0,12.67,1.44,17.44,4.3,4.77,2.87,8.38,6.91,10.84,12.13,2.46,5.22,3.69,11.36,3.69,18.44s-1.21,13.23-3.63,18.44c-2.42,5.22-5.91,9.26-10.45,12.13-4.55,2.87-10.02,4.3-16.43,4.3-5.07,0-9.43-.97-13.08-2.91-3.65-1.94-6.48-4.66-8.5-8.16h-.45v36.55h-16.65ZM1274.4-404.02c6.03,0,10.6-1.81,13.69-5.42s4.64-8.62,4.64-15.03-1.55-11.42-4.64-15.03c-3.09-3.61-7.66-5.42-13.69-5.42-5.29,0-9.54,1.51-12.74,4.53-3.21,3.02-4.81,7.1-4.81,12.24v7.38c0,5.14,1.6,9.22,4.81,12.24,3.2,3.02,7.45,4.53,12.74,4.53Z" fill="currentColor"/><path d="M1342.58-389.71c-7.82,0-13.95-1.9-18.39-5.7-4.43-3.8-6.65-8.83-6.65-15.09s2.25-11.62,6.76-15.2c4.51-3.57,11.01-5.36,19.5-5.36h20.45v-2.68c0-8.19-4.77-12.29-14.31-12.29-8.12,0-13,2.91-14.64,8.72h-16.65c1.42-7.15,4.81-12.61,10.17-16.37,5.37-3.76,12.41-5.64,21.12-5.64,9.84,0,17.32,2.22,22.46,6.65,5.14,4.43,7.71,10.9,7.71,19.39v25.7h7.93v16.65h-17.1v-10.73h-4.69c-2.31,3.8-5.42,6.74-9.33,8.83-3.91,2.09-8.7,3.13-14.36,3.13ZM1345.03-402.57c3.65,0,6.93-.69,9.84-2.07,2.91-1.38,5.2-3.24,6.87-5.59,1.68-2.35,2.51-4.97,2.51-7.88v-1.56h-19.56c-7.53,0-11.29,2.79-11.29,8.38,0,2.76,1.02,4.9,3.08,6.43,2.05,1.53,4.9,2.29,8.55,2.29Z" fill="currentColor"/><path d="M1419.58-390.94c-4.4,0-7.81-1.12-10.23-3.35-2.42-2.24-3.63-5.62-3.63-10.17v-40.57h-11.85v-12.96h11.96v-20.12h16.32v20.12h16.21v12.96h-15.98v41.02h17.55v13.08h-20.34Z" fill="currentColor"/><path d="M1450.42-390.94v-93.88h16.65v36.77h.45c2.16-3.65,5.1-6.43,8.83-8.33,3.72-1.9,8.12-2.85,13.19-2.85,8.42,0,15.1,2.53,20.06,7.6,4.95,5.07,7.43,11.81,7.43,20.23v40.46h-16.65v-37.33c0-5.29-1.42-9.31-4.25-12.07-2.83-2.76-6.97-4.14-12.41-4.14s-9.57,1.38-12.4,4.14c-2.83,2.76-4.25,6.78-4.25,12.07v37.33h-16.65Z" fill="currentColor"/><path d="M1564.19-389.6c-7.23,0-13.51-1.43-18.83-4.3-5.33-2.87-9.47-6.91-12.41-12.13-2.94-5.21-4.41-11.36-4.41-18.44s1.47-13.34,4.41-18.55c2.94-5.21,7.09-9.24,12.46-12.07,5.36-2.83,11.62-4.25,18.77-4.25s13.58,1.42,18.83,4.25c5.25,2.83,9.33,6.86,12.24,12.07,2.91,5.22,4.36,11.4,4.36,18.55s-1.45,13.24-4.36,18.5c-2.9,5.25-7,9.29-12.29,12.13-5.29,2.83-11.55,4.25-18.78,4.25ZM1564.19-404.13c5.96,0,10.58-1.8,13.86-5.42,3.28-3.61,4.92-8.59,4.92-14.92s-1.64-11.4-4.92-14.98c-3.28-3.58-7.9-5.36-13.86-5.36s-10.71,1.79-14.02,5.36c-3.32,3.58-4.97,8.53-4.97,14.86s1.66,11.42,4.97,15.03c3.32,3.62,7.99,5.42,14.02,5.42Z" fill="currentColor"/><path d="M1612.14-390.94v-93.88h16.65v93.88h-16.65Z" fill="currentColor"/><path d="M1676.85-389.6c-7.23,0-13.51-1.43-18.83-4.3-5.33-2.87-9.47-6.91-12.41-12.13-2.94-5.21-4.41-11.36-4.41-18.44s1.47-13.34,4.41-18.55c2.94-5.21,7.09-9.24,12.46-12.07,5.36-2.83,11.62-4.25,18.77-4.25s13.58,1.42,18.83,4.25c5.25,2.83,9.33,6.86,12.24,12.07,2.91,5.22,4.36,11.4,4.36,18.55s-1.45,13.24-4.36,18.5c-2.9,5.25-7,9.29-12.29,12.13-5.29,2.83-11.55,4.25-18.78,4.25ZM1676.85-404.13c5.96,0,10.58-1.8,13.86-5.42,3.28-3.61,4.92-8.59,4.92-14.92s-1.64-11.4-4.92-14.98c-3.28-3.58-7.9-5.36-13.86-5.36s-10.71,1.79-14.02,5.36c-3.32,3.58-4.97,8.53-4.97,14.86s1.66,11.42,4.97,15.03c3.32,3.62,7.99,5.42,14.02,5.42Z" fill="currentColor"/><path d="M1755.53-362.78c-9.83,0-17.83-1.99-23.97-5.98-6.15-3.99-9.78-9.56-10.9-16.71h17.55c1.86,6.18,7.45,9.28,16.76,9.28,6.26,0,11.02-1.44,14.31-4.3,3.28-2.87,4.91-6.95,4.91-12.24v-9.61h-.56c-1.94,3.73-4.73,6.56-8.38,8.49-3.65,1.94-8.01,2.91-13.08,2.91-6.26,0-11.73-1.4-16.43-4.19-4.69-2.79-8.31-6.76-10.84-11.9-2.54-5.14-3.8-11.18-3.8-18.11,0-10.43,2.85-18.74,8.55-24.92,5.7-6.18,13.58-9.28,23.64-9.28,5.51,0,10.25,1.04,14.19,3.13,3.95,2.09,7.11,5.07,9.5,8.94h4.69v-10.73h17.1v16.65h-8.38v48.84c0,9.46-3.02,16.78-9.05,21.96-6.04,5.18-14.64,7.77-25.82,7.77ZM1756.31-405.47c5.36,0,9.61-1.51,12.74-4.53,3.13-3.02,4.69-7.1,4.69-12.24v-6.03c0-5.07-1.58-9.09-4.75-12.07-3.17-2.98-7.4-4.47-12.69-4.47-5.89,0-10.45,1.73-13.69,5.2-3.24,3.46-4.86,8.33-4.86,14.58s1.62,11.08,4.86,14.47c3.24,3.39,7.8,5.08,13.69,5.08Z" fill="currentColor"/><path d="M1811.63-364.12v-13.3h15.2l5.7-13.86-29.28-66.72h17.55l20.12,47.5h.56l19.45-47.5h16.88l-28.72,67.06-5.81,13.86c-1.79,4.1-3.75,7.28-5.87,9.56-2.12,2.27-5.5,3.41-10.12,3.41h-15.65Z" fill="currentColor"/><path d="M1168.34-390.94v-90.53h16.99v90.53h-16.99Z" fill="currentColor"/><polygon points="1157.68 -390.84 1139.23 -390.84 1110.62 -459.09 1082.01 -390.84 1063.61 -390.84 1101.44 -481.11 1101.59 -481.49 1119.66 -481.49 1119.84 -481.07 1157.68 -390.84" fill="currentColor"/><rect x="1185.33" y="-498.16" width="17.16" height="16.68" fill="#1ADB8C"/></svg></template>
+
+<!-- ============ Navegação do organizador ============ -->
+<style>
+#orgnav{display:flex;gap:4px;align-items:center;padding:8px 16px;background:var(--ink-2);border-bottom:1px solid var(--hair);font-size:14px}
+#orgnav span{color:var(--stone);margin-right:8px}
+#orgnav a{color:var(--paper);text-decoration:none;padding:8px 12px;border-radius:8px}
+#orgnav a.on{background:var(--ink-3);color:var(--mint)}
+</style>
+<nav id="orgnav" hidden aria-label="Áreas do organizador">
+  <span>Organizador</span><a href="#votar" data-v="votar">Votar</a><a href="#palco" data-v="palco">Palco</a><a href="#painel" data-v="painel">Painel</a>
+</nav>
+
+<!-- ============ Votação (celular) ============ -->
+<style>
+#v-votar{min-height:100%;background:radial-gradient(560px 380px at 100% 0,rgba(30,255,163,.16),transparent 70%),radial-gradient(420px 420px at 0 100%,rgba(204,255,254,.06),transparent 70%)}
+.vwrap{max-width:560px;margin:0 auto;padding:24px 16px 120px;display:flex;flex-direction:column;gap:24px}
+.vhero h1{font-size:clamp(44px,13vw,68px);line-height:.95;margin-top:28px}.vhero h1 em{font-style:normal;color:var(--mint)}
+.vhero p{color:var(--stone);margin:12px 0 0;font-size:17px}
+.rules{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.rules li{font-size:13px;padding:6px 12px;border:1px solid var(--hair);border-radius:999px;color:var(--mist)}
+.card{background:var(--ink-2);border:1px solid var(--hair);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+#vote-body{display:flex;flex-direction:column;gap:16px}.card .eyebrow{line-height:1.5}.card h2{font-size:28px;line-height:1.05}.card .q{font-size:17px;margin:0}.card .d{font-size:14px;color:var(--stone);margin:0}
+.field label{display:block;font-size:14px;color:var(--stone);margin-bottom:8px}
+select,input[type=text],input[type=url],textarea{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--hair);background:var(--ink);}
+textarea{padding:12px;min-height:120px;font:13px/1.4 var(--mono)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.chip{min-height:44px;padding:0 8px;border-radius:10px;border:1px solid var(--hair);background:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.chip:hover:not(:disabled){border-color:var(--mint)}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:700}
+.chip:disabled{border-style:dashed;color:var(--slate);cursor:not-allowed}
+.vbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(20,22,28,.86);backdrop-filter:blur(12px);border-top:1px solid var(--hair)}
+.vbar div{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.vbar span{font-size:14px;color:var(--stone)}
+.note{font-size:13px;color:var(--stone);margin:0}.msg{color:var(--warn);font-size:14px;margin:0}
+.recap{display:grid;gap:12px;margin:0}.recap div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--hair);padding-bottom:12px}
+.recap dt{color:var(--stone);font-size:14px}.recap dd{margin:0;font-family:var(--display);font-weight:700;font-size:20px;text-align:right}
+.ok{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ok::before{content:"";width:8px;height:8px;background:var(--mint)}
+.linkbtn{background:none;border:0;padding:0;color:var(--mint);text-decoration:underline;font-size:13px}
+</style>
+<main id="v-votar">
+  <div class="vwrap">
+    <header class="vhero">
+      <div data-logo></div>
+      <h1>Awards <em>2026</em></h1>
+      <p>Quem fez a diferença este ano, escolhido por vocês.</p>
+    </header>
+    <ul class="rules"><li>Todos votam</li><li>Sem voto em si</li><li>Um prêmio por pessoa</li><li>Resultado só no palco</li></ul>
+    <div id="vote-body"><p class="note">Conectando à votação…</p></div>
+  </div>
+</main>
+
+<!-- ============ Palco (apresentação) ============ -->
+<style>
+#v-palco{position:fixed;inset:0;background:#0B0C10;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+ background:radial-gradient(1000px 760px at 88% 6%,rgba(30,255,163,.17),transparent 62%),radial-gradient(900px 900px at 0 104%,rgba(204,255,254,.07),transparent 60%),radial-gradient(700px 520px at 62% 112%,rgba(26,219,140,.15),transparent 66%),var(--ink)}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:96px 96px;opacity:.35;-webkit-mask-image:radial-gradient(1200px 800px at 80% 20%,#000,transparent 75%);mask-image:radial-gradient(1200px 800px at 80% 20%,#000,transparent 75%)}
+#cube{position:absolute;left:0;top:0;width:760px;height:760px;opacity:0;transform:translate(1080px,170px) scale(1);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.stage[data-cube=hero] #cube{opacity:1}
+.stage[data-cube=proc] #cube{opacity:1;transform:translate(1060px,200px) scale(.92)}
+.stage[data-cube=small] #cube{opacity:.9;transform:translate(1290px,-230px) scale(.34)}
+.slide{position:absolute;inset:0;padding:96px 120px;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .6s .1s}
+.slide .eyebrow{font-size:26px}.slide .corner{position:absolute;left:120px;bottom:72px;font:500 22px/1 var(--mono);color:var(--slate);letter-spacing:.06em}
+.slide .logo{height:36px}
+/* capa */
+.s-capa h1{font-size:300px;line-height:.86;margin-top:120px;letter-spacing:-.03em}.s-capa h1 em{font-style:normal;display:block;color:transparent;-webkit-text-stroke:3px var(--mint);text-shadow:0 0 60px rgba(30,255,163,.35)}
+.s-capa p{font-size:42px;color:var(--mist);margin:48px 0 0;max-width:900px}
+/* regras */
+.s-regras h2{font-size:120px}.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.rcard{background:rgba(27,30,38,.82);border:1px solid var(--hair);border-radius:24px;padding:40px 44px;min-height:300px}.rcard.wide{grid-column:1/-1;min-height:0;display:flex;gap:64px;align-items:center;justify-content:space-between}.rcard.wide>div:first-child{max-width:640px}
+.rcard h3{font-size:46px}.rcard p{font-size:30px;color:var(--stone);margin:16px 0 0;line-height:1.35}
+.chain{display:flex;gap:12px;align-items:center;flex:none;font:600 22px/1 var(--mono);color:var(--mint)}.chain b{font-weight:600;padding:12px 16px;border:1px solid rgba(30,255,163,.4);border-radius:10px}.chain i{font-style:normal;color:var(--slate)}
+/* prêmios */
+.s-premio .big{position:absolute;right:96px;top:20px;font:800 860px/1 var(--display);color:transparent;-webkit-text-stroke:2px rgba(30,255,163,.3);letter-spacing:-.05em}
+.s-premio h2{font-size:150px;line-height:.92;margin-top:120px;max-width:1300px}
+.s-premio .sub{font:600 44px/1.1 var(--display);color:var(--mint);margin:28px 0 0}
+.s-premio .q{font-size:56px;line-height:1.15;font-family:var(--display);font-weight:600;margin:88px 0 0;max-width:1250px}
+.s-premio .d{font-size:32px;line-height:1.4;color:var(--stone);margin:28px 0 0;max-width:1150px}
+/* bora votar */
+.s-votar h2{font-size:190px;line-height:.9;margin-top:48px}
+.vgrid{display:grid;grid-template-columns:480px 1fr;gap:96px;margin-top:64px;align-items:start}
+.qr{width:480px;height:480px;background:var(--mist);border-radius:24px;padding:28px;display:grid;place-items:center;color:var(--ink);font:600 26px/1.3 var(--mono);text-align:center}
+.qr svg{width:100%;height:100%}
+.url{font:500 24px/1.3 var(--mono);color:var(--mist);margin-top:20px;overflow-wrap:anywhere;max-width:480px}
+.count{font:800 220px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.count small{font-size:96px;color:var(--slate);font-weight:600}
+.count-l{font-size:32px;color:var(--stone);margin-top:8px}
+.dots{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;max-width:760px}.dots i{width:36px;height:36px;border:2px solid var(--slate);transition:.4s}.dots i.on{background:var(--mint);border-color:var(--mint);box-shadow:0 0 24px rgba(30,255,163,.6)}
+.s-votar .btn{margin-top:48px;min-height:72px;font-size:28px;padding:0 36px;border-radius:16px}
+.closed{font:600 28px/1 var(--mono);letter-spacing:.1em;color:var(--mint);margin-top:48px;text-transform:uppercase}
+/* revelação */
+.s-rev h2{font-size:72px;text-transform:uppercase;letter-spacing:.01em;margin-top:20px}
+.rv{position:absolute;left:120px;right:120px;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv-proc{top:330px;font:500 34px/1.9 var(--mono);color:var(--mist)}
+.rv-proc div{opacity:0;white-space:pre}.s-rev.run .rv-proc div{animation:line .01s forwards}
+.s-rev.run .rv-proc div:nth-child(2){animation-delay:.9s}.s-rev.run .rv-proc div:nth-child(3){animation-delay:1.8s}.s-rev.run .rv-proc div:nth-child(4){animation-delay:2.7s}.s-rev.run .rv-proc div:nth-child(5){animation-delay:3.6s}
+@keyframes line{to{opacity:1}}
+.rv-proc b{color:var(--mint);font-weight:600}.rv-proc .cur::after{content:"█";color:var(--mint);animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.scr{position:absolute;left:1060px;top:880px;width:720px;text-align:center;font:600 34px/1 var(--mono);color:var(--mint);letter-spacing:.06em;transition:opacity .4s}
+.rv-fin{top:390px;opacity:0;transform:translateY(40px)}
+.rv-fin .lab,.rv-win .lab{font:500 30px/1 var(--mono);color:var(--stone);letter-spacing:.08em}
+.fins{display:flex;gap:24px;margin-top:32px}
+.fin{flex:1;min-width:0;background:rgba(27,30,38,.86);border:1px solid var(--hair);border-radius:24px;padding:48px;transition:.7s}
+.fin h3{font-size:96px;line-height:1;overflow-wrap:anywhere}
+.bar{height:12px;background:var(--ink-3);margin-top:40px;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:var(--mist);transition:width .5s}
+.fin span{display:block;font:500 26px/1 var(--mono);color:var(--stone);margin-top:16px;font-variant-numeric:tabular-nums}
+.rv-win{top:300px;opacity:0;transform:scale(.94);display:grid;grid-template-columns:1fr auto;gap:64px;align-items:end}
+.rv-win>div:first-child{min-width:0}.rv-win h3{font-size:240px;line-height:.92;letter-spacing:-.03em;color:var(--mint);text-shadow:0 0 90px rgba(30,255,163,.45);margin-top:20px;white-space:nowrap}
+.acc{text-align:right;padding-bottom:16px}.acc b{display:block;font:800 150px/1 var(--display);font-variant-numeric:tabular-nums}.acc span{font:600 28px/1 var(--mono);letter-spacing:.2em;color:var(--mint)}
+.rv-empty{top:420px;font-size:44px;color:var(--stone)}
+.s-rev[data-step="0"] .rv-proc{opacity:1}
+.s-rev:not([data-step="0"]) .rv-proc,.s-rev:not([data-step="0"]) .scr{opacity:0}
+.s-rev[data-step="1"] .rv-fin{opacity:1;transform:none}
+.s-rev[data-step="2"] .rv-fin{opacity:1;transform:translateY(350px)}
+.s-rev[data-step="2"] .fin{padding:24px 32px;opacity:.38}.s-rev[data-step="2"] .fin h3{font-size:44px}.s-rev[data-step="2"] .fin .bar{margin-top:20px;height:8px}
+.s-rev[data-step="2"] .fin.win{opacity:1;border-color:var(--mint)}.s-rev[data-step="2"] .fin.win .bar i{background:var(--mint)}
+.s-rev[data-step="2"] .rv-fin .lab{opacity:0}
+.s-rev[data-step="2"] .rv-win{opacity:1;transform:none;transition-delay:.25s}
+/* vencedores */
+.s-fim h2{font-size:120px}.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:88px}
+.wcard{border-top:4px solid var(--mint);padding-top:32px;min-width:0}.wcard .eyebrow{color:var(--stone)}
+.wcard h3{font-size:44px;margin-top:16px}.wcard .who{font:800 104px/1 var(--display);color:var(--mint);margin-top:72px;overflow-wrap:anywhere}.wcard p{font-size:28px;color:var(--stone);margin:20px 0 0}
+/* selo de ensaio e barra de controle */
+.ensaio{position:absolute;right:48px;top:40px;font:700 22px/1 var(--mono);letter-spacing:.12em;color:var(--ink);background:var(--warn);padding:12px 16px;z-index:5}
+#confetti{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:4}
+#ctl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));transition:opacity .4s;z-index:9;font-size:14px}
+#ctl.idle{opacity:0}#ctl .btn{min-height:40px;padding:0 14px;border-radius:10px;background:rgba(27,30,38,.9)}
+#ctl .btn[aria-pressed=true]{background:var(--warn);color:var(--ink);border-color:var(--warn)}
+#ctl output{min-width:72px;text-align:center;font-family:var(--mono);color:var(--stone)}#ctl .st{color:var(--stone);margin:0 8px}
+.gate{max-width:520px;margin:15vh auto 0;padding:0 16px;display:flex;flex-direction:column;gap:16px}.gate h2{font-size:32px}.gate a{color:var(--mint)}
+</style>
+<section id="v-palco" hidden aria-label="Apresentação">
+  <div class="stage" id="stage" data-cube="hero">
+    <canvas id="cube" width="760" height="760" aria-hidden="true"></canvas>
+    <div id="slides"></div>
+    <canvas id="confetti" width="1920" height="1080" aria-hidden="true"></canvas>
+    <div class="ensaio" id="ensaio-tag" hidden>ENSAIO · DADOS DE EXEMPLO</div>
+  </div>
+  <div id="ctl">
+    <button class="btn" id="b-prev" aria-label="Voltar">←</button><output id="pos">01 / 10</output><button class="btn" id="b-next" aria-label="Avançar">→</button>
+    <span class="st" id="ctl-st"></span>
+    <button class="btn" id="b-ensaio" aria-pressed="false">Ensaio</button>
+    <button class="btn" id="b-full">Tela cheia</button>
+    <a class="btn" href="#painel" style="display:inline-flex;align-items:center;text-decoration:none">Painel</a>
+  </div>
+  <div class="gate" id="palco-gate" hidden></div>
+</section>
+
+<!-- ============ Painel do organizador ============ -->
+<style>
+#v-painel .pwrap{max-width:880px;margin:0 auto;padding:32px 16px 96px;display:flex;flex-direction:column;gap:20px}
+#v-painel h1{font-size:40px}#painel-body{display:flex;flex-direction:column;gap:20px}.pcard{background:var(--ink-2);border:1px solid var(--hair);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.pcard h2{font-size:22px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>input{flex:1;min-width:200px}
+.kpi{font:800 56px/1 var(--display);font-variant-numeric:tabular-nums}.kpi small{font-size:24px;color:var(--stone);font-weight:600}
+.pill{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--mint);color:var(--mint)}.pill.off{border-color:var(--stone);color:var(--stone)}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.roster .row{flex-wrap:nowrap;gap:8px}.roster input{min-height:44px;min-width:0}
+.roster .btn{padding:0 12px;flex:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--hair);font-size:15px}th{color:var(--stone);font-weight:500;font-size:13px}
+td.n{text-align:right;width:64px;font-weight:700}tr.w td{color:var(--mint)}tr.x td{color:var(--slate)}
+.tblwrap{overflow-x:auto}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+</style>
+<section id="v-painel" hidden>
+  <div class="pwrap"><h1>Painel dos Awards</h1><div id="painel-body"><p class="note">Conectando…</p></div></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+"use strict";
+// Camada de dados dos Awards: mesmo Firebase do AIP Workspace (login Google da empresa + Firestore).
+// Coleções próprias (awards_config, awards_votes, awards_secure); não toca nas páginas do Workspace.
+window.BACKEND=window.BACKEND||(function(){
+  const CFG=window.AIP_CONFIG||{};
+  if(!window.firebase||!CFG.firebase)return null;
+  firebase.initializeApp(CFG.firebase);
+  const auth=firebase.auth(),fs=firebase.firestore();
+  const COL={config:"awards_config",votes:"awards_votes",secure:"awards_secure"};
+  const mp=p=>{const s=p.split("/");s[0]=COL[s[0]]||s[0];return s.join("/")};
+  const snap=d=>({id:d.id,exists:d.exists,data:()=>d.data(),metadata:d.metadata});
+  const fail=e=>{throw{code:e&&e.code==="permission-denied"?"invalid_argument":"unavailable",message:String(e&&e.message||e)}};
+  const db={
+    doc(p){const r=fs.doc(mp(p));return{id:r.id,get:()=>r.get().then(snap),set:d=>r.set(d).catch(fail),update:d=>r.update(d).catch(fail),delete:()=>r.delete().catch(fail),
+      onSnapshot:(n,e)=>r.onSnapshot(d=>n(snap(d)),x=>e&&e(x))}},
+    collection(p){const r=fs.collection(mp(p));return{onSnapshot:(n,e)=>r.onSnapshot(q=>n({docs:q.docs.map(snap),size:q.size,metadata:q.metadata}),x=>e&&e(x))}}
+  };
+  const wrong=u=>CFG.domain&&!(u.email||"").toLowerCase().endsWith("@"+CFG.domain.toLowerCase());
+  let me=null,msg="",resolved=false,resolve,onChange=()=>{},acc=null;
+  const ready=new Promise(r=>resolve=r);
+  auth.onAuthStateChanged(u=>{
+    if(u&&wrong(u)){msg="A conta "+u.email+" não é @"+CFG.domain+". Entre com o e-mail da empresa.";auth.signOut();if(resolved)onChange();return}
+    if(!resolved){resolved=true;me=u;resolve(u);return}
+    if(!!u!==!!me)location.reload();
+  });
+  async function access(u){ // dono e administradores do Workspace são os organizadores
+    try{const o=await fs.doc("settings/owner").get(),m=await fs.doc("members/"+u.email).get();
+      const owner=o.exists&&o.data().email===u.email;return{owner,edit:owner||(m.exists&&m.data().role==="admin")}}
+    catch(e){return{owner:false,edit:false}}
+  }
+  async function signIn(){
+    const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters(Object.assign({prompt:"select_account"},CFG.domain?{hd:CFG.domain}:{}));msg="";
+    try{await auth.signInWithPopup(p)}
+    catch(e){const c=e&&e.code;
+      if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){try{await auth.signInWithRedirect(p)}catch(_){}}
+      else if(c!=="auth/popup-closed-by-user"&&c!=="auth/cancelled-popup-request"){msg="Não consegui entrar ("+(c||"erro")+"). Tente de novo.";onChange()}}
+  }
+  return{
+    use:async n=>{const u=await ready;if(!u)return null;if(n==="db")return db;
+      if(n==="user"){acc=acc||access(u);const a=await acc;return{id:async()=>u.email,canEdit:async()=>a.edit,isOwner:async()=>a.owner,email:u.email,name:u.displayName||""}}
+      return null},
+    signIn,signOut:()=>auth.signOut(),message:()=>msg,onChange:f=>{onChange=f}};
+})();
+</script>
+<script>
+"use strict";
+const CATS=[
+ {key:"c0",name:"Código-Fonte",sub:"O Alicerce Silencioso",q:"Quem fez algo que ninguém pediu, mas fez diferença?",d:"Enxerga o que precisa ser feito e faz, sem esperar ser pedido. Sem essa pessoa, a estrutura da equipe simplesmente não funciona."},
+ {key:"c1",name:"Falso Negativo Zero",sub:"Confiança absoluta",q:"Em quem você confiou de olhos fechados este ano?",d:"Aquela pessoa para quem você entrega uma tarefa ou divide um problema e dorme tranquilo, sabendo que ela vai agir com integridade."},
+ {key:"c2",name:"Deep Learning Humano",sub:"Evolução Contínua",q:"Com quem você mais aprendeu este ano?",d:"Quem busca se desenvolver e tem generosidade para ensinar: compartilha o que sabe sem reservas, traz ideias novas e ajuda colegas a crescerem no dia a dia."}
+];
+
+/*TALLY-START*/
+// Apuração. ballots: [{as?:id, c:[id,id,id]}]; roster: [{id,name}]; ties: {c0:id|"split"}.
+// Regras: voto em si não conta; um prêmio por pessoa, na ordem das categorias; empate sem desempate divide o prêmio.
+function apurar(ballots,roster,ties){
+  const nameOf={};roster.forEach(p=>nameOf[p.id]=p.name);
+  const excl=new Set(),out=[];
+  CATS.forEach((cat,i)=>{
+    const counts={};let valid=0,selfv=0;
+    for(const b of ballots){const v=b.c[i];if(!v||!(v in nameOf))continue;if(b.as&&b.as===v){selfv++;continue}counts[v]=(counts[v]||0)+1;valid++}
+    const rows=Object.keys(counts).map(id=>({id,name:nameOf[id],n:counts[id],blocked:excl.has(id)}))
+      .sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,"pt"));
+    const elig=rows.filter(r=>!r.blocked);
+    let winners=[],tied=[],unresolved=false;
+    if(elig.length){
+      tied=elig.filter(r=>r.n===elig[0].n).map(r=>r.id);
+      const pick=ties&&ties[cat.key];
+      if(tied.length===1)winners=tied;
+      else if(pick&&tied.includes(pick))winners=[pick];
+      else{winners=tied.slice();unresolved=pick!=="split"}
+    }
+    const fin=winners.slice();
+    for(const r of elig){if(fin.length>=3)break;if(!fin.includes(r.id))fin.push(r.id)}
+    fin.sort((a,b)=>nameOf[a].localeCompare(nameOf[b],"pt"));
+    winners.forEach(w=>excl.add(w));
+    out.push({key:cat.key,valid,selfv,rows,winners,tied:tied.length>1?tied:[],unresolved,finalists:fin});
+  });
+  return out;
+}
+/*TALLY-END*/
+
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?"":v)}
+  for(const c of kids.flat(3)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
+  return e;
+}
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const pad=n=>String(n).padStart(2,"0");
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const S={view:"votar",db:null,user:null,uid:null,canEdit:false,isOwner:false,conn:"loading",
+  cfg:null,cfgSeen:false,myVote:null,myVoteSeen:false,votes:[],votesSeen:false,imp:null,
+  draft:{as:"",c0:"",c1:"",c2:""},editing:false,saving:false,msg:"",
+  me:null,slide:0,step:0,ensaio:false,results:null,locked:false,spoiler:false,pmsg:"",confirmReset:false,rmAsk:""};
+
+const roster=()=>(S.cfg&&Array.isArray(S.cfg.roster)?S.cfg.roster:[]).filter(p=>p&&p.id&&p.name);
+const nameOf=id=>{const p=roster().find(p=>p.id===id);return p?p.name:"—"};
+const isOpen=()=>!S.cfg||S.cfg.open!==false;
+const usingForms=()=>!!(S.cfg&&S.cfg.source==="forms"&&S.imp&&Array.isArray(S.imp.ballots));
+
+// ---------- dados ----------
+function ensaioBallots(){ // dados de exemplo, só na memória
+  const r=roster();if(r.length<2)return[];let s=20261218;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+  const fav=[r[1%r.length].id,r[4%r.length].id,r[7%r.length].id];
+  return r.map(p=>({as:p.id,c:[0,1,2].map(i=>{let v=rnd()<.5?fav[i]:r[Math.floor(rnd()*r.length)].id;if(v===p.id)v=r[(r.indexOf(p)+1)%r.length].id;return v})}));
+}
+function ballots(){
+  if(S.ensaio)return ensaioBallots();
+  if(usingForms())return S.imp.ballots.map(b=>({c:[b.c0,b.c1,b.c2]}));
+  return S.votes.map(v=>({as:v.as,c:[v.c0,v.c1,v.c2]}));
+}
+function recompute(force){if(S.locked&&!force)return;S.results=apurar(ballots(),roster(),(S.cfg&&S.cfg.ties)||{})}
+
+let cfgQ=Promise.resolve();
+function saveCfg(patch){ // uma escrita por vez no documento de configuração
+  if(!S.db)return Promise.resolve();
+  cfgQ=cfgQ.then(async()=>{
+    const ref=S.db.doc("config/main");
+    if(S.cfg)await ref.update(patch);else await ref.set(Object.assign({roster:[],open:true,ties:{},source:"page",voteUrl:""},patch));
+  }).catch(e=>{S.pmsg="Não consegui salvar ("+(e&&e.code||"erro")+"). Tente de novo.";renderPainel()});
+  return cfgQ;
+}
+
+async function connect(){
+  if(!BACKEND){S.conn="err";renderAll();return}
+  BACKEND.onChange(renderAll);
+  const slow=setTimeout(()=>{if(S.conn==="loading"){S.conn="slow";renderAll()}},10000);
+  const [db,user]=await Promise.all([BACKEND.use("db"),BACKEND.use("user")]);
+  S.db=db;S.user=user;
+  if(!db){clearTimeout(slow);S.conn="nodb";renderAll();return}
+  if(user){S.me=user;S.uid=await user.id();S.canEdit=(await user.canEdit())??false;S.isOwner=(await user.isOwner())??false}
+  $("#orgnav").hidden=!S.canEdit;
+  db.doc("config/main").onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(slow);S.conn="ok";S.cfgSeen=true}
+    if(snap.exists){S.cfg=clone(snap.data());S.cfgSeen=true}else if(!snap.metadata.fromCache)S.cfg=null;
+    guessMe();recompute();renderAll();
+  },()=>{clearTimeout(slow);S.conn="err";renderAll()});
+  if(S.uid)db.doc("votes/"+S.uid).onSnapshot(snap=>{
+    S.myVote=snap.exists?clone(snap.data()):null;if(!snap.metadata.fromCache||snap.exists)S.myVoteSeen=true;
+    if(S.myVote&&!S.editing&&!S.draft.c0&&!S.draft.c1&&!S.draft.c2)S.draft={as:S.myVote.as||"",c0:S.myVote.c0||"",c1:S.myVote.c1||"",c2:S.myVote.c2||""};
+    renderVote();
+  },()=>{S.myVoteSeen=true;renderVote()});
+  if(S.canEdit){
+    db.collection("votes").onSnapshot(q=>{S.votes=q.docs.map(d=>Object.assign({id:d.id},d.data()));if(!q.metadata.fromCache)S.votesSeen=true;recompute();liveStage();renderPainel()},()=>{});
+    db.doc("secure/import").onSnapshot(snap=>{S.imp=snap.exists?clone(snap.data()):null;recompute();liveStage();renderPainel()},()=>{});
+  }
+  renderAll();
+}
+
+// ---------- votação ----------
+function loginCard(){
+  const m=BACKEND&&BACKEND.message();
+  return h("div",{class:"card"},h("h2",{text:"Entre para continuar"}),h("p",{class:"note",text:"Use sua conta Google da AI Pathology (@aipathology.com.br). É a mesma do Workspace."}),
+    h("button",{class:"btn primary",id:"b-login",type:"button",onclick:()=>BACKEND.signIn()},"Entrar com Google"),m?h("p",{class:"msg",role:"alert",text:m}):null);
+}
+function accountLine(){
+  return S.me?h("p",{class:"note"},"Você entrou como "+S.me.email+". ",h("button",{class:"linkbtn",type:"button",onclick:()=>BACKEND.signOut()},"Trocar de conta")):null;
+}
+function guessMe(){ // sugere o nome pela conta Google; a pessoa pode trocar
+  if(S.draft.as||S.myVote||!S.me||!S.me.name)return;const f=norm(S.me.name).split(" ")[0];if(f.length<3)return;
+  const hit=roster().filter(p=>{const n=norm(p.name).split(" ")[0];return n===f||(n.length>=3&&(f.startsWith(n)||n.startsWith(f)))});
+  if(hit.length===1)S.draft.as=hit[0].id;
+}
+function connMsg(){
+  if(S.conn==="err")return "Perdi a conexão com a votação. Recarregue a página.";
+  if(S.conn==="slow")return "Ainda não consegui conectar. Confira sua internet; a página continua tentando.";
+  return "Conectando à votação…";
+}
+function renderVote(){
+  const box=$("#vote-body");if(!box)return;const kids=[];
+  const r=roster();
+  if(S.conn==="nodb")kids.push(loginCard());
+  else if(!S.cfgSeen||(S.uid&&!S.myVoteSeen))kids.push(h("p",{class:"note",text:connMsg()}));
+  else if(!r.length)kids.push(h("div",{class:"card"},h("h2",{text:"A votação ainda não foi configurada"}),h("p",{class:"note",text:"O organizador precisa cadastrar o time no Painel."}),S.canEdit?h("a",{href:"#painel",class:"btn primary",style:"display:inline-flex;align-items:center;text-decoration:none;align-self:flex-start"},"Abrir o Painel"):null));
+  else if(!S.uid)kids.push(h("div",{class:"card"},h("h2",{text:"Não consegui identificar sua conta"}),h("p",{class:"note",text:"Recarregue a página e entre com a conta Google da AI Pathology."})));
+  else if(S.myVote&&!S.editing)kids.push(doneCard());
+  else if(!isOpen())kids.push(h("div",{class:"card"},h("span",{class:"ok",text:"Votação encerrada"}),h("h2",{text:"Agora é com o modelo"}),h("p",{class:"note",text:"O resultado aparece no palco."})));
+  else kids.push(...voteForm(r));
+  if(S.conn!=="nodb")kids.push(accountLine());
+  box.replaceChildren(...kids);
+}
+function doneCard(){
+  const v=S.myVote;
+  return h("div",{class:"card"},h("span",{class:"ok",text:"Voto registrado"}),h("h2",{text:"Valeu, "+nameOf(v.as)+"!"}),
+    h("dl",{class:"recap"},CATS.map(c=>h("div",null,h("dt",{text:c.name}),h("dd",{text:nameOf(v[c.key])})))),
+    isOpen()?h("button",{class:"btn",id:"b-alterar",onclick:()=>{S.editing=true;S.draft={as:v.as||"",c0:v.c0||"",c1:v.c1||"",c2:v.c2||""};renderVote()}},"Alterar meu voto"):h("p",{class:"note",text:"Votação encerrada. O resultado aparece no palco."}),
+    h("p",{class:"note",text:"O palco mostra só o resultado final, sem contagem por pessoa."}));
+}
+function voteForm(r){
+  const d=S.draft,done=CATS.filter(c=>d[c.key]).length,ready=d.as&&done===3;
+  const sel=h("select",{id:"who",onchange:e=>{d.as=e.target.value;CATS.forEach(c=>{if(d[c.key]===d.as)d[c.key]=""});renderVote();const w=$("#who");if(w)w.focus()}},
+    h("option",{value:""},"Escolha seu nome"),r.map(p=>h("option",{value:p.id,selected:d.as===p.id},p.name)));
+  const out=[h("div",{class:"card field"},h("label",{for:"who"},"Quem é você? Seu nome sai da sua lista, porque ninguém vota em si."),sel)];
+  CATS.forEach((c,i)=>out.push(h("div",{class:"card"},
+    h("span",{class:"eyebrow",text:"Prêmio "+(i+1)+" de 3 · "+c.sub}),h("h2",{text:c.name}),h("p",{class:"q",text:c.q}),h("p",{class:"d",text:c.d}),
+    h("div",{class:"chips",role:"group","aria-label":c.name},r.map(p=>{const self=p.id===d.as;
+      return h("button",{class:"chip",type:"button",id:"ch-"+c.key+"-"+p.id,"aria-pressed":d[c.key]===p.id?"true":"false",disabled:self,title:self?"Você não pode votar em si":null,
+        onclick:()=>{d[c.key]=d[c.key]===p.id?"":p.id;S.msg="";renderVote();const b=document.getElementById("ch-"+c.key+"-"+p.id);if(b)b.focus()}},p.name)})))));
+  out.push(h("p",{class:"note",text:"O palco mostra só o resultado final. Seu voto fica ligado à sua conta para valer um voto por pessoa; só os administradores do Workspace têm acesso técnico a esses dados."}));
+  if(S.msg)out.push(h("p",{class:"msg",role:"alert",text:S.msg}));
+  out.push(h("div",{class:"vbar"},h("div",null,h("span",{text:!d.as?"Comece escolhendo seu nome":done+" de 3 prêmios escolhidos"}),
+    h("span",{class:"row"},S.editing&&S.myVote?h("button",{class:"btn",type:"button",onclick:()=>{S.editing=false;renderVote()}},"Cancelar"):null,
+    h("button",{class:"btn primary",id:"b-enviar",type:"button",disabled:!ready||S.saving,onclick:sendVote},S.saving?"Enviando…":"Enviar voto")))));
+  return out;
+}
+async function sendVote(){
+  const d=S.draft;if(!d.as||!d.c0||!d.c1||!d.c2||S.saving)return;
+  if([d.c0,d.c1,d.c2].includes(d.as)){S.msg="Você não pode votar em si. Troque essa escolha.";renderVote();return}
+  S.saving=true;S.msg="";renderVote();
+  try{await S.db.doc("votes/"+S.uid).set({as:d.as,c0:d.c0,c1:d.c1,c2:d.c2,at:Date.now()});S.myVote=clone(d);S.editing=false}
+  catch(e){S.msg=e&&e.code==="invalid_argument"?"Não consegui registrar: a votação pode ter sido encerrada. Fale com o organizador.":"Não consegui registrar seu voto. Confira a internet e toque em Enviar de novo."}
+  S.saving=false;renderVote();window.scrollTo(0,0);
+}
+
+// ---------- palco ----------
+const SL=[]; // {el, steps, kind, cat}
+const HERE=location.origin+location.pathname;
+function logo(){return $("#logo-tpl").content.firstElementChild.cloneNode(true)}
+function buildStage(){
+  const box=$("#slides");
+  const add=(cls,kind,steps,kids,extra)=>{const el=h("section",{class:"slide "+cls,"data-screen-label":pad(SL.length+1)+" "+kind},kids);box.append(el);SL.push(Object.assign({el,steps,kind},extra||{}))};
+  add("s-capa","Capa",1,[logo(),h("h1",null,"Awards",h("em",null,"2026")),h("p",{text:"Quem fez a diferença este ano, escolhido por vocês."}),h("div",{class:"corner",id:"capa-meta"})]);
+  add("s-regras","Regras",1,[h("span",{class:"eyebrow",text:"Antes de começar"}),h("h2",{text:"Regras"}),h("div",{class:"rgrid"},
+    h("div",{class:"rcard"},h("h3",{text:"Voto aberto e anônimo"}),h("p",{text:"Qualquer pessoa do time pode ser votada. O palco mostra só o resultado."})),
+    h("div",{class:"rcard"},h("h3",{text:"Todos votam"}),h("p",{text:"Um voto por pessoa em cada um dos três prêmios."})),
+    h("div",{class:"rcard"},h("h3",{text:"Sem voto em si"}),h("p",{text:"Ninguém pôde votar em si mesmo."})),
+    h("div",{class:"rcard wide"},h("div",null,h("h3",{text:"Um prêmio por pessoa"}),h("p",{text:"Quem lidera duas categorias fica com uma só, nesta ordem."})),
+      h("div",{class:"chain"},h("b",{text:"Código-Fonte"}),h("i",{text:">"}),h("b",{text:"Falso Negativo Zero"}),h("i",{text:">"}),h("b",{text:"Deep Learning Humano"}))))]);
+  CATS.forEach((c,i)=>add("s-premio","Prêmio "+(i+1),1,[h("div",{class:"big","aria-hidden":"true",text:String(i+1)}),h("span",{class:"eyebrow",text:"Prêmio "+(i+1)+" de 3"}),
+    h("h2",{text:c.name}),h("p",{class:"sub",text:c.sub}),h("p",{class:"q",text:c.q}),h("p",{class:"d",text:c.d})]));
+  add("s-votar","Bora votar",1,[h("span",{class:"eyebrow",text:"Celular na mão"}),h("h2",{text:"Bora votar!"}),h("div",{class:"vgrid"},
+    h("div",null,h("div",{class:"qr",id:"qr"}),h("div",{class:"url",id:"qr-url"})),
+    h("div",null,h("div",{class:"count",id:"count"}),h("div",{class:"count-l",id:"count-l"}),h("div",{class:"dots",id:"dots"}),h("div",{id:"close-box"})))]);
+  CATS.forEach((c,i)=>add("s-rev","Revelação "+(i+1),3,[h("span",{class:"eyebrow",text:"Prêmio "+(i+1)+" de 3"}),h("h2",{text:c.name}),
+    h("div",{class:"rv rv-proc"}),h("div",{class:"scr"}),
+    h("div",{class:"rv rv-fin"},h("div",{class:"lab",text:"Finalistas"}),h("div",{class:"fins"})),
+    h("div",{class:"rv rv-win"},h("div",null,h("div",{class:"lab",text:"Resultado do modelo:"}),h("h3")),h("div",{class:"acc"},h("b",{text:"100%"}),h("span",{text:"ACURÁCIA"}))),
+    h("div",{class:"rv rv-empty",hidden:true})],{cat:i}));
+  add("s-fim","Vencedores",1,[logo(),h("h2",{text:"Vencedores 2026",style:"margin-top:72px"}),h("div",{class:"wgrid",id:"wgrid"})]);
+}
+const FIRST_REV=()=>SL.findIndex(s=>s.kind.startsWith("Revelação"));
+function winnersText(res){return res&&res.winners.length?res.winners.map(nameOf).join(" & "):""}
+function fillReveal(sl){
+  const res=S.results&&S.results[sl.cat],el=sl.el,n=ballots().length;
+  $(".rv-proc",el).replaceChildren(
+    h("div",null,"> carregando votos .............. ",h("b",{text:n+" cédulas"})),
+    h("div",null,"> descartando votos em si ....... ",h("b",{text:"ok"})),
+    h("div",null,"> um prêmio por pessoa .......... ",h("b",{text:"ok"})),
+    h("div",null,"> ranqueando o time ............. ",h("b",{text:"ok"})),
+    h("div",{class:"cur"},"> Processando resultados… "));
+  const empty=!res||!res.winners.length;
+  $(".rv-empty",el).hidden=!empty||S.step===0;$(".rv-fin",el).hidden=empty;$(".rv-win",el).hidden=empty;
+  if(empty){$(".rv-empty",el).textContent="Ainda não há votos nesta categoria. Ative o Ensaio na barra de baixo para testar.";return}
+  $(".fins",el).replaceChildren(...res.finalists.map(id=>h("div",{class:"fin"+(res.winners.includes(id)?" win":""),"data-id":id},h("h3",{text:nameOf(id)}),h("div",{class:"bar"},h("i")),h("span",{text:"p = 0.33"}))));
+  $(".rv-win h3",el).textContent=winnersText(res);fitWinner(sl);
+}
+function fitWinner(sl){ // encolhe o nome para caber na linha
+  const w=$(".rv-win h3",sl.el);w.style.fontSize="240px";const box=w.parentElement.clientWidth,sw=w.scrollWidth;
+  if(box&&sw>box)w.style.fontSize=Math.max(72,Math.floor(240*box/sw))+"px";
+}
+let barTimer=0,scrTimer=0;
+function animateReveal(sl){
+  clearInterval(barTimer);clearInterval(scrTimer);
+  const el=sl.el,res=S.results&&S.results[sl.cat];
+  const setBars=final=>el.querySelectorAll(".fin").forEach(f=>{const win=f.classList.contains("win");
+    const p=final?(win?1:.04+Math.random()*.1):.15+Math.random()*.7;f.querySelector("i").style.width=(p*100).toFixed(0)+"%";
+    f.querySelector("span").textContent=final&&win?"p = 1.00":"p = "+p.toFixed(2)});
+  if(S.step===0){const r=roster(),scr=$(".scr",el);
+    scrTimer=setInterval(()=>{if(!r.length)return;scr.textContent="classe: "+r[Math.floor(Math.random()*r.length)].name.toUpperCase()+" · p="+Math.random().toFixed(2)},110)}
+  else if(S.step===1&&res){setBars(false);barTimer=setInterval(()=>setBars(false),520)}
+  else if(res)setBars(true);
+}
+function fit(){const st=$("#stage"),k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform="scale("+k+") translate(-50%,-50%)"}
+function qrNode(text){
+  if(!window.qrcode||!text)return null;
+  try{const q=qrcode(0,"M");q.addData(text);q.make();const n=q.getModuleCount();let d="";
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+="M"+c+" "+r+"h1v1h-1z";
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 "+n+" "+n);svg.setAttribute("shape-rendering","crispEdges");svg.setAttribute("role","img");svg.setAttribute("aria-label","QR code do link de votação");
+    const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("fill","#14161C");svg.append(p);return svg}catch(e){return null}
+}
+let qrFor=null;
+function liveStage(){ // partes que mudam com os dados
+  if(!SL.length)return;const r=roster(),n=ballots().length,tot=r.length;
+  $("#capa-meta").textContent=tot?"eleitores: "+tot+" · prêmios: 3":"";
+  const url=(S.cfg&&S.cfg.voteUrl)||HERE;
+  if(qrFor!==url){qrFor=url;const q=qrNode(url);$("#qr").replaceChildren(q||(url?"Abra o link abaixo":"Cadastre o link de votação no Painel"));$("#qr-url").textContent=url}
+  $("#count").replaceChildren(String(n),h("small",{text:" / "+tot}));
+  $("#count-l").textContent=usingForms()?"respostas importadas do formulário":n===1?"pessoa já votou":"pessoas já votaram";
+  $("#dots").replaceChildren(...Array.from({length:Math.max(tot,n)},(_,i)=>h("i",{class:i<n?"on":""})));
+  const cb=$("#close-box");
+  if(S.ensaio||usingForms())cb.replaceChildren();
+  else if(isOpen())cb.replaceChildren(h("button",{class:"btn primary",id:"b-close",onclick:e=>{e.stopPropagation();saveCfg({open:false})}},"Encerrar votação"));
+  else cb.replaceChildren(h("div",{class:"closed",text:"Votação encerrada"}),h("button",{class:"btn",onclick:e=>{e.stopPropagation();saveCfg({open:true})}},"Reabrir"));
+  $("#wgrid").replaceChildren(...CATS.map((c,i)=>h("div",{class:"wcard"},h("span",{class:"eyebrow",text:"Prêmio "+(i+1)+" de 3"}),h("h3",{text:c.name}),
+    h("div",{class:"who",text:winnersText(S.results&&S.results[i])||"—"}),h("p",{text:c.sub}))));
+  SL.forEach(sl=>{if(sl.cat!=null&&!(S.locked&&sl===SL[S.slide]))fillReveal(sl)});
+  $("#ensaio-tag").hidden=!S.ensaio;$("#b-ensaio").setAttribute("aria-pressed",S.ensaio?"true":"false");
+  $("#ctl-st").textContent=S.ensaio?"Ensaio: dados de exemplo":usingForms()?"Fonte: formulário importado":(isOpen()?"Votação aberta":"Votação encerrada")+" · "+n+"/"+tot;
+}
+function showSlide(forward){
+  if(!SL.length)return;
+  S.slide=Math.max(0,Math.min(SL.length-1,S.slide));const sl=SL[S.slide];S.step=Math.max(0,Math.min(sl.steps-1,S.step));
+  const fr=FIRST_REV();
+  if(S.slide<fr&&S.locked){S.locked=false;recompute()}
+  if(sl.cat!=null&&S.step>=1&&!S.locked){recompute(true);S.locked=true;SL.forEach(s=>{if(s.cat!=null)fillReveal(s)})}
+  SL.forEach((s,i)=>{s.el.classList.toggle("on",i===S.slide);if(s.cat!=null)s.el.dataset.step=i===S.slide?S.step:0});
+  clearInterval(barTimer);clearInterval(scrTimer);
+  if(sl.cat!=null){
+    if(!S.locked)fillReveal(sl);else fitWinner(sl);
+    $(".rv-empty",sl.el).hidden=!(S.step>0&&!(S.results&&S.results[sl.cat]&&S.results[sl.cat].winners.length));
+    if(S.step===0){sl.el.classList.remove("run");void sl.el.offsetWidth;sl.el.classList.add("run")}
+    animateReveal(sl);
+    if(S.step===2&&forward&&S.results&&S.results[sl.cat].winners.length)burst();
+  }
+  $("#stage").dataset.cube=sl.kind==="Capa"?"hero":sl.cat!=null?(S.step===0?"proc":S.step===1?"small":"off"):"off";
+  $("#pos").textContent=pad(S.slide+1)+" / "+pad(SL.length);
+  try{localStorage.setItem("awards26.pos",S.slide+":"+S.step)}catch(e){}
+  liveStage();if(sl.cat!=null)fitWinner(sl);if(still)cubeLoop(0);
+}
+function next(){const sl=SL[S.slide];if(S.step<sl.steps-1)S.step++;else if(S.slide<SL.length-1){S.slide++;S.step=0}showSlide(true)}
+function prev(){if(S.step>0)S.step--;else if(S.slide>0){S.slide--;S.step=SL[S.slide].steps-1}showSlide(false)}
+
+// cubo: a "cara" do modelo
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cubeLoop(t){
+  const st=$("#stage");
+  if(S.view==="palco"&&st.dataset.cube!=="off"){
+    const cv=$("#cube"),g=cv.getContext("2d"),W=cv.width,sp=st.dataset.cube==="small"?2.4:st.dataset.cube==="proc"?1.5:.5,a=still?.6:t/1000*sp*.5,b=still?.5:t/1000*sp*.31;
+    g.clearRect(0,0,W,W);
+    const P=[];for(const s of[1,.46])for(let i=0;i<8;i++){let x=(i&1?1:-1)*s,y=(i&2?1:-1)*s,z=(i&4?1:-1)*s;
+      let x1=x*Math.cos(a)-z*Math.sin(a),z1=x*Math.sin(a)+z*Math.cos(a),y1=y*Math.cos(b)-z1*Math.sin(b),z2=y*Math.sin(b)+z1*Math.cos(b);const k=3.4/(3.4+z2);P.push([W/2+x1*k*205,W/2+y1*k*205,z2])}
+    const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    g.lineWidth=2;g.shadowColor="#1EFFA3";
+    for(const o of[0,8]){g.strokeStyle=o?"rgba(204,255,254,.55)":"#1EFFA3";g.shadowBlur=o?0:22;g.beginPath();for(const[i,j]of E){g.moveTo(P[i+o][0],P[i+o][1]);g.lineTo(P[j+o][0],P[j+o][1])}g.stroke()}
+    g.shadowBlur=0;g.strokeStyle="rgba(204,255,254,.18)";g.beginPath();for(let i=0;i<8;i++){g.moveTo(P[i][0],P[i][1]);g.lineTo(P[i+8][0],P[i+8][1])}g.stroke();
+    g.fillStyle="#1EFFA3";for(let i=0;i<8;i++)g.fillRect(P[i][0]-5,P[i][1]-5,10,10);
+  }
+  if(!still)requestAnimationFrame(cubeLoop);
+}
+// confete quadrado, como o ponto do logo
+let parts=[],confRaf=0;
+function burst(){
+  if(still)return;const cols=["#1EFFA3","#CCFFFE","#1ADB8C","#F3F6F5"];
+  for(let i=0;i<220;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*22;parts.push({x:960,y:520,vx:Math.cos(a)*v,vy:Math.sin(a)*v-8,s:8+Math.floor(Math.random()*4)*4,c:cols[i%4],l:1})}
+  if(!confRaf)confRaf=requestAnimationFrame(confLoop);
+}
+function confLoop(){
+  const g=$("#confetti").getContext("2d");g.clearRect(0,0,1920,1080);
+  parts=parts.filter(p=>p.l>0&&p.y<1120);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.985;p.l-=.006;g.globalAlpha=Math.max(0,Math.min(1,p.l*1.6));g.fillStyle=p.c;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
+  g.globalAlpha=1;confRaf=parts.length?requestAnimationFrame(confLoop):0;
+}
+
+// ---------- painel ----------
+function parseTable(text){ // CSV do Google Forms ou colado da planilha (tab)
+  const delim=text.split("\n")[0].includes("\t")?"\t":(text.split("\n")[0].split(";").length>text.split("\n")[0].split(",").length?";":",");
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"')q=true;else if(ch===delim){row.push(cur);cur=""}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cur);cur="";if(row.some(c=>c.trim()))rows.push(row);row=[]}
+    else cur+=ch}
+  row.push(cur);if(row.some(c=>c.trim()))rows.push(row);return rows;
+}
+function importBallots(text){
+  const rows=parseTable(text);if(rows.length<2)return{error:"Cole a planilha com a linha de títulos e pelo menos uma resposta."};
+  const head=rows[0].map(norm),keys=[["codigo"],["falso"],["deep","learning"]];
+  const idx=keys.map(ks=>head.findIndex(hd=>ks.some(k=>hd.includes(k))));
+  if(idx.some(i=>i<0))return{error:"Não achei as três colunas dos prêmios (Código Fonte, Falso Negativo Zero, Deep Learning Humano) na primeira linha."};
+  const r=roster(),byName={};r.forEach(p=>byName[norm(p.name)]=p.id);const unknown=new Set(),out=[];
+  for(const row of rows.slice(1)){const b={};idx.forEach((ci,k)=>{const raw=(row[ci]||"").trim();const id=byName[norm(raw)];if(raw&&!id)unknown.add(raw);b["c"+k]=id||""});if(b.c0||b.c1||b.c2)out.push(b)}
+  return{ballots:out,unknown:[...unknown]};
+}
+function renderPainel(){
+  const box=$("#painel-body");if(!box||S.view!=="painel")return;
+  const act=document.activeElement;if(act&&box.contains(act)&&/^(INPUT|TEXTAREA)$/.test(act.tagName)&&!renderPainel.force)return;
+  renderPainel.force=false;
+  if(S.conn==="nodb"){box.replaceChildren(loginCard());return}
+  if(!S.canEdit){box.replaceChildren(h("p",{class:"note",text:S.conn==="loading"?"Conectando…":"O Painel é só para o organizador."}),h("p",null,h("a",{href:"#votar",style:"color:var(--mint)"},"Ir para a votação")));return}
+  const r=roster(),n=S.votes.length,voted=new Set(S.votes.map(v=>v.as)),missing=r.filter(p=>!voted.has(p.id));
+  const dup=r.filter(p=>S.votes.filter(v=>v.as===p.id).length>1);
+  const kids=[];
+  if(S.pmsg)kids.push(h("p",{class:"msg",role:"status",text:S.pmsg}));
+  if(!S.cfg&&S.cfgSeen)kids.push(h("div",{class:"pcard"},h("h2",{text:"Votação ainda sem configuração"}),h("p",{class:"note",text:"Adicione o time abaixo para começar."})));
+  // status
+  kids.push(h("div",{class:"pcard"},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{text:"Votação"}),h("span",{class:"pill"+(isOpen()?"":" off"),text:isOpen()?"Aberta":"Encerrada"})),
+    h("div",{class:"kpi"},String(n),h("small",{text:" de "+r.length+" votaram"})),
+    missing.length&&n?h("p",{class:"note",text:"Faltam: "+missing.map(p=>p.name).join(", ")}):null,
+    dup.length?h("p",{class:"msg",text:"Mais de uma conta votou como "+dup.map(p=>p.name).join(", ")+". Confira com a pessoa."}):null,
+    h("div",{class:"row"},h("button",{class:"btn"+(isOpen()?"":" primary"),id:"p-toggle",onclick:()=>saveCfg({open:!isOpen()})},isOpen()?"Encerrar votação":"Reabrir votação"),
+      h("a",{class:"btn primary",href:"#palco",style:"display:inline-flex;align-items:center;text-decoration:none"},"Abrir o palco"))));
+  // link
+  kids.push(h("div",{class:"pcard"},h("h2",{text:"Link de votação"}),h("p",{class:"note",text:"É o link que vira QR code no slide \"Bora votar!\". Em branco, usa o endereço desta página: "+HERE}),
+    h("div",{class:"row"},h("input",{type:"url",id:"vote-url",value:(S.cfg&&S.cfg.voteUrl)||"",placeholder:HERE,"aria-label":"Link de votação"}),
+      h("button",{class:"btn",onclick:()=>{const v=$("#vote-url").value.trim();if(v&&!/^https:\/\//.test(v)){S.pmsg="O link precisa começar com https://";rp();return}S.pmsg="Link salvo.";saveCfg({voteUrl:v}).then(rp)}},"Salvar"),
+      h("button",{class:"btn",onclick:async e=>{try{await navigator.clipboard.writeText($("#vote-url").value||HERE);e.target.textContent="Copiado"}catch(x){e.target.textContent="Selecione e copie"}}},"Copiar"))));
+  // time
+  kids.push(h("div",{class:"pcard"},h("h2",{text:"Time ("+r.length+")"}),h("p",{class:"note",text:"Quem aparece aqui pode votar e ser votado. Trocar o nome não mexe nos votos já dados."}),
+    h("div",{class:"roster"},r.map(p=>h("div",{class:"row"},
+      h("input",{type:"text",id:"rn-"+p.id,value:p.name,"aria-label":"Nome",onchange:e=>{const v=e.target.value.trim();if(!v){e.target.value=p.name;return}saveCfg({roster:r.map(x=>x.id===p.id?{id:x.id,name:v}:x)})}}),
+      h("button",{class:"btn"+(S.rmAsk===p.id?" danger":""),"aria-label":"Remover "+p.name,onclick:()=>{if(S.rmAsk!==p.id){S.rmAsk=p.id;rp();return}S.rmAsk="";saveCfg({roster:r.filter(x=>x.id!==p.id)}).then(rp)}},S.rmAsk===p.id?"Remover?":"×")))),
+    h("div",{class:"row"},h("input",{type:"text",id:"novo-nome",placeholder:"Nomes separados por vírgula","aria-label":"Novos nomes",onkeydown:e=>{if(e.key==="Enter")addPerson()}}),h("button",{class:"btn",onclick:addPerson},"Adicionar"))));
+  // apuração
+  const res=apurar(usingForms()?S.imp.ballots.map(b=>({c:[b.c0,b.c1,b.c2]})):S.votes.map(v=>({as:v.as,c:[v.c0,v.c1,v.c2]})),r,(S.cfg&&S.cfg.ties)||{});
+  const ties=res.filter(x=>x.tied.length);
+  const ap=h("div",{class:"pcard"},h("div",{class:"row",style:"justify-content:space-between"},h("h2",{text:"Apuração"}),
+    h("button",{class:"btn",id:"p-spoiler",onclick:()=>{S.spoiler=!S.spoiler;rp()}},S.spoiler?"Esconder":"Mostrar (spoiler)")),
+    h("p",{class:"note",text:ties.length?"Há empate em "+ties.length+" categoria(s). Sem desempate, o prêmio é dividido no palco.":"Sem empates no momento."}));
+  if(S.spoiler)ap.append(h("div",{class:"cols"},res.map((x,i)=>h("div",{class:"tblwrap"},h("h3",{text:CATS[i].name,style:"font-size:17px;margin-bottom:8px"}),
+    h("table",null,h("thead",null,h("tr",null,h("th",{text:"Nome"}),h("th",{text:"Votos",style:"text-align:right"}))),
+      h("tbody",null,x.rows.length?x.rows.map(rw=>h("tr",{class:x.winners.includes(rw.id)?"w":rw.blocked?"x":""},h("td",{text:rw.name+(x.winners.includes(rw.id)?" · vence":rw.blocked?" · já premiado":"")}),h("td",{class:"n",text:rw.n}))):h("tr",null,h("td",{colspan:"2",text:"Sem votos"})))),
+    x.tied.length?h("div",{class:"field",style:"margin-top:12px"},h("label",{for:"tie-"+x.key},"Desempate"),
+      h("select",{id:"tie-"+x.key,onchange:e=>{const t=Object.assign({},(S.cfg&&S.cfg.ties)||{});t[x.key]=e.target.value;saveCfg({ties:t}).then(rp)}},
+        h("option",{value:"split",selected:!x.tied.includes(S.cfg&&S.cfg.ties&&S.cfg.ties[x.key])},"Dividir o prêmio"),x.tied.map(id=>h("option",{value:id,selected:S.cfg&&S.cfg.ties&&S.cfg.ties[x.key]===id},"Fica com "+nameOf(id))))):null))));
+  kids.push(ap);
+  // fonte
+  kids.push(h("div",{class:"pcard"},h("h2",{text:"Fonte do resultado"}),
+    h("p",{class:"note",text:usingForms()?"O palco está usando "+S.imp.ballots.length+" respostas importadas do formulário.":"O palco usa os votos dados nesta página. Se a votação for pelo Google Forms, cole aqui as respostas (da planilha ou do CSV), com a linha de títulos."}),
+    h("textarea",{id:"csv",placeholder:"Carimbo de data/hora\tCÓDIGO FONTE\tFALSO NEGATIVO ZERO\tDEEP LEARNING HUMANO","aria-label":"Respostas do formulário"}),
+    h("div",{class:"row"},h("button",{class:"btn",id:"p-import",onclick:doImport},"Importar respostas"),
+      usingForms()?h("button",{class:"btn",onclick:()=>saveCfg({source:"page"}).then(rp)},"Voltar aos votos desta página"):null)));
+  if(S.isOwner)kids.push(h("div",{class:"pcard"},h("h2",{text:"Zerar votos"}),h("p",{class:"note",text:"Apaga os "+n+" votos dados nesta página. Use depois de testar. Não dá para desfazer."}),
+    h("div",{class:"row"},h("button",{class:"btn danger",id:"p-reset",disabled:!n,onclick:resetVotes},S.confirmReset?"Confirmar: apagar "+n+" votos":"Zerar votos"),
+      S.confirmReset?h("button",{class:"btn",onclick:()=>{S.confirmReset=false;rp()}},"Cancelar"):null)));
+  box.replaceChildren(...kids);
+}
+function rp(){renderPainel.force=true;renderPainel()}
+function addPerson(){
+  const names=$("#novo-nome").value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);if(!names.length)return;
+  const r=roster().slice(),skip=[];
+  for(const v of names){if(r.some(p=>norm(p.name)===norm(v))){skip.push(v);continue}
+    r.push({id:(norm(v).replace(/ /g,"-")||"p")+"-"+Math.random().toString(36).slice(2,6),name:v})}
+  S.pmsg=skip.length?"Já existia (use um sobrenome para diferenciar): "+skip.join(", "):"";saveCfg({roster:r}).then(rp);
+}
+async function doImport(){
+  const res=importBallots($("#csv").value);
+  if(res.error){S.pmsg=res.error;rp();return}
+  if(!res.ballots.length){S.pmsg="Nenhuma resposta reconhecida. Confira se os nomes batem com o time.";rp();return}
+  try{await S.db.doc("secure/import").set({ballots:res.ballots,at:Date.now()});await saveCfg({source:"forms"});
+    S.pmsg=res.ballots.length+" respostas importadas."+(res.unknown.length?" Nomes fora do time (ignorados): "+res.unknown.join(", ")+".":"")}
+  catch(e){S.pmsg="Não consegui salvar a importação."}
+  rp();
+}
+async function resetVotes(){
+  if(!S.confirmReset){S.confirmReset=true;rp();return}
+  S.confirmReset=false;S.pmsg="Apagando…";rp();
+  try{for(const v of S.votes.slice())await S.db.doc("votes/"+v.id).delete();S.pmsg="Votos apagados."}catch(e){S.pmsg="Não consegui apagar todos os votos."}
+  rp();
+}
+
+// ---------- rotas e início ----------
+function route(){
+  const v=(location.hash||"").replace("#","");S.view=["votar","palco","painel"].includes(v)?v:"votar";
+  $("#v-votar").hidden=S.view!=="votar";$("#v-palco").hidden=S.view!=="palco";$("#v-painel").hidden=S.view!=="painel";
+  document.querySelectorAll("#orgnav a").forEach(a=>a.classList.toggle("on",a.dataset.v===S.view));
+  $("#orgnav").hidden=!S.canEdit||S.view==="palco";
+  renderAll();
+}
+function renderAll(){
+  if(S.view==="votar")renderVote();
+  else if(S.view==="painel")rp();
+  else{const ok=S.canEdit;
+    $("#stage").hidden=!ok;$("#ctl").hidden=!ok;const g=$("#palco-gate");g.hidden=ok;
+    if(!ok&&S.conn==="nodb")g.replaceChildren(loginCard());
+    else if(!ok)g.replaceChildren(h("h2",{text:S.conn==="loading"?"Conectando…":"O palco é só para o organizador"}),h("p",{class:"note",text:"O resultado é revelado ao vivo, na apresentação."}),h("a",{href:"#votar"},"Ir para a votação"));
+    else{fit();showSlide(false)}}
+}
+function start(){
+  document.querySelectorAll("[data-logo]").forEach(e=>e.append(logo()));
+  buildStage();recompute();
+  try{const p=(localStorage.getItem("awards26.pos")||"").split(":");if(p.length===2){S.slide=p[0]|0;S.step=0}}catch(e){}
+  addEventListener("hashchange",route);addEventListener("resize",fit);
+  addEventListener("keydown",e=>{if(S.view!=="palco"||e.target.closest("input,textarea,select"))return;
+    if(["ArrowRight"," ","PageDown","Enter"].includes(e.key)){e.preventDefault();next()}
+    else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==="Home"){S.slide=0;S.step=0;showSlide(false)}
+    else if(e.key.toLowerCase()==="f")fullscreen()});
+  $("#b-next").onclick=next;$("#b-prev").onclick=prev;$("#b-full").onclick=fullscreen;
+  $("#stage").addEventListener("click",e=>{if(!e.target.closest("button,a"))next()});
+  $("#b-ensaio").onclick=()=>{S.ensaio=!S.ensaio;S.locked=false;recompute(true);showSlide(false)};
+  let idle=0;const wake=()=>{$("#ctl").classList.remove("idle");clearTimeout(idle);idle=setTimeout(()=>$("#ctl").classList.add("idle"),2600)};
+  addEventListener("mousemove",wake);addEventListener("touchstart",wake,{passive:true});wake();
+  route();requestAnimationFrame(cubeLoop);connect();
+}
+function fullscreen(){const el=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()).catch(()=>{$("#ctl-st").textContent="Tela cheia bloqueada aqui: use F11"})}catch(e){}}
+start();
+</script>
+</body>
+</html>
