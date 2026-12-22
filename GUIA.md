@@ -156,7 +156,9 @@ Em **Nova base de dados** há o modelo **CRM comercial**, espelhado na planilha 
 ## Bases mais completas
 
 - **Texto longo**: propriedades de texto com mais de uma linha (ou marcadas como "texto longo" no menu da propriedade) mostram o conteúdo inteiro no item, com links e e-mails clicáveis. Clique no texto para editar. Na tabela aparece a primeira linha; o clique abre o texto completo.
-- **Tabela agrupada**: no menu da visualização em tabela, "Agrupar por" separa as linhas por uma propriedade de seleção, status ou pessoa. Cada grupo pode ser recolhido.
+- **Tabela agrupada**: no menu da visualização em tabela, "Agrupar por" separa as linhas por uma propriedade de seleção, status, pessoa ou relação (por exemplo, Tarefas por Projeto). Cada grupo pode ser recolhido. Quando a base tem Status, o grupo mostra quantos itens estão concluídos. O `+` ao lado do nome do grupo cria um item já dentro dele, e em grupo de relação o botão "Abrir" abre o item ligado (o projeto).
+- **Filtro por período**: em campo de data, o filtro oferece Hoje, Esta semana, Até o fim desta semana (inclui o que está atrasado), Próxima semana, Próximos 7 dias, Este mês, Antes de hoje e Sem data. A semana vai de segunda a domingo.
+- **Filtro "Em aberto"**: em campo de Status, a opção "Em aberto (não concluído)" mostra tudo que não está concluído, entregue ou cancelado.
 - **Descrição da base**: menu "…" da base, "Adicionar descrição". O texto fica logo abaixo do título.
 - **Link em propriedade de URL**: dentro do item, o botão "Abrir" ao lado do endereço.
 - **Campos do cartão**: uma visualização em quadro pode fixar quais propriedades aparecem no cartão (campo `card` da visualização, definido na importação).
@@ -257,6 +259,10 @@ Digite `/` numa página para inserir:
 - **Visualização de uma base** (`/visualização`): mostra uma base que já existe dentro da página, com formato, filtro e ordenação próprios. O filtro vale só para aquele bloco; os itens são os mesmos da base. "Novo" cria o item já com os valores do filtro.
 - **Base de dados - em linha** (`/inline`): cria uma base nova que aparece dentro da própria página.
 - **Gráficos** (`/barras`, `/linhas`, `/rosca`, `/número`): contam os itens de uma base ou somam um campo numérico. Linhas usa um campo de data, mês a mês. Rosca aceita até 6 fatias; acima disso vira barras.
+
+Numa visualização em tabela agrupada dentro de uma página, "Linhas mostradas" vale para cada grupo, e a contagem do grupo é sempre a real. Os gráficos de barras e de rosca também agrupam por relação (por exemplo, quantidade de tarefas por projeto).
+
+**Portfólio de projetos (receita):** crie uma página e insira três blocos com `/visualização`. (1) Base Tarefas, formato Tabela, agrupar por Projeto, filtro Prazo "Até o fim desta semana" e Status "Em aberto": são as prioridades da semana, projeto a projeto. (2) Base Tarefas, formato Gráfico, agrupar por Projeto. (3) Base Projetos, formato Cronograma, com as datas de início e de entrega.
 
 As bases também ganharam as visualizações **Feed** (itens mais recentes primeiro, com o começo do texto) e **Formulário** (quem preenche e envia cria um item; em "Campos do formulário" você escolhe o que aparece), e o Gráfico agora tem os tipos barras, linhas, rosca e número.
 
