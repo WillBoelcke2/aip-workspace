@@ -7,6 +7,7 @@
 #   ./tools/deploy-bot.sh run agenda atualiza as agendas agora
 #   ./tools/deploy-bot.sh run metas  roda o robô das metas agora
 #   ./tools/deploy-bot.sh run redes  lê o Instagram agora
+#   ./tools/deploy-bot.sh run feedback grava agora os itens em aberto de Sugestões e erros no Drive
 #   ./tools/deploy-bot.sh token      guarda o token de uma conta do Instagram (pede o nome da conta e o token; nada aparece na tela)
 #   ./tools/deploy-bot.sh backups    lista os backups guardados
 #   ./tools/deploy-bot.sh restore AAAA-MM-DD [id-da-pagina]   restaura uma página (e o que está dentro dela) ou, sem id, tudo
@@ -46,6 +47,7 @@ if [ "${1:-}" = "run" ]; then
   [ "${2:-}" = "agenda" ] && FN="calSync" && SVC="calsync"
   [ "${2:-}" = "metas" ] && FN="metasBot" && SVC="metasbot"
   [ "${2:-}" = "redes" ] && FN="redesBot" && SVC="redesbot"
+  [ "${2:-}" = "feedback" ] && FN="feedbackBot" && SVC="feedbackbot"
   gcloud scheduler jobs run "firebase-schedule-$FN-$REGION" --location="$REGION"
   echo "Disparado ($FN). Aguardando 90s pelo resultado..."; sleep 90
   gcloud logging read "resource.labels.service_name=\"$SVC\" AND jsonPayload.message=\"$FN\"" --limit=1 --freshness=10m --format='json(jsonPayload)'
@@ -69,12 +71,14 @@ cat <<MSG
 
 4/4 Publicado. Confira só na primeira vez (ou se algum robô acusar falta de permissão):
   Em https://admin.google.com/ac/owl/domainwidedelegation, o ID do cliente $CID
-  precisa ter estes quatro escopos (se já estiverem lá, não mexa em nada):
-     https://www.googleapis.com/auth/drive.meet.readonly,https://www.googleapis.com/auth/gmail.readonly,https://www.googleapis.com/auth/calendar.readonly,https://www.googleapis.com/auth/drive.readonly
+  precisa ter estes cinco escopos (se já estiverem lá, não mexa em nada).
+  O último, drive.file, é do robô de Sugestões e erros: ele só enxerga os arquivos que ele mesmo cria.
+     https://www.googleapis.com/auth/drive.meet.readonly,https://www.googleapis.com/auth/gmail.readonly,https://www.googleapis.com/auth/calendar.readonly,https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/drive.file
 
 Depois, teste com:  ./tools/deploy-bot.sh run        (atas)
                     ./tools/deploy-bot.sh run seed   (Radar Seed)
                     ./tools/deploy-bot.sh run agenda (agendas)
                     ./tools/deploy-bot.sh run metas  (metas)
                     ./tools/deploy-bot.sh run redes  (Instagram)
+                    ./tools/deploy-bot.sh run feedback (Sugestões e erros no Drive)
 MSG

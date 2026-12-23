@@ -11,6 +11,7 @@ const { report } = require("./status");
 const { reviewer, SCHEMA: REV_SCHEMA } = require("./review");
 const metas = require("./metas");
 const redes = require("./redes");
+const feedback = require("./feedback");
 const zlib = require("zlib");
 
 admin.initializeApp();
@@ -314,4 +315,31 @@ exports.redesBot = onSchedule({ schedule: "0 7,13,19 * * *", timeZone: "America/
     if (!stat.contas && !stat.planilhas && !Object.keys(stat.erros).length) throw new Error("nenhuma fonte configurada: falta a planilha do Windsor (nome com \"WSP Instagram\") ou um token (./tools/deploy-bot.sh token)");
   } catch (e) { stat.erro = String(e.message || e).slice(0, 300); }
   await report(db, "redes", stat); logger.info("redesBot", stat);
+});
+
+// ---------- Sugestões e erros: grava os itens em aberto em um Google Doc no Drive do dono do workspace ----------
+// A conferência agendada do Claude lê esse documento pelo conector do Drive, sem depender do computador de ninguém.
+// Usa o escopo drive.file: a função só enxerga e altera os arquivos que ela mesma criou. Nada mais do Drive é lido.
+// A base é aberta a todo o time (lock false); se um dia ficar restrita, o robô para em vez de copiar o conteúdo para fora.
+const DFILE = "https://www.googleapis.com/auth/drive.file";
+exports.feedbackBot = onSchedule({ schedule: "5 9 * * 1-5", timeZone: "America/Sao_Paulo", region: "southamerica-east1", timeoutSeconds: 120, memory: "256MiB" }, async () => {
+  const db = admin.firestore(), stat = { ts: Date.now(), total: 0, abertos: 0, novos: 0, arquivo: "", criado: false, erro: "" };
+  try {
+    const col = db.collection("pages"), obj = d => Object.assign({ id: d.id }, d.data()), ok = p => p && p.kind === "db" && !p.trashed;
+    const d0 = await col.doc("feedback").get(); let base = d0.exists && ok(obj(d0)) ? obj(d0) : null;
+    if (!base) base = (await col.where("tpl", "==", "feedback").get()).docs.map(obj).find(ok) || null;
+    if (!base) throw new Error("base Sugestões e erros não encontrada");
+    if (base.lock) throw new Error("a base Sugestões e erros está com acesso restrito; o robô só copia a base aberta ao time");
+    const rows = (await col.where("parent", "==", base.id).get()).docs.map(obj);
+    const out = feedback.digest(base, rows, Date.now());
+    stat.total = out.total; stat.abertos = out.abertos; stat.novos = out.novos;
+    const ow = await db.collection("settings").doc("owner").get(), owner = ow.exists && ow.data().email;
+    if (!owner) throw new Error("dono do workspace não definido");
+    const sa = (await auth.getCredentials()).client_email; let tk;
+    try { tk = await userToken(sa, owner, DFILE); }
+    catch (e) { throw new Error(/unauthorized|not authorized/i.test(String(e.message)) ? "falta autorizar o escopo drive.file no Admin Console (veja o passo 4 do ./tools/deploy-bot.sh)" : "token: " + e.message); }
+    const f = await feedback.save(gfetch, { Authorization: "Bearer " + tk }, out.text);
+    stat.arquivo = f.id; stat.criado = f.criado;
+  } catch (e) { stat.erro = String(e.message || e).slice(0, 300); }
+  await report(db, "feedback", stat); logger.info("feedbackBot", stat);
 });
